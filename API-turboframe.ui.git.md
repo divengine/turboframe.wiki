@@ -36,7 +36,7 @@ The application's parts are hooks of `GitMixin` with defaults (for `turboframe.u
 
 ### `FEATURES`
 
-`frozenset({'branches', 'remote', 'discard', 'blame', 'new_branch', 'amend', 'stash', 'merge'})`
+`frozenset({'blame', 'stash', 'new_branch', 'amend', 'branches', 'remote', 'merge', 'discard'})`
 
 ### `CM_GIT_CHANGES`
 

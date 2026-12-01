@@ -34,6 +34,9 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | [[`turboframe.ui.explorer`|API-turboframe.ui.explorer]] | the file explorer: the folder's tree, its file operations, files that unfold |
 | [[`turboframe.ui.git`|API-turboframe.ui.git]] | the Git windows: changes, history, branches, blame, commit, pull and push |
 | [[`turboframe.ui.debugwindows`|API-turboframe.ui.debugwindows]] | a debugger's list windows and call stack |
+| [[`turboframe.ui.editing`|API-turboframe.ui.editing]] | the editors' flows: new, open, save, save as, close, go to line |
+| [[`turboframe.ui.searching`|API-turboframe.ui.searching]] | Find, Replace and Search again in the editor |
+| [[`turboframe.ui.lsp`|API-turboframe.ui.lsp]] | language servers in the editors: completion, diagnostics, definitions, references |
 | [[`turboframe.ui.compat`|API-turboframe.ui.compat]] | terminal compatibility (Alt keys) |
 | [[`turboframe.testing`|API-turboframe.testing]] | test helpers and fixtures |
 | [[`turboframe.testing.i18n`|API-turboframe.testing.i18n]] | checks of an application's catalogues, for its tests |

@@ -32,7 +32,7 @@ Already on `main`, not yet released:
 - **Git windows**: changes, history, branches, stashes and blame, with the features an application offers (`ui.git`, see [[Git and Diffs]]).
 - **Shared pieces**: a command run to its end (`process.communicate`, see [[Processes]]), a settings store (`config.JsonStore`, see [[Histories]]), a debugger's list windows (`ui.debugwindows`), a log window (`ui.editor.LogWindow`).
 
-Still in the applications, **not in TurboFrame yet**: the application-level flows that tie these together (open, save, close; the language server in the editor; Search > Find).
+- **Application flows**: open, save and close; Find and Replace; the language server in the editor (`ui.editing`, `ui.searching`, `ui.lsp`, see [[The Editor]]).
 
 
 ## Stage 2

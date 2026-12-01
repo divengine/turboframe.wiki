@@ -53,3 +53,28 @@ The editor hosts the completion list, a call's signature, a completion's documen
 `OutputWindow` shows text to read, in Turbo Pascal's Output colours: `window.show("Output: run", text)`.
 
 API: [[`turboframe.ui.editor`|API-turboframe.ui.editor]].
+
+## The application's editing flows
+
+Three mixins give your `DesktopApp` what a code editor's menus do. Each has an async dispatcher for your `run_command` (`editor_command`, `search_command`, `lsp_command`); the keys and menus stay yours.
+
+```python
+from turboframe.ui.editing import EditorMixin
+from turboframe.ui.lsp import LspMixin
+from turboframe.ui.searching import SearchMixin
+
+class Workbench(LspMixin, SearchMixin, EditorMixin, ExplorerMixin, DesktopApp):
+    EDITOR_WINDOW = Editor                       # your EditorWindow
+    LSP_SERVERS = (PYRIGHT,)                     # ServerSpecs (see [[LSP Helpers]])
+
+    async def run_command(self, command, info=None):
+        for handler in (self.editor_command, self.search_command, self.lsp_command):
+            if await handler(command, info):
+                return
+```
+
+- **`EditorMixin`**: New (untitled `NONAME` windows, saved through Save as), Open, Save (atomic; asks before overwriting a file another program changed), Save as (asks before replacing; refuses a file open in another window), Save all, Close (asks about unsaved changes), `close_all()` before exiting, Go to line, `goto_location(path, start, end)`. Extend `after_open`, `after_save`, `after_close`, `editor_changed` and `cursor_moved` with `super()`.
+- **`SearchMixin`**: Find, Replace (with its prompt and Change all) and Search again over the active editor, wrapping around, sharing the last text with find in files (see [[Search]]).
+- **`LspMixin`**: the language server in the editor (needs the `lsp` extra). It starts the server a file needs (`lsp_server_for`), keeps it informed, answers the editor's completion, signature, documentation and Ctrl+click, fills its diagnostics, and gives Go to definition, References, Hover, Go back, a Problems window and Restart. Your language's details are hooks: `lsp_trigger`, `lsp_in_call`, `lsp_quiet_here`, `lsp_clean`, `lsp_normalize`, `lsp_diagnostics_filter`. Before exiting: `if await self.close_all(): await self.lsp_shutdown()`.
+
+API: [[`turboframe.ui.editing`|API-turboframe.ui.editing]], [[`turboframe.ui.searching`|API-turboframe.ui.searching]], [[`turboframe.ui.lsp`|API-turboframe.ui.lsp]].

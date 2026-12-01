@@ -257,11 +257,11 @@ The explorer's file operations, mixed into a `DesktopApp`.
 
 The application's parts are hooks with defaults: `folder` (the open folder), `editors()`, `open_file(path)` (async), `discard_editor(window)`, `explorer_window()`, `go_to_member(window, member)`, `paths_moved(old, new)` (extend it with `super()`: what else follows a moved file), `extra_local_items(tree)` and `extra_local_action(tree, command)` (the application's own local menu items), `after_tree_action(tree, action)` and `explorer_cursor_moved(tree)`. `EXPLORER` is the window's class and `NEW_FILE_EXAMPLE` the path the New file dialog shows as an example.
 
-- **`editors() -> list[EditorWindow]`**: The editor windows (the files open): `EditorWindow` instances by default.
+- **`editors() -> list[EditorWindow]`**: The editor windows (the files open): `EditorWindow` instances by default. Defers to another mixin's (`turboframe.ui.editing.EditorMixin`) when there is one.
 - **`explorer_window() -> ExplorerWindow | None`**
 - **`show_explorer(*, focus: bool = True) -> ExplorerWindow | None`**: The explorer of `folder`, opened if it is not (None without a folder), on top.
-- **`async open_file(path: Path) -> EditorWindow | None`**: `path` in its editor (opened if it is not), on top; None when it cannot be opened (said).
-- **`discard_editor(window: EditorWindow) -> None`**: Close `window` without asking (its file was deleted or replaced, and it held no changes).
+- **`async open_file(path: Path) -> EditorWindow | None`**: `path` in its editor (opened if it is not), on top; None when it cannot be opened (said). Defers to another mixin's (`EditorMixin`) when there is one.
+- **`discard_editor(window: EditorWindow) -> None`**: Close `window` without asking (its file was deleted or replaced, and it held no changes). Defers to another mixin's (`EditorMixin`) when there is one.
 - **`go_to_member(window: EditorWindow, member: Any) -> None`**: Select `member` in `window`: its `start` to `end` offsets in the text by default.
 - **`paths_moved(old: Path, new: Path) -> None`**: A file or a folder was renamed or moved: the editors of it, or of what it holds, follow.
 - **`extra_local_items(tree: ExplorerTree) -> list[MenuItem | Separator]`**: The application's own items for the local menu (with commands of its own), shown after the explorer's.
