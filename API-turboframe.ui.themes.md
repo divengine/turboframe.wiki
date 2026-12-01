@@ -24,7 +24,7 @@ Colours are written in full RGB; Textual (through Rich) sends them as the termin
 
 ## Contents
 
-[`CGA`](#cga), [`CSS_PREFIX`](#css_prefix), [`DEFAULT`](#default), [`DEPTHS`](#depths), [`DEPTH_LABELS`](#depth_labels), [`PHOSPHORS`](#phosphors), [`PHOSPHOR_ATTRS`](#phosphor_attrs), [`SLOTS`](#slots), [`SYNTAX_ROLES`](#syntax_roles), [`THEMES`](#themes), [`TOKENS`](#tokens), [`UI_ROLES`](#ui_roles), [`Palette`](#class-palette), [`Phosphor`](#class-phosphor), [`add_css_alias`](#add_css_alias), [`ansi16`](#ansi16), [`current`](#current), [`get`](#get), [`recolour`](#recolour), [`set_ansi16`](#set_ansi16), [`token`](#token), [`use`](#use)
+[`CGA`](#cga), [`CSS_PREFIX`](#css_prefix), [`DEFAULT`](#default), [`DEPTHS`](#depths), [`DEPTH_LABELS`](#depth_labels), [`PHOSPHORS`](#phosphors), [`PHOSPHOR_ATTRS`](#phosphor_attrs), [`SLOTS`](#slots), [`SYNTAX_ROLES`](#syntax_roles), [`THEMES`](#themes), [`TOKENS`](#tokens), [`UI_ROLES`](#ui_roles), [`Palette`](#class-palette), [`Phosphor`](#class-phosphor), [`add_css_alias`](#add_css_alias), [`ansi16`](#ansi16), [`current`](#current), [`get`](#get), [`recolour`](#recolour), [`set_ansi16`](#set_ansi16), [`token`](#token), [`treesitter_tokens`](#treesitter_tokens), [`use`](#use)
 
 ### `CGA`
 
@@ -153,6 +153,14 @@ def token(fg: str | None, *kinds: str, bg: str | None = None, **attrs: bool) -> 
 ```
 
 Each of `kinds` takes the syntax role `fg` (and `bg`) and `attrs` (bold, italic...).
+
+### `treesitter_tokens`
+
+```python
+def treesitter_tokens(prefix: str = '') -> None
+```
+
+Register the capture names of Textual's tree-sitter highlight queries (Python, XML, HTML, JavaScript, CSS, JSON, YAML, TOML, Markdown, SQL, Bash...) as token kinds, each with its syntax role, `prefix` before each name (an application whose own highlighter renames them: `"ts."`). `turboframe.ui.editor` registers them without a prefix.
 
 ### `use`
 
