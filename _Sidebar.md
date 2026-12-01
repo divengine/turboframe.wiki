@@ -20,6 +20,7 @@
 * [[Progress]]
 * [[Themes and Colors]]
 * [[Search]]
+* [[Files]]
 * [[Processes]]
 * [[Git and Diffs]]
 * [[Glyphs]]

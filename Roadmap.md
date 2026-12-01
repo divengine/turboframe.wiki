@@ -22,6 +22,7 @@ Stage 1 gathers the generic infrastructure the applications TurboFrame comes fro
 Already on `main`, not yet released:
 
 - **Completion**: the completion list and the signature box (`ui.completion`, see [[Completion]]).
+- **Files**: open and save without losing a byte, list a project's files (`files`, see [[Files]]).
 
 Still in the applications, **not in TurboFrame yet**:
 

@@ -5,6 +5,7 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | Module | What it is |
 |---|---|
 | [[`turboframe.process`|API-turboframe.process]] | child processes that end with the application; run a command |
+| [[`turboframe.files`|API-turboframe.files]] | a project's files: open and save them safely, list them, read them to search |
 | [[`turboframe.git`|API-turboframe.git]] | git through its machine formats: status, log, diffs, branches, remotes |
 | [[`turboframe.search`|API-turboframe.search]] | find and replace in plain text |
 | [[`turboframe.lsp`|API-turboframe.lsp]] | Language Server Protocol positions, snippets and hovers |
