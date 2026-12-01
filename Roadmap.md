@@ -12,6 +12,7 @@ TurboFrame is **alpha**. The first release is [v0.1.0](https://github.com/diveng
 | Look | `ui.themes` (nine themes, colour roles, colour depth), `ui.shadow`, `ui.icons`, `text` (glyph policy) |
 | Tasks | `process` (child processes, commands), `git` (the git service), `ui.diffview`, `search`, `lsp` (positions, snippets, hovers) |
 | Languages | `i18n` (English, Spanish) |
+| Editing | `ui.completion` (on `main`, for v0.2.0) |
 | Tests | `testing` (Pilot helpers, `isolated_config`), `testing.terminal` (the real-terminal plugin) |
 | Platforms | Linux and Windows, both required in CI |
 
@@ -21,7 +22,7 @@ Stage 1 gathers the generic infrastructure the applications TurboFrame comes fro
 
 - **Find in files**: a dialog and a results window over a project's files.
 - **Language server sessions**: starting a server, its messages, completion, definitions, references.
-- **Completion popups** for an editor.
+
 - **A file explorer**: a project tree with file operations.
 - **File watching**, as an optional extra.
 - **Editor chrome**: an editor window over Textual's `TextArea`.

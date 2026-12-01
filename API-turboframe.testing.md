@@ -27,7 +27,13 @@ A dialog is up and takes keys: its screen is pushed, the dialog is mounted, and 
 
 ### `isolated_config`
 
-`<pytest_fixture(<function isolated_config at 0x78491ec23950>)>`
+```python
+def isolated_config(tmp_path_factory, monkeypatch)
+```
+
+The user's configuration and cache folders (XDG on Linux and macOS, APPDATA and LOCALAPPDATA on Windows) are temporary ones; the configuration folder is returned.
+
+A pytest fixture.
 
 ### `wait_for`
 

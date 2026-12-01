@@ -13,6 +13,6 @@ hover = lsp.clean_hover(lsp.plain_markup(contents))  # a hover's Markdown as pla
 
 The protocol counts columns in UTF-16 code units; Python counts characters. An emoji is one character and two units. `line_starts(text)` gives the offsets of each line, for many conversions on the same text.
 
-A session with a server (pygls, starting the server, its messages) is not part of TurboFrame yet: see [[Roadmap]].
+A session with a server (pygls, starting the server, its messages) is not part of TurboFrame yet: see [[Roadmap]]. The completion list and the signature box are: see [[Completion]].
 
 API: [[`turboframe.lsp`|API-turboframe.lsp]].

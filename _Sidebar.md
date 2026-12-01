@@ -25,6 +25,7 @@
 * [[Glyphs]]
 * [[Languages]]
 * [[LSP Helpers]]
+* [[Completion]]
 
 **Reference**
 

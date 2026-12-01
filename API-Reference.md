@@ -22,6 +22,7 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | [[`turboframe.ui.shadow`|API-turboframe.ui.shadow]] | Turbo Vision's drop shadows |
 | [[`turboframe.ui.icons`|API-turboframe.ui.icons]] | file marks |
 | [[`turboframe.ui.diffview`|API-turboframe.ui.diffview]] | the diff viewer |
+| [[`turboframe.ui.completion`|API-turboframe.ui.completion]] | the completion list and the signature or documentation box |
 | [[`turboframe.ui.compat`|API-turboframe.ui.compat]] | terminal compatibility (Alt keys) |
 | [[`turboframe.testing`|API-turboframe.testing]] | test helpers and fixtures |
 | [[`turboframe.testing.terminal`|API-turboframe.testing.terminal]] | the real-terminal test plugin |
