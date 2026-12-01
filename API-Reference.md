@@ -5,6 +5,7 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | Module | What it is |
 |---|---|
 | [[`turboframe.process`|API-turboframe.process]] | child processes that end with the application; run a command |
+| [[`turboframe.config`|API-turboframe.config]] | an application's settings in a JSON file: the store the components take |
 | [[`turboframe.files`|API-turboframe.files]] | a project's files: open and save them safely, list them, read them to search |
 | [[`turboframe.watch`|API-turboframe.watch]] | folders watched for changes made outside the application |
 | [[`turboframe.git`|API-turboframe.git]] | git through its machine formats: status, log, diffs, branches, remotes |
@@ -32,6 +33,7 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | [[`turboframe.ui.localmenu`|API-turboframe.ui.localmenu]] | Borland's local menu (Alt+F10, a right click) at a place on the screen |
 | [[`turboframe.ui.explorer`|API-turboframe.ui.explorer]] | the file explorer: the folder's tree, its file operations, files that unfold |
 | [[`turboframe.ui.git`|API-turboframe.ui.git]] | the Git windows: changes, history, branches, blame, commit, pull and push |
+| [[`turboframe.ui.debugwindows`|API-turboframe.ui.debugwindows]] | a debugger's list windows and call stack |
 | [[`turboframe.ui.compat`|API-turboframe.ui.compat]] | terminal compatibility (Alt keys) |
 | [[`turboframe.testing`|API-turboframe.testing]] | test helpers and fixtures |
 | [[`turboframe.testing.i18n`|API-turboframe.testing.i18n]] | checks of an application's catalogues, for its tests |

@@ -34,11 +34,22 @@ process.kill_all()
 
 `quiet_env()` is an environment in which nothing asks or pages: no terminal prompt for credentials (git, its credential manager), no pager.
 
-`run()` runs a command to its end with its output line by line, the lines it rewrites in place (`Receiving objects: 45%`) apart, an optional timeout, and cancellation that kills it.
+`run()` runs a command to its end with its output line by line, the lines it rewrites in place (`Receiving objects: 45%`) apart, an optional timeout, and cancellation that kills it. `communicate()` runs one to its end with an input and its whole output, killed (and reaped) when its time runs out. `command_line()` and `split_arguments()` show and read a command line as this system's shell does.
 
 ## Contents
 
-[`Result`](#class-result), [`closing`](#closing), [`kill`](#kill), [`kill_all`](#kill_all), [`kill_group`](#kill_group), [`opening`](#opening), [`options`](#options), [`quiet_env`](#quiet_env), [`run`](#run), [`running`](#running), [`settle`](#settle), [`start`](#start), [`track`](#track)
+[`Output`](#class-output), [`Result`](#class-result), [`command_line`](#command_line), [`communicate`](#communicate), [`split_arguments`](#split_arguments), [`closing`](#closing), [`kill`](#kill), [`kill_all`](#kill_all), [`kill_group`](#kill_group), [`opening`](#opening), [`options`](#options), [`quiet_env`](#quiet_env), [`run`](#run), [`running`](#running), [`settle`](#settle), [`start`](#start), [`track`](#track)
+
+### class `Output`
+
+```python
+class Output
+Output(code: int | None, out: bytes, err: bytes, timed_out: bool = False)
+```
+
+What `communicate` got: the exit code, standard output and error as bytes, and whether the time ran out (the process was killed then).
+
+- **`text(which: str = 'out') -> str`**: `out` or `err` decoded as UTF-8, bad bytes replaced.
 
 ### class `Result`
 
@@ -49,6 +60,32 @@ Result(code: int, output: str)
 
 Result(code: 'int', output: 'str')
 
+
+### `command_line`
+
+```python
+def command_line(argv: list[str]) -> str
+```
+
+`argv` as this system's shell would take it: what a user is shown before a launch.
+
+### `communicate`
+
+```python
+async def communicate(*argv: str, input: bytes | None = None, timeout: float | None = None, group: bool = False, **kwargs) -> Output
+```
+
+Run `argv` with `input` on its standard input, and wait for it (at most `timeout` seconds): its exit code and its whole output. Out of time, it is killed (its group, when `group`), and the output is what it had written. Cancelled (a progress box stopped with Esc), it is killed and the cancel goes on.
+
+It never waits on a prompt: without `input` its standard input is empty. `OSError` (a program not found) is the caller's to word. `kwargs` go to the process (`cwd`, `env`).
+
+### `split_arguments`
+
+```python
+def split_arguments(text: str) -> list[str]
+```
+
+Arguments typed on one line (Run > Parameters), as this system's shell splits them: quotes keep spaces; bad quoting splits on spaces.
 
 ### `closing`
 

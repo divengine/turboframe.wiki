@@ -23,3 +23,9 @@ Until then they live in memory (`MemoryStore`) for the session. Each history kee
 `HistoryInput(line, history_id, offer=callable)` offers what the callable returns instead of the history, such as values from a file. What is offered is not remembered.
 
 API: [[`turboframe.ui.history`|API-turboframe.ui.history]].
+
+## A store for your settings
+
+`turboframe.config.JsonStore("myapp")` is `~/.config/myapp/config.json` (`$XDG_CONFIG_HOME`; `%APPDATA%` on Windows unless `appdata=False`), and the store every component takes: `history.set_store(store)`, `DesktopApp.colors_store = store`, `DiffView.store = store`. It saves atomically, loads a broken file as `{}`, and `set_value(key, value)` says nothing on a read-only home.
+
+API: [[`turboframe.config`|API-turboframe.config]].

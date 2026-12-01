@@ -30,8 +30,9 @@ Already on `main`, not yet released:
 - **The editor**: an editor window over Textual's `TextArea`, with diagnostics, marks, gutter marks and completion (`ui.editor`, see [[The Editor]]).
 - **The explorer**: a project tree with file operations, members and folder watching (`ui.explorer`, `ui.localmenu`, see [[The Explorer]]).
 - **Git windows**: changes, history, branches, stashes and blame, with the features an application offers (`ui.git`, see [[Git and Diffs]]).
+- **Shared pieces**: a command run to its end (`process.communicate`, see [[Processes]]), a settings store (`config.JsonStore`, see [[Histories]]), a debugger's list windows (`ui.debugwindows`), a log window (`ui.editor.LogWindow`).
 
-Still in the applications, **not in TurboFrame yet**: the application-level flows that tie these together (open, save, close; the language server in the editor; Search > Find), and a few small shared pieces.
+Still in the applications, **not in TurboFrame yet**: the application-level flows that tie these together (open, save, close; the language server in the editor; Search > Find).
 
 
 ## Stage 2

@@ -37,3 +37,21 @@ An application on Textual's loop does, when it mounts, `process.opening()`; and 
 `process` imports nothing of Textual: a command-line tool can use it.
 
 API: [[`turboframe.process`|API-turboframe.process]].
+
+## A command run to its end
+
+`communicate` runs a program with an input and waits for all of its output, at most `timeout` seconds:
+
+```python
+from turboframe import process
+
+done = await process.communicate("php", "-l", input=text.encode(), timeout=10)
+if done.timed_out:
+    ...                                  # killed and reaped
+elif done.code != 0:
+    show(done.text("err"))
+```
+
+Its standard input is empty unless you give one, so it never waits on a prompt. Out of time it is killed (its whole group with `group=True`) and reaped; cancelled, from a progress box's Esc, it is killed and the cancel goes on. A program that is not there raises `OSError`, yours to word.
+
+`command_line(argv)` shows a command as this system's shell would take it, and `split_arguments(text)` reads arguments typed on one line (Run > Parameters), quotes keeping spaces.
