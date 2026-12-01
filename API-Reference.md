@@ -10,6 +10,7 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | [[`turboframe.git`|API-turboframe.git]] | git through its machine formats: status, log, diffs, branches, remotes |
 | [[`turboframe.search`|API-turboframe.search]] | find and replace in plain text |
 | [[`turboframe.lsp`|API-turboframe.lsp]] | Language Server Protocol positions, snippets and hovers |
+| [[`turboframe.lsp.session`|API-turboframe.lsp.session]] | a language server's session: start it, speak to it, end it |
 | [[`turboframe.text`|API-turboframe.text]] | the glyph policy: ASCII and CP437 |
 | [[`turboframe.i18n`|API-turboframe.i18n]] | the framework's language |
 | [[`turboframe.ui.app`|API-turboframe.ui.app]] | DesktopApp, the base of an application |

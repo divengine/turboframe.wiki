@@ -25,10 +25,10 @@ Already on `main`, not yet released:
 - **Files**: open and save without losing a byte, list a project's files (`files`, see [[Files]]).
 - **Find in files**: a dialog and a results window over a project's files (`ui.findfiles`, see [[Search]]).
 - **File watching**: folders watched through the system's notifications, in the `watch` extra (`watch`, see [[Files]]).
+- **Language server sessions**: starting a server, its documents, completion, hovers, definitions, references, in the `lsp` extra (`lsp.session`, see [[LSP Helpers]]).
 
 Still in the applications, **not in TurboFrame yet**:
 
-- **Language server sessions**: starting a server, its messages, completion, definitions, references.
 - **A file explorer**: a project tree with file operations.
 - **Editor chrome**: an editor window over Textual's `TextArea`.
 - **Git windows**: changes, history, branches and blame, over the git service.
