@@ -15,6 +15,7 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | [[`turboframe.ui.desktop`|API-turboframe.ui.desktop]] | the menu bar, the status line, the command range |
 | [[`turboframe.ui.windows`|API-turboframe.ui.windows]] | windows, scroll bars, lists, the locations window |
 | [[`turboframe.ui.filter`|API-turboframe.ui.filter]] | type-to-filter lists and trees |
+| [[`turboframe.ui.findfiles`|API-turboframe.ui.findfiles]] | find in files: the dialog, the search, the results window |
 | [[`turboframe.ui.dialogs`|API-turboframe.ui.dialogs]] | message boxes, file, find, go to line, input dialogs |
 | [[`turboframe.ui.history`|API-turboframe.ui.history]] | input lines that remember |
 | [[`turboframe.ui.progress`|API-turboframe.ui.progress]] | the progress box |
