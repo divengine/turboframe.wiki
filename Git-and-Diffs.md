@@ -58,3 +58,35 @@ Two class attributes connect it to your application, once:
 - `DiffView.syntax = fn` gives the code your editor's colours: `fn(path, text)` returns, per line, `(start, end, token kind)`. `highlight_spans(text_area, text)` reads them from a Textual `TextArea` with a language.
 
 API: [[`turboframe.git`|API-turboframe.git]], [[`turboframe.ui.diffview`|API-turboframe.ui.diffview]].
+
+## The git windows
+
+`turboframe.ui.git` gives a desktop Turbo Pascal-style windows over the git service. Mix `GitMixin` into your `DesktopApp` (with `ExplorerMixin`, to mark the tree), put `git_menu_items()` in your menu bar, and send its commands to `git_command`:
+
+```python
+from turboframe.ui.app import DesktopApp
+from turboframe.ui.explorer import ExplorerMixin
+from turboframe.ui.git import GitMixin
+
+class Workbench(GitMixin, ExplorerMixin, DesktopApp):
+    GIT_FEATURES = frozenset({"blame", "branches", "stash"})    # a narrower Git menu; all of them by default
+
+    def on_mount(self) -> None:
+        self.start_git_watch()                                   # the state, every GIT_REFRESH seconds
+```
+
+| Window | What it shows |
+|---|---|
+| Changes | what is staged, changed and untracked, and each file's diff; stage, unstage, discard, commit (or amend) |
+| History | the commits, each one's files and diffs |
+| Branches | branches and stashes: switch, new branch, merge (its conflicts go to Changes), delete, stash, apply, drop |
+| Blame | who changed each line last, and that commit |
+| Git log | what git said, bounded, following its end |
+
+The diffs are `DiffView`s (unified or side by side); fetch, pull and push run under the progress box (see [[Progress]]). When git changes files that are open, editors without unsaved changes read them again, and the others are named.
+
+`GIT_FEATURES` takes any of `blame`, `branches`, `discard`, `amend`, `stash`, `merge`, `remote` and `new_branch`; what it leaves out is neither in the menus nor on the windows' keys. The hooks have defaults: `git_folder()` (your `folder`), `editors()` and `open_file()` (the explorer's), `explorer_tree()`, `place_git_window(window)` and `place_git_log(window)` (`insert_window`), and `show_git_status(state)`.
+
+`turboframe.ui.editor.LogWindow` is the log window on its own: `add(line)`, `set_lines(lines)`, at most `LIMIT` lines, for any program's output.
+
+API: [[`turboframe.ui.git`|API-turboframe.ui.git]].

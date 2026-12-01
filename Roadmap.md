@@ -29,10 +29,10 @@ Already on `main`, not yet released:
 - **Catalogue tooling**: an application's domain, its language chosen, its catalogues made and checked (`i18n`, `i18n_tools`, `testing.i18n`, see [[Languages]]).
 - **The editor**: an editor window over Textual's `TextArea`, with diagnostics, marks, gutter marks and completion (`ui.editor`, see [[The Editor]]).
 - **The explorer**: a project tree with file operations, members and folder watching (`ui.explorer`, `ui.localmenu`, see [[The Explorer]]).
+- **Git windows**: changes, history, branches, stashes and blame, with the features an application offers (`ui.git`, see [[Git and Diffs]]).
 
-Still in the applications, **not in TurboFrame yet**:
+Still in the applications, **not in TurboFrame yet**: the application-level flows that tie these together (open, save, close; the language server in the editor; Search > Find), and a few small shared pieces.
 
-- **Git windows**: changes, history, branches and blame, over the git service.
 
 ## Stage 2
 

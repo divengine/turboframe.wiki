@@ -6,13 +6,13 @@ The editor: a Textual `TextArea` with syntax colours, in a Turbo Vision window.
 
 `CodeEditor` is a `TextArea` as a selectable Turbo Vision view: the current palette's colours (Options > Colors), Borland's block selection drawn over the syntax colours, Enter that keeps the indentation, Esc that stays in the editor, and the cursor revealed with its line in the middle. Over the syntax it draws a language server's diagnostics and the application's marks; in the gutter, git's changed lines and a debugger's breakpoints and current line. It hosts the completion list, a call's signature, a completion's documentation and a hover (`turboframe.ui.completion`), asking the application for them.
 
-`EditorWindow` owns one file: the text it was read with (`saved_text`), the stamp of the file on disk (`turboframe.files`), and its editor. It is *dirty* while the editor's text differs from the saved one; its bottom border shows `* 12:5`. A window without a file is untitled (`NONAME01`). `OutputWindow` shows text read-only in Turbo Pascal's Output colours.
+`EditorWindow` owns one file: the text it was read with (`saved_text`), the stamp of the file on disk (`turboframe.files`), and its editor. It is *dirty* while the editor's text differs from the saved one; its bottom border shows `* 12:5`. A window without a file is untitled (`NONAME01`). `OutputWindow` shows text read-only in Turbo Pascal's Output colours. `LogWindow` is an Output window that follows a log: the last `LIMIT` lines, the cursor at the end.
 
 Textual's tree-sitter grammars colour the languages it knows when `textual[syntax]` is installed; their capture names are TurboFrame's token kinds (`themes.treesitter_tokens`).
 
 ## Contents
 
-[`EDITOR`](#editor), [`OUTPUT`](#output), [`SELECTION`](#selection), [`MARGIN_MARKS`](#margin_marks), [`COMPLETE_KEYS`](#complete_keys), [`LANGUAGES`](#languages), [`theme_name`](#theme_name), [`editor_theme`](#editor_theme), [`output_theme`](#output_theme), [`all_themes`](#all_themes), [`language_for`](#language_for), [`CodeEditor`](#class-codeeditor), [`EditorWindow`](#class-editorwindow), [`OutputWindow`](#class-outputwindow)
+[`EDITOR`](#editor), [`OUTPUT`](#output), [`SELECTION`](#selection), [`MARGIN_MARKS`](#margin_marks), [`COMPLETE_KEYS`](#complete_keys), [`LANGUAGES`](#languages), [`theme_name`](#theme_name), [`editor_theme`](#editor_theme), [`output_theme`](#output_theme), [`all_themes`](#all_themes), [`language_for`](#language_for), [`CodeEditor`](#class-codeeditor), [`EditorWindow`](#class-editorwindow), [`OutputWindow`](#class-outputwindow), [`LogWindow`](#class-logwindow)
 
 ### `EDITOR`
 
@@ -143,3 +143,15 @@ OutputWindow(title: str = '', number: int = 0)
 Text to read, not to edit (what a program printed, a rendered result), in the Output window's colours. `show(title, text)` replaces it.
 
 - **`show(title: str, text: str) -> None`**
+
+### class `LogWindow`
+
+```python
+class LogWindow(OutputWindow)
+LogWindow(title: str = '', number: int = 0)
+```
+
+What a program said, line by line (git, a package manager, a web server): read only, in the Output window's colours, at most `LIMIT` lines (the oldest go), the cursor on the last one. `add(line)` appends a line; `set_lines(lines)` replaces them all (a log kept elsewhere).
+
+- **`add(line: str) -> None`**
+- **`set_lines(lines) -> None`**

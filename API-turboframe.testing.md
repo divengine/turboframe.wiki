@@ -23,7 +23,7 @@ Helpers for an application's tests (pytest and Textual's Pilot).
 def dialog_ready(app) -> bool
 ```
 
-A dialog is up and takes keys: its screen is pushed, the dialog is mounted, and the widget with the focus is mounted. The screen is pushed first; keys pressed before the rest are lost.
+A dialog is up and takes keys: its screen is pushed, the dialog is mounted and done starting (a dialog of `turboframe.ui.dialogs`: its text selected), and the widget with the focus is mounted. The screen is pushed first; keys pressed before the rest are lost, or replaced when the text is selected after them.
 
 ### `isolated_config`
 
