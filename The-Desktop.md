@@ -84,3 +84,12 @@ See [[Windows and Lists]] for the windows themselves.
 Many terminals send Alt+F as two bytes, Esc and `f`. Textual reads that as two keys. `fix_alt_keys()` makes Textual read Esc followed at once by a letter or a digit as Alt+that key. `DesktopApp` calls it; an application that does not use `DesktopApp` calls it once, before its `App` starts. It is idempotent. On macOS, Option+digit no longer types its symbol in a text field.
 
 API: [[`turboframe.ui.app`|API-turboframe.ui.app]], [[`turboframe.ui.desktop`|API-turboframe.ui.desktop]], [[`turboframe.ui.compat`|API-turboframe.ui.compat]].
+
+## A command palette, a language dialog, recent files
+
+- `turboframe.ui.palette.PaletteMixin`: Go to file (the folder's files, the recent ones first) and a palette of every menu command, both ranked by fuzzy matching. Bind `palette()` and `palette(commands=True)` to your keys (Ctrl+P and Alt+P, for example); `palette_items`, `palette_open` and `palette_run` are the hooks.
+- `turboframe.ui.language.LanguageMixin`: Options > Language over your `Domain` (see [[Languages]]), stored in your store under `"language"`, applied at the next start with `choose_language(setting=...)`.
+- `turboframe.recent.Recent(store)`: recently opened folders and files, at most `limit` of each.
+- Scroll bars draw whole-cell thumbs, as Turbo Vision's, because Textual's eighth-cell glyphs are not CP437 (see [[Glyphs]]); `DesktopApp.CELL_SCROLLBARS = False` keeps Textual's.
+
+API: [[`turboframe.ui.palette`|API-turboframe.ui.palette]], [[`turboframe.ui.language`|API-turboframe.ui.language]], [[`turboframe.recent`|API-turboframe.recent]].

@@ -6,6 +6,7 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 |---|---|
 | [[`turboframe.process`|API-turboframe.process]] | child processes that end with the application; run a command |
 | [[`turboframe.config`|API-turboframe.config]] | an application's settings in a JSON file: the store the components take |
+| [[`turboframe.recent`|API-turboframe.recent]] | the folders and files opened lately, over a store |
 | [[`turboframe.files`|API-turboframe.files]] | a project's files: open and save them safely, list them, read them to search |
 | [[`turboframe.watch`|API-turboframe.watch]] | folders watched for changes made outside the application |
 | [[`turboframe.git`|API-turboframe.git]] | git through its machine formats: status, log, diffs, branches, remotes |
@@ -20,11 +21,13 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | [[`turboframe.ui.windows`|API-turboframe.ui.windows]] | windows, scroll bars, lists, the locations window |
 | [[`turboframe.ui.filter`|API-turboframe.ui.filter]] | type-to-filter lists and trees |
 | [[`turboframe.ui.findfiles`|API-turboframe.ui.findfiles]] | find in files: the dialog, the search, the results window |
+| [[`turboframe.ui.palette`|API-turboframe.ui.palette]] | Go to file and the command palette: fuzzy matching, the dialog, the mixin |
 | [[`turboframe.ui.dialogs`|API-turboframe.ui.dialogs]] | message boxes, file, find, go to line, input dialogs |
 | [[`turboframe.ui.history`|API-turboframe.ui.history]] | input lines that remember |
 | [[`turboframe.ui.progress`|API-turboframe.ui.progress]] | the progress box |
 | [[`turboframe.ui.themes`|API-turboframe.ui.themes]] | palettes, colour roles, colour depth |
 | [[`turboframe.ui.colors`|API-turboframe.ui.colors]] | Options > Colors |
+| [[`turboframe.ui.language`|API-turboframe.ui.language]] | Options > Language: the interface's language, from the next start |
 | [[`turboframe.ui.shadow`|API-turboframe.ui.shadow]] | Turbo Vision's drop shadows |
 | [[`turboframe.ui.icons`|API-turboframe.ui.icons]] | file marks |
 | [[`turboframe.ui.diffview`|API-turboframe.ui.diffview]] | the diff viewer |
@@ -37,7 +40,7 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | [[`turboframe.ui.editing`|API-turboframe.ui.editing]] | the editors' flows: new, open, save, save as, close, go to line |
 | [[`turboframe.ui.searching`|API-turboframe.ui.searching]] | Find, Replace and Search again in the editor |
 | [[`turboframe.ui.lsp`|API-turboframe.ui.lsp]] | language servers in the editors: completion, diagnostics, definitions, references |
-| [[`turboframe.ui.compat`|API-turboframe.ui.compat]] | terminal compatibility (Alt keys) |
+| [[`turboframe.ui.compat`|API-turboframe.ui.compat]] | terminal compatibility (Alt keys, scroll bars in whole cells) |
 | [[`turboframe.testing`|API-turboframe.testing]] | test helpers and fixtures |
 | [[`turboframe.testing.i18n`|API-turboframe.testing.i18n]] | checks of an application's catalogues, for its tests |
 | [[`turboframe.testing.terminal`|API-turboframe.testing.terminal]] | the real-terminal test plugin |

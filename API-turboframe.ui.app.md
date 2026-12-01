@@ -7,6 +7,9 @@ The base of a TurboFrame application: what every desktop does before its own fea
 `DesktopApp` is a textual-vision `Application` that:
 
 - fixes Alt+letter and Alt+digit in the terminal (`turboframe.ui.compat`);
+- draws the thumbs of Textual's scroll bars in whole cells, CP437 as the rest of
+  the screen (`compat.install_cell_scrollbars`; `CELL_SCROLLBARS = False`
+  leaves Textual's eighths);
 - starts in the palette and colour depth its store keeps (`colors_store`:
   `palette`, `colors`; Options > Colors writes them, see
   `turboframe.ui.colors.ColorsMixin`), or in those given to it;
