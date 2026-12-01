@@ -29,6 +29,8 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | [[`turboframe.ui.diffview`|API-turboframe.ui.diffview]] | the diff viewer |
 | [[`turboframe.ui.completion`|API-turboframe.ui.completion]] | the completion list and the signature or documentation box |
 | [[`turboframe.ui.editor`|API-turboframe.ui.editor]] | the editor, its window, the Output window |
+| [[`turboframe.ui.localmenu`|API-turboframe.ui.localmenu]] | Borland's local menu (Alt+F10, a right click) at a place on the screen |
+| [[`turboframe.ui.explorer`|API-turboframe.ui.explorer]] | the file explorer: the folder's tree, its file operations, files that unfold |
 | [[`turboframe.ui.compat`|API-turboframe.ui.compat]] | terminal compatibility (Alt keys) |
 | [[`turboframe.testing`|API-turboframe.testing]] | test helpers and fixtures |
 | [[`turboframe.testing.i18n`|API-turboframe.testing.i18n]] | checks of an application's catalogues, for its tests |

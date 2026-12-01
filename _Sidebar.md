@@ -27,6 +27,7 @@
 * [[Languages]]
 * [[LSP Helpers]]
 * [[The Editor]]
+* [[The Explorer]]
 * [[Completion]]
 
 **Reference**
