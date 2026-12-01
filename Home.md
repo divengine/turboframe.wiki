@@ -58,6 +58,6 @@ Hello().run()
 
 TurboFrame gathers what two terminal applications built and proved in daily use: [divide](https://github.com/divengine/divide), an IDE for code generators, and [turbodoo](https://github.com/divengine/turbodoo), a workbench for Odoo developers. You do not need either to use it. TurboFrame never depends on an application, and every component here runs and is tested on its own.
 
-**Status: pre-alpha.** The API may still change before the first release; pin a commit (see [[Installation]]). What exists and what is planned: [[Roadmap]].
+**Status: alpha, [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0).** Before 1.0, a minor release may change the API, and its notes say how to migrate; pin a release (see [[Installation]]). What exists and what is planned: [[Roadmap]].
 
 TurboFrame is part of [Divengine](https://github.com/divengine) and is free software under the GPL-3.0-or-later. Source code: [divengine/turboframe](https://github.com/divengine/turboframe).

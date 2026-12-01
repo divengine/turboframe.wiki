@@ -1,8 +1,8 @@
 # Roadmap
 
-TurboFrame is **pre-alpha**: the components below are in use in two applications and tested, but the API may change before the first release.
+TurboFrame is **alpha**. The first release is [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
 
-## Available now (stage 1)
+## In v0.1.0
 
 | Area | Modules |
 |---|---|
@@ -15,9 +15,9 @@ TurboFrame is **pre-alpha**: the components below are in use in two applications
 | Tests | `testing` (Pilot helpers, `isolated_config`), `testing.terminal` (the real-terminal plugin) |
 | Platforms | Linux and Windows, both required in CI |
 
-## Planned (stage 2)
+## Completing stage 1 (planned for v0.2.0)
 
-These exist in the applications TurboFrame comes from and are candidates to be extracted. They are **not in TurboFrame yet**:
+Stage 1 gathers the generic infrastructure the applications TurboFrame comes from already have. These parts exist there and are being extracted. They are **not in TurboFrame yet**:
 
 - **Find in files**: a dialog and a results window over a project's files.
 - **Language server sessions**: starting a server, its messages, completion, definitions, references.
@@ -28,10 +28,13 @@ These exist in the applications TurboFrame comes from and are candidates to be e
 - **Git windows**: changes, history, branches and blame, over the git service.
 - **Catalogue tooling** for an application's translations.
 
+## Stage 2
+
+New components that the applications do not have yet, inspired by other terminal frameworks, come after stage 1 is complete and adopted.
+
 ## Later, or not at all
 
 - **macOS** support, when there is a reason to support it.
-- A first **release** with a version tag; until then, pin a commit.
-- Help engines, debuggers and domain features stay in applications.
+- Domain features (languages, generators, a particular platform's tools) stay in applications.
 
 Progress is tracked in the [repository's issues](https://github.com/divengine/turboframe/issues).

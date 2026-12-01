@@ -2,22 +2,22 @@
 
 ## Depending on TurboFrame
 
-TurboFrame is distributed from GitHub, not PyPI. Pin a commit (or, once there are releases, a tag) in your `pyproject.toml`:
+TurboFrame is distributed from GitHub, not PyPI: its [Releases](https://github.com/divengine/turboframe/releases) carry the wheel, the sdist and their `SHA256SUMS`. Pin a release tag in your `pyproject.toml`:
 
 ```toml
 [project]
 dependencies = [
-    "turboframe @ git+https://github.com/divengine/turboframe@<commit-sha>",
+    "turboframe @ git+https://github.com/divengine/turboframe@v0.1.0",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.23"]
-acceptance = ["turboframe[terminal] @ git+https://github.com/divengine/turboframe@<commit-sha>"]
+acceptance = ["turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.1.0"]
 ```
 
 A direct reference (`@ git+...`) is allowed in your project's dependencies, but PyPI refuses packages that have one. To publish your application on PyPI, TurboFrame would have to be there too, which it is not. Distribute your application from GitHub, or as a binary.
 
-Moving to a newer TurboFrame is a change of that SHA, tested like any other change.
+Moving to a newer TurboFrame is a change of that tag, tested like any other change. Each release's notes list what changed and, before 1.0, how to migrate from an API change. A full commit SHA works the same way, to try a fix before it is released.
 
 ## What TurboFrame installs
 

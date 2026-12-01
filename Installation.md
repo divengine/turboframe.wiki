@@ -17,32 +17,32 @@ In a virtual environment:
 ```bash
 python -m venv .venv
 . .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install "turboframe @ git+https://github.com/divengine/turboframe@main"
+pip install "turboframe @ git+https://github.com/divengine/turboframe@v0.1.0"
 ```
 
-`@main` installs the latest commit. For an application, pin a commit, so that every build gets the same code:
+A tag (`@v0.1.0`) always installs the same code. The [Releases](https://github.com/divengine/turboframe/releases) page lists every version, with its notes, its wheel, its sdist and their `SHA256SUMS`. You can install the wheel directly:
 
 ```bash
-pip install "turboframe @ git+https://github.com/divengine/turboframe@<commit-sha>"
+pip install "turboframe @ https://github.com/divengine/turboframe/releases/download/v0.1.0/turboframe-0.1.0-py3-none-any.whl"
 ```
+
+To try a fix before it is released, pin a full commit SHA instead (`@<commit-sha>`); `@main` follows the latest commit and is for experiments only.
 
 In your project's `pyproject.toml`:
 
 ```toml
 [project]
 dependencies = [
-    "turboframe @ git+https://github.com/divengine/turboframe@<commit-sha>",
+    "turboframe @ git+https://github.com/divengine/turboframe@v0.1.0",
 ]
 ```
-
-There are no released versions yet. When there are, a tag (`@v0.1.0`) works the same way.
 
 ## The real-terminal test extra
 
 The plugin that tests your application in a real terminal (see [[Testing]]) needs two more packages, [tui-test](https://github.com/microsoft/tui-test) and [psutil](https://github.com/giampaolo/psutil). Install them with the `terminal` extra:
 
 ```bash
-pip install "turboframe[terminal] @ git+https://github.com/divengine/turboframe@main"
+pip install "turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.1.0"
 ```
 
 ## Check it
