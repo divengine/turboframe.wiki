@@ -12,7 +12,8 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | [[`turboframe.lsp`|API-turboframe.lsp]] | Language Server Protocol positions, snippets and hovers |
 | [[`turboframe.lsp.session`|API-turboframe.lsp.session]] | a language server's session: start it, speak to it, end it |
 | [[`turboframe.text`|API-turboframe.text]] | the glyph policy: ASCII and CP437 |
-| [[`turboframe.i18n`|API-turboframe.i18n]] | the framework's language |
+| [[`turboframe.i18n`|API-turboframe.i18n]] | the framework's language, an application's domain, the language chosen |
+| [[`turboframe.i18n_tools`|API-turboframe.i18n_tools]] | extract, update, compile and check an application's catalogues |
 | [[`turboframe.ui.app`|API-turboframe.ui.app]] | DesktopApp, the base of an application |
 | [[`turboframe.ui.desktop`|API-turboframe.ui.desktop]] | the menu bar, the status line, the command range |
 | [[`turboframe.ui.windows`|API-turboframe.ui.windows]] | windows, scroll bars, lists, the locations window |
@@ -29,4 +30,5 @@ Every public module, generated from the code (`tools/wiki_api.py`): what it expo
 | [[`turboframe.ui.completion`|API-turboframe.ui.completion]] | the completion list and the signature or documentation box |
 | [[`turboframe.ui.compat`|API-turboframe.ui.compat]] | terminal compatibility (Alt keys) |
 | [[`turboframe.testing`|API-turboframe.testing]] | test helpers and fixtures |
+| [[`turboframe.testing.i18n`|API-turboframe.testing.i18n]] | checks of an application's catalogues, for its tests |
 | [[`turboframe.testing.terminal`|API-turboframe.testing.terminal]] | the real-terminal test plugin |

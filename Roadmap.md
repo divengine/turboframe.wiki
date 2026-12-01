@@ -26,13 +26,13 @@ Already on `main`, not yet released:
 - **Find in files**: a dialog and a results window over a project's files (`ui.findfiles`, see [[Search]]).
 - **File watching**: folders watched through the system's notifications, in the `watch` extra (`watch`, see [[Files]]).
 - **Language server sessions**: starting a server, its documents, completion, hovers, definitions, references, in the `lsp` extra (`lsp.session`, see [[LSP Helpers]]).
+- **Catalogue tooling**: an application's domain, its language chosen, its catalogues made and checked (`i18n`, `i18n_tools`, `testing.i18n`, see [[Languages]]).
 
 Still in the applications, **not in TurboFrame yet**:
 
 - **A file explorer**: a project tree with file operations.
 - **Editor chrome**: an editor window over Textual's `TextArea`.
 - **Git windows**: changes, history, branches and blame, over the git service.
-- **Catalogue tooling** for an application's translations.
 
 ## Stage 2
 
