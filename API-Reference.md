@@ -1,0 +1,27 @@
+# API reference
+
+Every public module, generated from the code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract.
+
+| Module | What it is |
+|---|---|
+| [[`turboframe.process`|API-turboframe.process]] | child processes that end with the application; run a command |
+| [[`turboframe.git`|API-turboframe.git]] | git through its machine formats: status, log, diffs, branches, remotes |
+| [[`turboframe.search`|API-turboframe.search]] | find and replace in plain text |
+| [[`turboframe.lsp`|API-turboframe.lsp]] | Language Server Protocol positions, snippets and hovers |
+| [[`turboframe.text`|API-turboframe.text]] | the glyph policy: ASCII and CP437 |
+| [[`turboframe.i18n`|API-turboframe.i18n]] | the framework's language |
+| [[`turboframe.ui.app`|API-turboframe.ui.app]] | DesktopApp, the base of an application |
+| [[`turboframe.ui.desktop`|API-turboframe.ui.desktop]] | the menu bar, the status line, the command range |
+| [[`turboframe.ui.windows`|API-turboframe.ui.windows]] | windows, scroll bars, lists, the locations window |
+| [[`turboframe.ui.filter`|API-turboframe.ui.filter]] | type-to-filter lists and trees |
+| [[`turboframe.ui.dialogs`|API-turboframe.ui.dialogs]] | message boxes, file, find, go to line, input dialogs |
+| [[`turboframe.ui.history`|API-turboframe.ui.history]] | input lines that remember |
+| [[`turboframe.ui.progress`|API-turboframe.ui.progress]] | the progress box |
+| [[`turboframe.ui.themes`|API-turboframe.ui.themes]] | palettes, colour roles, colour depth |
+| [[`turboframe.ui.colors`|API-turboframe.ui.colors]] | Options > Colors |
+| [[`turboframe.ui.shadow`|API-turboframe.ui.shadow]] | Turbo Vision's drop shadows |
+| [[`turboframe.ui.icons`|API-turboframe.ui.icons]] | file marks |
+| [[`turboframe.ui.diffview`|API-turboframe.ui.diffview]] | the diff viewer |
+| [[`turboframe.ui.compat`|API-turboframe.ui.compat]] | terminal compatibility (Alt keys) |
+| [[`turboframe.testing`|API-turboframe.testing]] | test helpers and fixtures |
+| [[`turboframe.testing.terminal`|API-turboframe.testing.terminal]] | the real-terminal test plugin |

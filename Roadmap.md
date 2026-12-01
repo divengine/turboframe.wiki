@@ -1,0 +1,37 @@
+# Roadmap
+
+TurboFrame is **pre-alpha**: the components below are in use in two applications and tested, but the API may change before the first release.
+
+## Available now (stage 1)
+
+| Area | Modules |
+|---|---|
+| Application base | `ui.app` (`DesktopApp`), `ui.desktop` (menu bar, status line, command range), `ui.compat` (Alt keys) |
+| Windows and lists | `ui.windows` (windows, scroll bars, lists, the locations window), `ui.filter` (type to filter) |
+| Dialogs | `ui.dialogs` (message boxes, File, Find and Replace, Go to line, input), `ui.history`, `ui.progress`, `ui.colors` |
+| Look | `ui.themes` (nine themes, colour roles, colour depth), `ui.shadow`, `ui.icons`, `text` (glyph policy) |
+| Tasks | `process` (child processes, commands), `git` (the git service), `ui.diffview`, `search`, `lsp` (positions, snippets, hovers) |
+| Languages | `i18n` (English, Spanish) |
+| Tests | `testing` (Pilot helpers, `isolated_config`), `testing.terminal` (the real-terminal plugin) |
+| Platforms | Linux and Windows, both required in CI |
+
+## Planned (stage 2)
+
+These exist in the applications TurboFrame comes from and are candidates to be extracted. They are **not in TurboFrame yet**:
+
+- **Find in files**: a dialog and a results window over a project's files.
+- **Language server sessions**: starting a server, its messages, completion, definitions, references.
+- **Completion popups** for an editor.
+- **A file explorer**: a project tree with file operations.
+- **File watching**, as an optional extra.
+- **Editor chrome**: an editor window over Textual's `TextArea`.
+- **Git windows**: changes, history, branches and blame, over the git service.
+- **Catalogue tooling** for an application's translations.
+
+## Later, or not at all
+
+- **macOS** support, when there is a reason to support it.
+- A first **release** with a version tag; until then, pin a commit.
+- Help engines, debuggers and domain features stay in applications.
+
+Progress is tracked in the [repository's issues](https://github.com/divengine/turboframe/issues).

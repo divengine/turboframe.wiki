@@ -1,1 +1,63 @@
-Welcome to the turboframe wiki!
+# TurboFrame
+
+**Desktop applications for the terminal, the Turbo Vision way, in Python.**
+
+TurboFrame is a Python framework for desktop-style terminal applications. Your application gets overlapping, numbered windows, drop-down menus, dialogs with shadows, a status line that always shows the next key, themes from Turbo Pascal's blue to green phosphor, and a progress box for long jobs. It is built on [Textual](https://github.com/Textualize/textual) and [textual-vision](https://github.com/karellen/textual-vision), and it runs anywhere there is a terminal: on your machine, over SSH, inside tmux.
+
+![A TurboFrame desktop: four windows, menus and a status line](images/desktop.png)
+
+## What you can build with it
+
+- **A desktop in a few lines.** Subclass `DesktopApp`, describe your menus and status line, and you have themes, shadows, a menu bar (F10 or Alt+letter), numbered windows (Alt+1..9, F6) and a clean exit. See [[Your First Application]] and [[The Desktop]].
+- **Windows and lists.** Framed windows with Turbo Vision's scroll bars, lists and trees you filter by typing, and a locations window that jumps to a place. See [[Windows and Lists]].
+- **Dialogs.** Message boxes, File Open with folders and wildcards, Find and Replace, Go to line, input lines with histories, and Options > Colors. See [[Dialogs]] and [[Histories]].
+- **Themes.** Nine palettes: Turbo Pascal, Turbo C, Free Pascal, a modern dark theme and five phosphor screens. They share colour roles between your CSS and your code, and the colour depth runs from 16 colours to true colour. See [[Themes and Colors]].
+- **Tasks.** A progress box with Esc to stop, a command runner that streams output and never waits on a prompt, a git service and a diff viewer. See [[Progress]], [[Processes]] and [[Git and Diffs]].
+- **Tests that see what users see.** Pilot helpers, and a pytest plugin that drives your application in a real terminal. See [[Testing]].
+
+| | |
+|---|---|
+| ![Windows, F6, Tile and a filtered list](images/windows.gif) | ![Options > Colors previews every theme](images/themes.gif) |
+| Numbered windows, F6, Tile, and a list you filter by typing | Options > Colors: every theme, previewed as you reach it |
+| ![Find with its history, File Open](images/dialogs.gif) | ![A job under the progress box](images/progress.gif) |
+| Find with its history, then File Open | A job under the progress box, then a command's output |
+
+## Start here
+
+1. [[Installation]]: Python 3.11 or later, from GitHub.
+2. [[Your First Application]]: a desktop in a few lines, then the tutorial grows it step by step:
+   [[windows and menus|Tutorial Windows and Menus]], [[dialogs|Tutorial Dialogs]],
+   [[themes|Tutorial Themes]] and [[tasks|Tutorial Tasks]].
+3. The guides, one per component (see the sidebar), and the [[API Reference]] for every public name.
+4. [[Testing]], [[Packaging]], [[Platforms]] and [[Troubleshooting]] when you need them.
+
+## A first look
+
+```python
+from textual_vision.constants import Command
+from textual_vision.menus import Menu, MenuItem, SubMenu
+from textual_vision.status_line import StatusDef, StatusItem
+
+from turboframe.ui.app import DesktopApp
+
+
+class Hello(DesktopApp):
+    def init_menu_bar(self):
+        return Menu([SubMenu("~F~ile", MenuItem("E~x~it", Command.QUIT, "Alt+X"))])
+
+    def init_status_line(self):
+        return [StatusDef(0, 0xFFFF, [StatusItem("~Alt+X~ Exit", "alt+x", Command.QUIT)])]
+
+
+Hello().run()
+```
+
+![The application above](images/hello.png)
+
+## Where it comes from
+
+TurboFrame gathers what two terminal applications built and proved in daily use: [divide](https://github.com/divengine/divide), an IDE for code generators, and [turbodoo](https://github.com/divengine/turbodoo), a workbench for Odoo developers. You do not need either to use it. TurboFrame never depends on an application, and every component here runs and is tested on its own.
+
+**Status: pre-alpha.** The API may still change before the first release; pin a commit (see [[Installation]]). What exists and what is planned: [[Roadmap]].
+
+TurboFrame is part of [Divengine](https://github.com/divengine) and is free software under the GPL-3.0-or-later. Source code: [divengine/turboframe](https://github.com/divengine/turboframe).
