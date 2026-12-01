@@ -24,12 +24,12 @@ Already on `main`, not yet released:
 - **Completion**: the completion list and the signature box (`ui.completion`, see [[Completion]]).
 - **Files**: open and save without losing a byte, list a project's files (`files`, see [[Files]]).
 - **Find in files**: a dialog and a results window over a project's files (`ui.findfiles`, see [[Search]]).
+- **File watching**: folders watched through the system's notifications, in the `watch` extra (`watch`, see [[Files]]).
 
 Still in the applications, **not in TurboFrame yet**:
 
 - **Language server sessions**: starting a server, its messages, completion, definitions, references.
 - **A file explorer**: a project tree with file operations.
-- **File watching**, as an optional extra.
 - **Editor chrome**: an editor window over Textual's `TextArea`.
 - **Git windows**: changes, history, branches and blame, over the git service.
 - **Catalogue tooling** for an application's translations.

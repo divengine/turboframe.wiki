@@ -1,6 +1,6 @@
 # Files
 
-`turboframe.files` opens, saves and lists a project's files. It needs no user interface, so a command-line tool or a service can use it too.
+`turboframe.files` opens, saves and lists a project's files, and `turboframe.watch` says when they change. It needs no user interface, so a command-line tool or a service can use it too.
 
 ## Open and save without losing a byte
 
@@ -39,3 +39,41 @@ for rel in project_files(Path("."), limit=20000):   # "src/app.py", with /
 `read_text` is for searching, not editing: it returns None for a large, binary or unreadable file, replaces bytes that are not UTF-8, and makes every newline `\n`.
 
 API: [[`turboframe.files`|API-turboframe.files]].
+
+## Watch folders
+
+`turboframe.watch` tells an application when entries appear, disappear or move in the folders it shows, through the system's own notifications (inotify on Linux, ReadDirectoryChangesW on Windows, FSEvents on macOS). Nothing is polled. It needs the `watch` extra:
+
+```bash
+pip install "turboframe[watch] @ git+https://github.com/divengine/turboframe@<tag>"
+```
+
+```python
+from turboframe.watch import Batch, FolderWatcher
+
+class ProjectTree(Tree):
+    def on_mount(self) -> None:
+        self.watcher = FolderWatcher(self.changed, self.refused)
+        self.watcher.set_folders(self.open_folders())   # the folders the tree shows unfolded
+
+    def changed(self, batch: Batch) -> None:             # on watchdog's thread: move to the app's
+        self.app.call_from_thread(self.reload, batch)
+
+    def reload(self, batch: Batch) -> None:
+        if self.watcher.is_current(batch):                # not for a set of folders changed since
+            for folder in batch.folders:                  # batch.everything: too many, all of them
+                ...                                       # compare with the disk, reload if it differs
+
+    def refused(self, folder, why: str) -> None:         # a limit, permissions, a network drive: said once
+        self.app.call_from_thread(self.app.notify, why, severity="warning")
+
+    def on_unmount(self) -> None:
+        self.watcher.stop()                               # every watch and thread ends
+```
+
+- Each folder is watched alone, not recursively; give the watcher the folders you show (`MAX_WATCHED`, 64, at most).
+- A file's contents changing is not a change of its folder; a move affects both folders.
+- Events are gathered for a moment (`DELAY`) and handed over once, without repeats. A storm, such as a checkout, becomes one batch with `everything=True` instead of a long list.
+- `set_folders` with the same set changes nothing; a different set makes batches already gathered stale (`is_current`).
+
+API: [[`turboframe.watch`|API-turboframe.watch]].
