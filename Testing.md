@@ -86,4 +86,4 @@ async def test_exit_leaves_nothing(box, evidence, checkpoint, no_process_left, t
 
 TurboFrame's own [acceptance/terminal](https://github.com/divengine/turboframe/tree/main/acceptance/terminal) tests use exactly this, on Linux and Windows in CI.
 
-API: [[`turboframe.testing`|API-turboframe.testing]], [[`turboframe.testing.terminal`|API-turboframe.testing.terminal]].
+API: [`turboframe.testing`](API-turboframe.testing), [`turboframe.testing.terminal`](API-turboframe.testing.terminal).

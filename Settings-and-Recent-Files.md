@@ -135,4 +135,4 @@ async def test_starts_in_the_kept_theme(monkeypatch):
 
 To test with a real `JsonStore` without touching the user's files, use the `isolated_config` fixture: it points `XDG_CONFIG_HOME` (and `APPDATA` on Windows) at a temporary folder (see [[Testing]]).
 
-API: [[`turboframe.config`|API-turboframe.config]], [[`turboframe.recent`|API-turboframe.recent]], [[`turboframe.ui.history`|API-turboframe.ui.history]].
+API: [`turboframe.config`](API-turboframe.config), [`turboframe.recent`](API-turboframe.recent), [`turboframe.ui.history`](API-turboframe.ui.history).

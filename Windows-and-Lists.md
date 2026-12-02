@@ -96,4 +96,4 @@ A `TVWindow`'s scroll bars sit on its border, bound to its largest scrolling wid
 - `PassiveScrollBar` and `FrameScrollBar`: Turbo Vision's scroll bars, drawn by you or on a window's border.
 - `RuleFrame`, `IndicatorFrame`: the frames. `IndicatorFrame.set_indicator(text)` writes on the bottom border, as an editor's `* 12:5`. `Rule`, `VRule`, `HRule`: single lines in the frame's colour.
 
-API: [[`turboframe.ui.windows`|API-turboframe.ui.windows]], [[`turboframe.ui.filter`|API-turboframe.ui.filter]].
+API: [`turboframe.ui.windows`](API-turboframe.ui.windows), [`turboframe.ui.filter`](API-turboframe.ui.filter).

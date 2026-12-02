@@ -98,4 +98,4 @@ class NameDialog(TVDialog):
 
 A dialog is a Textual widget: an attribute of yours must not take a name Textual already uses (`name`, `title`, `id`, `screen`...), or setting it fails. What its input lines hold joins their histories when it ends with anything but Cancel. A dialog's `ready` becomes True once its own start-up is done (its text selected); `turboframe.testing.dialog_ready` waits for it, so a test's keys are never lost (see [[Testing]]). `_Dialog` is an older name of `TVDialog`.
 
-API: [[`turboframe.ui.dialogs`|API-turboframe.ui.dialogs]].
+API: [`turboframe.ui.dialogs`](API-turboframe.ui.dialogs).

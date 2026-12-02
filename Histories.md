@@ -54,10 +54,10 @@ class TableDialog(TVDialog):
 
 `HistoryInput(line, history_id, offer=callable)` offers what the callable returns instead of the history, such as values from a file. What is offered is not remembered.
 
-API: [[`turboframe.ui.history`|API-turboframe.ui.history]].
+API: [`turboframe.ui.history`](API-turboframe.ui.history).
 
 ## A store for your settings
 
 `turboframe.config.JsonStore("myapp")` is `~/.config/myapp/config.json` (`%APPDATA%` on Windows), and the store every component takes: `history.set_store(store)`, `DesktopApp.colors_store = store`, `DiffView.store = store`. It is described, with the keys each component keeps and the recent files, in [[Settings and Recent Files]].
 
-API: [[`turboframe.config`|API-turboframe.config]].
+API: [`turboframe.config`](API-turboframe.config).

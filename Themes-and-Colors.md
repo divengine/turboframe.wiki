@@ -107,4 +107,4 @@ icons.BY_EXTENSION.update({".sql": ("$", "lightgreen")})
 icons.BY_NAME.update({"Makefile": ("!", "yellow")})
 ```
 
-API: [[`turboframe.ui.themes`|API-turboframe.ui.themes]], [[`turboframe.ui.colors`|API-turboframe.ui.colors]], [[`turboframe.ui.shadow`|API-turboframe.ui.shadow]], [[`turboframe.ui.icons`|API-turboframe.ui.icons]].
+API: [`turboframe.ui.themes`](API-turboframe.ui.themes), [`turboframe.ui.colors`](API-turboframe.ui.colors), [`turboframe.ui.shadow`](API-turboframe.ui.shadow), [`turboframe.ui.icons`](API-turboframe.ui.icons).

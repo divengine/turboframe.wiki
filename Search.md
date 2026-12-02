@@ -35,7 +35,7 @@ Empty matches are skipped, so `a*` never loops. In literal mode, metacharacters 
 
 `SearchDialog` (see [[Dialogs]]) collects these options, and step 3 of the tutorial ([[Tutorial Dialogs]]) wires both to an editor by hand.
 
-API: [[`turboframe.search`|API-turboframe.search]].
+API: [`turboframe.search`](API-turboframe.search).
 
 ## Find and Replace in the editor
 
@@ -70,7 +70,7 @@ Bind your keys to the three commands (Ctrl+F, Ctrl+R, Ctrl+L, say; see [[Applica
 
 `initial_query(editor, last)` is the rule for the Find dialog's first text, on its own.
 
-API: [[`turboframe.ui.searching`|API-turboframe.ui.searching]].
+API: [`turboframe.ui.searching`](API-turboframe.ui.searching).
 
 ## Find in files
 
@@ -114,4 +114,4 @@ The mixin's hooks have defaults; override the ones your application does differe
 
 The last text and options stay in `search_text` and `search_options`, which your Search > Find can share. A second search reuses the results window (`find_results_window()`). The pieces work on their own too: `search(root, files, pattern, *, edited=None, limit=MAX_MATCHES, seconds=MAX_SECONDS)` returns `(hits, files_with_hits)`, `result_items(root, query, mask, hits, in_files)` the window's rows, and `masks("*.py;*.md")` and `wanted(rel, patterns)` the files a mask takes. The results window is a `LocationsWindow` (see [[Windows and Lists]]): Enter calls your `goto_location`, which `EditorMixin` gives.
 
-API: [[`turboframe.ui.findfiles`|API-turboframe.ui.findfiles]].
+API: [`turboframe.ui.findfiles`](API-turboframe.ui.findfiles).

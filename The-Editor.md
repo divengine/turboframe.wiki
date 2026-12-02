@@ -78,7 +78,7 @@ It calls your application's `editor_changed(window)` and `cursor_moved(window)`,
 
 `OutputWindow` and `LogWindow`, in the same module, show text to read: see [[Log and Output Windows]].
 
-API: [[`turboframe.ui.editor`|API-turboframe.ui.editor]].
+API: [`turboframe.ui.editor`](API-turboframe.ui.editor).
 
 ## The application's editing flows
 
@@ -122,13 +122,13 @@ Its methods, for your own commands: `new_file(text="")`, `await open_file(path)`
 
 `goto_location` takes offsets counted with `\n` newlines, as Find in files' results, references and problems give them, whatever the file's newlines (`select_in_lf`; `lf_location(text, offset)` converts one).
 
-API: [[`turboframe.ui.editing`|API-turboframe.ui.editing]].
+API: [`turboframe.ui.editing`](API-turboframe.ui.editing).
 
 ### SearchMixin
 
 Find, Replace (with its prompt and Change all) and Search again over the active editor, wrapping around, sharing the last text with Find in files. See [[Search]].
 
-API: [[`turboframe.ui.searching`|API-turboframe.ui.searching]].
+API: [`turboframe.ui.searching`](API-turboframe.ui.searching).
 
 ### LspMixin
 
@@ -168,4 +168,4 @@ Only an editor whose language is in its `SMART_LANGUAGES` (and that has a file) 
 
 The pure parts are exported too: `completion_result(items, text, offset, ...)` (a server's items as a `CompletionResult`), `signature_layout(found, width)`, `reference_items(root, found, texts)`, and the `ReferencesWindow` and `ProblemsWindow` (`LocationsWindow`s, see [[Windows and Lists]]).
 
-API: [[`turboframe.ui.lsp`|API-turboframe.ui.lsp]].
+API: [`turboframe.ui.lsp`](API-turboframe.ui.lsp).

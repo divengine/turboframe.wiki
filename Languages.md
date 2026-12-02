@@ -103,4 +103,4 @@ At the next start, `choose_language(setting=settings.get("language"))` applies i
 
 `LanguageDialog(codes, labels, current)` is the dialog alone: once it ends with OK, `chosen` is the code.
 
-API: [[`turboframe.i18n`|API-turboframe.i18n]], [[`turboframe.ui.language`|API-turboframe.ui.language]].
+API: [`turboframe.i18n`](API-turboframe.i18n), [`turboframe.ui.language`](API-turboframe.ui.language).

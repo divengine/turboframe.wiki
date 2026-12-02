@@ -113,7 +113,7 @@ class MyApp(DesktopApp):
 
 The scroll bars on a window's border (`FrameScrollBar`, see [[Windows and Lists]]) are Turbo Vision's own, drawn by textual-vision in CP437 whatever this setting says.
 
-API: [[`turboframe.ui.app`|API-turboframe.ui.app]], [[`turboframe.ui.desktop`|API-turboframe.ui.desktop]], [[`turboframe.ui.compat`|API-turboframe.ui.compat]].
+API: [`turboframe.ui.app`](API-turboframe.ui.app), [`turboframe.ui.desktop`](API-turboframe.ui.desktop), [`turboframe.ui.compat`](API-turboframe.ui.compat).
 
 ## Features you mix in
 

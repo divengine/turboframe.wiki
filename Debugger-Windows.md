@@ -104,4 +104,4 @@ The editor shows where the program is and where it stops (see [[The Editor]]):
 
 Start the debugger itself with `turboframe.process.start` so it ends with your application (see [[Processes]]).
 
-API: [[`turboframe.ui.debugwindows`|API-turboframe.ui.debugwindows]].
+API: [`turboframe.ui.debugwindows`](API-turboframe.ui.debugwindows).

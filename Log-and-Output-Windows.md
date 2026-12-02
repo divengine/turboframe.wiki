@@ -98,4 +98,4 @@ class MyApp(DesktopApp):
 
 A thread of your own (a library that blocks) must not touch the window: hand each line to the event loop with `self.call_from_thread(log.add, line)`.
 
-API: [[`turboframe.ui.editor`|API-turboframe.ui.editor]], [[`turboframe.process`|API-turboframe.process]].
+API: [`turboframe.ui.editor`](API-turboframe.ui.editor), [`turboframe.process`](API-turboframe.process).

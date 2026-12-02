@@ -67,4 +67,4 @@ Its standard input is empty unless you give one, so it never waits on a prompt. 
 
 To show what a command prints, in a window that follows it, see [[Log and Output Windows]].
 
-API: [[`turboframe.process`|API-turboframe.process]].
+API: [`turboframe.process`](API-turboframe.process).

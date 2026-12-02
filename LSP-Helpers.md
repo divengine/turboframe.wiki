@@ -27,7 +27,7 @@ hover = lsp.clean_hover(lsp.plain_markup(contents))  # a hover's Markdown as pla
 
 The protocol counts columns in UTF-16 code units; Python counts characters. An emoji is one character and two units. `line_starts(text)` gives the offsets of each line; pass it as `starts=` to `to_position` and `to_offset` for many conversions on the same text.
 
-API: [[`turboframe.lsp`|API-turboframe.lsp]].
+API: [`turboframe.lsp`](API-turboframe.lsp).
 
 ## A session with a server
 
@@ -105,10 +105,10 @@ The hooks of a subclass:
 - The server never prompts: its questions are answered as dismissed. Its own messages (errors, warnings) go to `on_message(text)`, its progress to `on_progress(token, title, percentage)` (`title` None when the work ends). The callbacks run on the event loop.
 - It ends with your application. It runs in a process group of its own, tracked by `turboframe.process` (see [[Processes]]); a `stop()` while it is starting, or a cancelled `start()`, ends it too, its children included. Each server has a temporary directory of its own (`TMPDIR`, `TEMP`, `TMP`), removed when it stops; those of applications no longer running are removed when the next server starts.
 
-API: [[`turboframe.lsp.session`|API-turboframe.lsp.session]].
+API: [`turboframe.lsp.session`](API-turboframe.lsp.session).
 
 ## In the editor
 
 `LspMixin` drives sessions for your editors: it starts the server a file needs, keeps it informed as you type, and answers the editor's completion, signatures and hovers. Its settings (`LSP_SERVERS`, `lsp_store`, `lsp_session_class = Session`) and hooks are in [[The Editor]]; the completion list and the signature box it fills are in [[Completion]].
 
-API: [[`turboframe.ui.lsp`|API-turboframe.ui.lsp]].
+API: [`turboframe.ui.lsp`](API-turboframe.ui.lsp).

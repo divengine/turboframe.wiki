@@ -48,7 +48,7 @@ for rel in project_files(Path("."), limit=20000):   # "src/app.py", with /; MAX_
 
 `read_text(path, max_bytes=MAX_TEXT_BYTES)` is for searching, not editing: it returns None for a file over 2 MB, a binary or an unreadable one, replaces bytes that are not UTF-8, and makes every newline `\n`. Find in files and the command palette's Go to file are built on these two (see [[Search]], [[Command Palette]]).
 
-API: [[`turboframe.files`|API-turboframe.files]].
+API: [`turboframe.files`](API-turboframe.files).
 
 ## Watch folders
 
@@ -91,4 +91,4 @@ class ProjectTree(Tree):
 - In tests, pass `observer_factory`: a callable that returns an object with watchdog's observer methods, so no thread or real notification is needed.
 - `set_folders` with the same set changes nothing; a different set makes batches already gathered stale (`is_current`).
 
-API: [[`turboframe.watch`|API-turboframe.watch]].
+API: [`turboframe.watch`](API-turboframe.watch).

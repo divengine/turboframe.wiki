@@ -167,4 +167,4 @@ if command == CM_OPEN:                      # None: closed with Esc or a click o
 - `LocalMenu(menu, at)` is the modal screen behind it, with Turbo Vision's shadow; it moves the menu to stay on the screen (above the place when there is no room below).
 - It answers only with the commands of the menu's enabled items (`menu_commands(menu)`), so any window can have one.
 
-API: [[`turboframe.ui.explorer`|API-turboframe.ui.explorer]], [[`turboframe.ui.localmenu`|API-turboframe.ui.localmenu]].
+API: [`turboframe.ui.explorer`](API-turboframe.ui.explorer), [`turboframe.ui.localmenu`](API-turboframe.ui.localmenu).

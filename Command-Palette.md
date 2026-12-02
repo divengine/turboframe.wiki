@@ -137,4 +137,4 @@ rank("app", [file_item(p) for p in ("src/myapp/app.py", "docs/apple.md")])
 - The dialog shows its frame a moment before its list is filled; an Enter typed in that moment is dropped (the letters are kept). Tests that type into it wait for the list first. See [issue #58](https://github.com/divengine/turboframe/issues/58).
 - Each time it opens, it lists the folder's files on the event loop, the command palette included; on a very large folder that takes a moment. See [issue #54](https://github.com/divengine/turboframe/issues/54).
 
-API: [[`turboframe.ui.palette`|API-turboframe.ui.palette]].
+API: [`turboframe.ui.palette`](API-turboframe.ui.palette).

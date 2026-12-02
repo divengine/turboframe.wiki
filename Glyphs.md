@@ -29,4 +29,4 @@ def test_only_ascii_and_cp437():
 
 It reports `path:line 'c' U+XXXX` for each one it finds.
 
-API: [[`turboframe.text`|API-turboframe.text]].
+API: [`turboframe.text`](API-turboframe.text).

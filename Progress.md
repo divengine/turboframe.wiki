@@ -47,4 +47,4 @@ The box ends filled whatever the verdict: the bar says how far the job got, the 
 
 ![A job under the progress box](images/progress.gif)
 
-API: [[`turboframe.ui.progress`|API-turboframe.ui.progress]].
+API: [`turboframe.ui.progress`](API-turboframe.ui.progress).

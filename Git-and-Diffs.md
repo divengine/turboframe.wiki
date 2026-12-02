@@ -68,7 +68,7 @@ Two class attributes connect it to your application, once:
 - `DiffView.store = settings` keeps the side-by-side choice, under `"git_diff_side_by_side"` (`load()` and `save()`; see [[Settings and Recent Files]]).
 - `DiffView.syntax = fn` gives the code your editor's colours: `fn(path, text)` returns, per line, `(start, end, token kind)`. `highlight_spans(text_area, text)` reads them from a Textual `TextArea` with a language.
 
-API: [[`turboframe.git`|API-turboframe.git]], [[`turboframe.ui.diffview`|API-turboframe.ui.diffview]].
+API: [`turboframe.git`](API-turboframe.git), [`turboframe.ui.diffview`](API-turboframe.ui.diffview).
 
 ## The git windows
 
@@ -137,4 +137,4 @@ The hooks have defaults; override the ones your application does differently:
 
 `git_offers(feature)` and `git_commands()` say what is offered; `git_state` is the last `Status` read.
 
-API: [[`turboframe.ui.git`|API-turboframe.ui.git]].
+API: [`turboframe.ui.git`](API-turboframe.ui.git).

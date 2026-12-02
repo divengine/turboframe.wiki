@@ -130,4 +130,4 @@ The other checks:
 
 TurboFrame's own Spanish catalogue is checked with these same functions.
 
-API: [[`turboframe.i18n_tools`|API-turboframe.i18n_tools]], [[`turboframe.testing.i18n`|API-turboframe.testing.i18n]].
+API: [`turboframe.i18n_tools`](API-turboframe.i18n_tools), [`turboframe.testing.i18n`](API-turboframe.testing.i18n).

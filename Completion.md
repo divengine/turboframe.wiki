@@ -81,4 +81,4 @@ The list opens under the cursor, or above it near the bottom of the screen, and 
 
 Colours come from the theme (`$surface`, `$text`, `$text-muted`, `$accent`); see [[Themes and Colors]].
 
-API: [[`turboframe.ui.completion`|API-turboframe.ui.completion]].
+API: [`turboframe.ui.completion`](API-turboframe.ui.completion).
