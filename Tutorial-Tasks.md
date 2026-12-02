@@ -171,4 +171,4 @@ When the job ends, `verdict(result)` gives a word ("Success"), whether it went w
 
 `with self.busy("Running Python"):` shows a spinner and the label in the status line until the block ends.
 
-That is the whole tutorial. The guides, in the sidebar, go further into each component, and the [[API Reference]] lists every public name.
+That is the desktop's part of the tutorial. [[Step 6|Tutorial Workbench]] puts TurboFrame's larger components together in a whole application: an editor with an explorer, search, a command palette and kept settings. The guides, in the sidebar, go further into each component, and the [[API Reference]] lists every public name.

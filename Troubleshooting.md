@@ -14,6 +14,14 @@ A character in that line is drawn two cells wide, or not at all, by your termina
 
 The terminal says it can show fewer colours than it can, which is common over SSH and in tmux: set Options > Colors > Colour depth to true colour, or start with `colors="truecolor"`. In tmux, also set `default-terminal` to `tmux-256color` and add the `RGB` feature for your terminal.
 
+## A key shown in a menu does nothing
+
+A menu item's key text (`"F3"`, `"Ctrl+P"`) is only shown, and works only while that menu is open. Bind the key with Textual's `BINDINGS` to an action that posts the command (see [[Application Mixins]]). A status line item's key works by itself.
+
+## The language server never starts
+
+`LspMixin` sends an editor to a server only when the editor's language is in its `SMART_LANGUAGES`, the file is saved somewhere (not untitled), one of `LSP_SERVERS` has that `language`, and its command is found (see [[The Editor]]). The status line's `lsp_status()` says which of these is missing. Install the `lsp` extra too.
+
 ## A dialog ignores the first keys in a test
 
 Keys pressed before the dialog's focused control is mounted are lost. Wait for `dialog_ready(app)` first (see [[Testing]]).
@@ -22,9 +30,9 @@ Keys pressed before the dialog's focused control is mounted are lost. Wait for `
 
 Textual calls these handlers on every class of the hierarchy, the subclass's first, until one calls `message.prevent_default()`. Define them once and dispatch to methods you override. The tutorial's `start()` and `handle()` show the pattern ([[Your First Application]]).
 
-## `app.query(...)` fails with "str object is not callable"
+## `app.query(...)` fails with "str object is not callable", or "property 'name' has no setter"
 
-An attribute of your application has the name of a Textual method: `query`, `screen`, `title`, `log`... Rename it.
+An attribute of your application, a window or a dialog has the name of a Textual method or property: `query`, `screen`, `title`, `log`, `name`... Rename it (`project_name`).
 
 ## `CancelledError` when starting a process
 

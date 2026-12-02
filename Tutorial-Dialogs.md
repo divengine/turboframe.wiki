@@ -185,7 +185,7 @@ async def choose_file(self) -> None:
 
 Every input line of TurboFrame's dialogs is a `HistoryInput`. Down, or a click on its `▐↓▌`, opens what was accepted in it before, newest first. You can filter that list by typing. A dialog that ends with anything but Cancel adds what its lines hold to their histories.
 
-Histories live in a **store**: any object with `load() -> dict` and `save(dict)`. `history.set_store(store)` gives it to them; without one, they last for the session. `JsonStore` here is ten lines over a JSON file. Your application probably has a settings module already, and that module itself can be the store. See [[Histories]].
+Histories live in a **store**: any object with `load() -> dict` and `save(dict)`. `history.set_store(store)` gives it to them; without one, they last for the session. `JsonStore` here is ten lines over a JSON file, so that the step shows what a store is. TurboFrame has a complete one, `turboframe.config.JsonStore("myapp")`: atomic saves in the user's config folder on Linux and Windows, and a `set_value` that stays quiet on a read-only home. The [[workbench|Tutorial Workbench]] uses it. Your application probably has a settings module already, and that module itself can be the store. See [[Settings and Recent Files]].
 
 ### Searching
 

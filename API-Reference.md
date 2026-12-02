@@ -1,46 +1,46 @@
 # API reference
 
-Every public module, generated from the code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract.
+Every public module of TurboFrame 0.2.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
 
 | Module | What it is |
 |---|---|
-| [[`turboframe.process`|API-turboframe.process]] | child processes that end with the application; run a command |
-| [[`turboframe.config`|API-turboframe.config]] | an application's settings in a JSON file: the store the components take |
-| [[`turboframe.recent`|API-turboframe.recent]] | the folders and files opened lately, over a store |
-| [[`turboframe.files`|API-turboframe.files]] | a project's files: open and save them safely, list them, read them to search |
-| [[`turboframe.watch`|API-turboframe.watch]] | folders watched for changes made outside the application |
-| [[`turboframe.git`|API-turboframe.git]] | git through its machine formats: status, log, diffs, branches, remotes |
-| [[`turboframe.search`|API-turboframe.search]] | find and replace in plain text |
-| [[`turboframe.lsp`|API-turboframe.lsp]] | Language Server Protocol positions, snippets and hovers |
-| [[`turboframe.lsp.session`|API-turboframe.lsp.session]] | a language server's session: start it, speak to it, end it |
-| [[`turboframe.text`|API-turboframe.text]] | the glyph policy: ASCII and CP437 |
-| [[`turboframe.i18n`|API-turboframe.i18n]] | the framework's language, an application's domain, the language chosen |
-| [[`turboframe.i18n_tools`|API-turboframe.i18n_tools]] | extract, update, compile and check an application's catalogues |
-| [[`turboframe.ui.app`|API-turboframe.ui.app]] | DesktopApp, the base of an application |
-| [[`turboframe.ui.desktop`|API-turboframe.ui.desktop]] | the menu bar, the status line, the command range |
-| [[`turboframe.ui.windows`|API-turboframe.ui.windows]] | windows, scroll bars, lists, the locations window |
-| [[`turboframe.ui.filter`|API-turboframe.ui.filter]] | type-to-filter lists and trees |
-| [[`turboframe.ui.findfiles`|API-turboframe.ui.findfiles]] | find in files: the dialog, the search, the results window |
-| [[`turboframe.ui.palette`|API-turboframe.ui.palette]] | Go to file and the command palette: fuzzy matching, the dialog, the mixin |
-| [[`turboframe.ui.dialogs`|API-turboframe.ui.dialogs]] | message boxes, file, find, go to line, input dialogs |
-| [[`turboframe.ui.history`|API-turboframe.ui.history]] | input lines that remember |
-| [[`turboframe.ui.progress`|API-turboframe.ui.progress]] | the progress box |
-| [[`turboframe.ui.themes`|API-turboframe.ui.themes]] | palettes, colour roles, colour depth |
-| [[`turboframe.ui.colors`|API-turboframe.ui.colors]] | Options > Colors |
-| [[`turboframe.ui.language`|API-turboframe.ui.language]] | Options > Language: the interface's language, from the next start |
-| [[`turboframe.ui.shadow`|API-turboframe.ui.shadow]] | Turbo Vision's drop shadows |
-| [[`turboframe.ui.icons`|API-turboframe.ui.icons]] | file marks |
-| [[`turboframe.ui.diffview`|API-turboframe.ui.diffview]] | the diff viewer |
-| [[`turboframe.ui.completion`|API-turboframe.ui.completion]] | the completion list and the signature or documentation box |
-| [[`turboframe.ui.editor`|API-turboframe.ui.editor]] | the editor, its window, the Output and log windows |
-| [[`turboframe.ui.localmenu`|API-turboframe.ui.localmenu]] | Borland's local menu (Alt+F10, a right click) at a place on the screen |
-| [[`turboframe.ui.explorer`|API-turboframe.ui.explorer]] | the file explorer: the folder's tree, its file operations, files that unfold |
-| [[`turboframe.ui.git`|API-turboframe.ui.git]] | the Git windows: changes, history, branches, blame, commit, pull and push |
-| [[`turboframe.ui.debugwindows`|API-turboframe.ui.debugwindows]] | a debugger's list windows and call stack |
-| [[`turboframe.ui.editing`|API-turboframe.ui.editing]] | the editors' flows: new, open, save, save as, close, go to line |
-| [[`turboframe.ui.searching`|API-turboframe.ui.searching]] | Find, Replace and Search again in the editor |
-| [[`turboframe.ui.lsp`|API-turboframe.ui.lsp]] | language servers in the editors: completion, diagnostics, definitions, references |
-| [[`turboframe.ui.compat`|API-turboframe.ui.compat]] | terminal compatibility (Alt keys, scroll bars in whole cells) |
-| [[`turboframe.testing`|API-turboframe.testing]] | test helpers and fixtures |
-| [[`turboframe.testing.i18n`|API-turboframe.testing.i18n]] | checks of an application's catalogues, for its tests |
-| [[`turboframe.testing.terminal`|API-turboframe.testing.terminal]] | the real-terminal test plugin |
+| [`turboframe.process`](API-turboframe.process) | child processes that end with the application; run a command |
+| [`turboframe.config`](API-turboframe.config) | an application's settings in a JSON file: the store the components take |
+| [`turboframe.recent`](API-turboframe.recent) | the folders and files opened lately, over a store |
+| [`turboframe.files`](API-turboframe.files) | a project's files: open and save them safely, list them, read them to search |
+| [`turboframe.watch`](API-turboframe.watch) | folders watched for changes made outside the application |
+| [`turboframe.git`](API-turboframe.git) | git through its machine formats: status, log, diffs, branches, remotes |
+| [`turboframe.search`](API-turboframe.search) | find and replace in plain text |
+| [`turboframe.lsp`](API-turboframe.lsp) | Language Server Protocol positions, snippets and hovers |
+| [`turboframe.lsp.session`](API-turboframe.lsp.session) | a language server's session: start it, speak to it, end it |
+| [`turboframe.text`](API-turboframe.text) | the glyph policy: ASCII and CP437 |
+| [`turboframe.i18n`](API-turboframe.i18n) | the framework's language, an application's domain, the language chosen |
+| [`turboframe.i18n_tools`](API-turboframe.i18n_tools) | extract, update, compile and check an application's catalogues |
+| [`turboframe.ui.app`](API-turboframe.ui.app) | DesktopApp, the base of an application |
+| [`turboframe.ui.desktop`](API-turboframe.ui.desktop) | the menu bar, the status line, the command range |
+| [`turboframe.ui.windows`](API-turboframe.ui.windows) | windows, scroll bars, lists, the locations window |
+| [`turboframe.ui.filter`](API-turboframe.ui.filter) | type-to-filter lists and trees |
+| [`turboframe.ui.findfiles`](API-turboframe.ui.findfiles) | find in files: the dialog, the search, the results window |
+| [`turboframe.ui.palette`](API-turboframe.ui.palette) | Go to file and the command palette: fuzzy matching, the dialog, the mixin |
+| [`turboframe.ui.dialogs`](API-turboframe.ui.dialogs) | message boxes, file, find, go to line, input dialogs |
+| [`turboframe.ui.history`](API-turboframe.ui.history) | input lines that remember |
+| [`turboframe.ui.progress`](API-turboframe.ui.progress) | the progress box |
+| [`turboframe.ui.themes`](API-turboframe.ui.themes) | palettes, colour roles, colour depth |
+| [`turboframe.ui.colors`](API-turboframe.ui.colors) | Options > Colors |
+| [`turboframe.ui.language`](API-turboframe.ui.language) | Options > Language: the interface's language, from the next start |
+| [`turboframe.ui.shadow`](API-turboframe.ui.shadow) | Turbo Vision's drop shadows |
+| [`turboframe.ui.icons`](API-turboframe.ui.icons) | file marks |
+| [`turboframe.ui.diffview`](API-turboframe.ui.diffview) | the diff viewer |
+| [`turboframe.ui.completion`](API-turboframe.ui.completion) | the completion list and the signature or documentation box |
+| [`turboframe.ui.editor`](API-turboframe.ui.editor) | the editor, its window, the Output and log windows |
+| [`turboframe.ui.localmenu`](API-turboframe.ui.localmenu) | Borland's local menu (Alt+F10, a right click) at a place on the screen |
+| [`turboframe.ui.explorer`](API-turboframe.ui.explorer) | the file explorer: the folder's tree, its file operations, files that unfold |
+| [`turboframe.ui.git`](API-turboframe.ui.git) | the Git windows: changes, history, branches, blame, commit, pull and push |
+| [`turboframe.ui.debugwindows`](API-turboframe.ui.debugwindows) | a debugger's list windows and call stack |
+| [`turboframe.ui.editing`](API-turboframe.ui.editing) | the editors' flows: new, open, save, save as, close, go to line |
+| [`turboframe.ui.searching`](API-turboframe.ui.searching) | Find, Replace and Search again in the editor |
+| [`turboframe.ui.lsp`](API-turboframe.ui.lsp) | language servers in the editors: completion, diagnostics, definitions, references |
+| [`turboframe.ui.compat`](API-turboframe.ui.compat) | terminal compatibility (Alt keys, scroll bars in whole cells) |
+| [`turboframe.testing`](API-turboframe.testing) | test helpers and fixtures |
+| [`turboframe.testing.i18n`](API-turboframe.testing.i18n) | checks of an application's catalogues, for its tests |
+| [`turboframe.testing.terminal`](API-turboframe.testing.terminal) | the real-terminal test plugin |

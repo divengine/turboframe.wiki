@@ -1,6 +1,6 @@
 # `turboframe.i18n`
 
-Source: [turboframe/i18n.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/i18n.py). Generated from the code by `tools/wiki_api.py`.
+Source: [turboframe/i18n.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/i18n.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
 
 The languages of TurboFrame's own texts: gettext catalogues of the `turboframe` domain.
 
@@ -20,7 +20,7 @@ An application's own texts are a `Domain` (its name and its `locale` folder): `D
 
 ### `LOCALE_DIR`
 
-`PosixPath('/home/rafa/workspace/projects/divengine/turboframe/src/turboframe/locale')`
+`<the turboframe package>/locale` (a `Path`)
 
 ### `SOURCE`
 

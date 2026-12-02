@@ -1,6 +1,6 @@
 # `turboframe.ui.history`
 
-Source: [turboframe/ui/history.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/history.py). Generated from the code by `tools/wiki_api.py`.
+Source: [turboframe/ui/history.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/history.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
 
 Turbo Vision's THistory: an input line remembers what was written in it.
 

@@ -43,10 +43,12 @@ Some modules need one more package. Each is imported only by its own module, so 
 
 | Extra | Installs | For |
 |---|---|---|
-| `watch` | [watchdog](https://github.com/gorakhargosh/watchdog) | `turboframe.watch` and the explorer's folder watching (see [[Files]], [[The Explorer]]) |
-| `lsp` | [pygls](https://github.com/openlawlibrary/pygls) | `turboframe.lsp.session` and `turboframe.ui.lsp` (see [[LSP Helpers]]) |
-| `i18n` | [Babel](https://babel.pocoo.org/) | `python -m turboframe.i18n_tools`, a development tool (see [[Languages]]) |
-| `terminal` | tui-test, psutil | the real-terminal tests (below) |
+| `watch` | [watchdog](https://github.com/gorakhargosh/watchdog) `>=6,<8` | `turboframe.watch` and the explorer's folder watching (see [[Files]], [[The Explorer]]) |
+| `lsp` | [pygls](https://github.com/openlawlibrary/pygls) `>=2.1,<3` | `turboframe.lsp.session` and `turboframe.ui.lsp`, the language server in the editor (see [[LSP Helpers]], [[The Editor]]) |
+| `i18n` | [Babel](https://babel.pocoo.org/) `>=2.12` | `python -m turboframe.i18n_tools`, a development tool (see [[Translating Your Application]]) |
+| `terminal` | [tui-test](https://github.com/microsoft/tui-test) `0.1.1`, [psutil](https://github.com/giampaolo/psutil) `>=7` | `turboframe.testing.terminal`, the real-terminal tests (below) |
+
+Everything else needs no extra: the desktop, the dialogs, the editor, the explorer (it then refreshes with Ctrl+R), the git windows (they need the `git` program), the command palette, the languages. The editor's syntax colours come from Textual's tree-sitter grammars: install `textual[syntax]` for them.
 
 ```bash
 pip install "turboframe[watch,lsp] @ git+https://github.com/divengine/turboframe@v0.2.0"

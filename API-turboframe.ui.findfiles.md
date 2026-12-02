@@ -1,6 +1,6 @@
 # `turboframe.ui.findfiles`
 
-Source: [turboframe/ui/findfiles.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/findfiles.py). Generated from the code by `tools/wiki_api.py`.
+Source: [turboframe/ui/findfiles.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/findfiles.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
 
 Find in files (Borland Pascal's Tools > Grep): a text in every file of a folder.
 

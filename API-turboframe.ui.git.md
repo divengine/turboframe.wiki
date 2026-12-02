@@ -1,6 +1,6 @@
 # `turboframe.ui.git`
 
-Source: [turboframe/ui/git.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/git.py). Generated from the code by `tools/wiki_api.py`.
+Source: [turboframe/ui/git.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/git.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
 
 The Git menu: what changed, the history, the branches, and git run for them.
 
@@ -36,7 +36,7 @@ The application's parts are hooks of `GitMixin` with defaults (for `turboframe.u
 
 ### `FEATURES`
 
-`frozenset({'stash', 'blame', 'new_branch', 'remote', 'discard', 'branches', 'merge', 'amend'})`
+`frozenset({'amend', 'blame', 'discard', 'remote', 'new_branch', 'stash', 'branches', 'merge'})`
 
 ### `CM_GIT_CHANGES`
 

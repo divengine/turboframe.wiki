@@ -10,25 +10,48 @@
 * [[3. Dialogs|Tutorial Dialogs]]
 * [[4. Themes|Tutorial Themes]]
 * [[5. Tasks|Tutorial Tasks]]
+* [[6. A workbench|Tutorial Workbench]]
 
-**Guides**
+**Examples**
+
+* [[Language server|Example Language Server]]
+* [[Git windows|Example Git]]
+* [[Watching folders|Example Watching Folders]]
+* [[Post-mortem debugger|Example Post Mortem Debugger]]
+
+**The desktop**
 
 * [[The Desktop]]
+* [[Application Mixins]]
 * [[Windows and Lists]]
 * [[Dialogs]]
 * [[Histories]]
 * [[Progress]]
 * [[Themes and Colors]]
+* [[Glyphs]]
+* [[Settings and Recent Files]]
+* [[Command Palette]]
+
+**Editing**
+
+* [[The Editor]]
+* [[Completion]]
+* [[LSP Helpers]]
 * [[Search]]
+* [[The Explorer]]
 * [[Files]]
+* [[Log and Output Windows]]
+* [[Debugger Windows]]
+
+**Tasks**
+
 * [[Processes]]
 * [[Git and Diffs]]
-* [[Glyphs]]
+
+**Languages**
+
 * [[Languages]]
-* [[LSP Helpers]]
-* [[The Editor]]
-* [[The Explorer]]
-* [[Completion]]
+* [[Translating Your Application]]
 
 **Reference**
 
@@ -44,5 +67,6 @@
 * [Repository](https://github.com/divengine/turboframe)
 * [Examples](https://github.com/divengine/turboframe/tree/main/examples)
 * [Design documents](https://github.com/divengine/turboframe/tree/main/docs)
+* [Releases](https://github.com/divengine/turboframe/releases)
 * [Textual](https://github.com/Textualize/textual)
 * [textual-vision](https://github.com/karellen/textual-vision)

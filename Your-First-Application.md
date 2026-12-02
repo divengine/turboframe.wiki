@@ -5,10 +5,10 @@ This tutorial builds a TurboFrame application in five steps, from an empty deskt
 | Step | You learn |
 |---|---|
 | 1. Hello (this page) | `DesktopApp`, the menu bar, the status line, commands, hints |
-| 2. [[Windows and menus\|Tutorial Windows and Menus]] | numbered windows, Alt+1..9, F6, Tile and Cascade, a list you filter by typing |
-| 3. [[Dialogs\|Tutorial Dialogs]] | File Open, Find with a history, message boxes, input dialogs, a settings store |
-| 4. [[Themes\|Tutorial Themes]] | Options > Colors, switching themes, colour roles in CSS and in code |
-| 5. [[Tasks\|Tutorial Tasks]] | the progress box, running a command, git and the diff viewer, a busy spinner |
+| 2. [Windows and menus\](Tutorial-Windows-and-Menus) | numbered windows, Alt+1..9, F6, Tile and Cascade, a list you filter by typing |
+| 3. [Dialogs\](Tutorial-Dialogs) | File Open, Find with a history, message boxes, input dialogs, a settings store |
+| 4. [Themes\](Tutorial-Themes) | Options > Colors, switching themes, colour roles in CSS and in code |
+| 5. [Tasks\](Tutorial-Tasks) | the progress box, running a command, git and the diff viewer, a busy spinner |
 
 Install TurboFrame first ([[Installation]]), then clone the repository to have the examples:
 

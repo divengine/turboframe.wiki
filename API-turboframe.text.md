@@ -1,6 +1,6 @@
 # `turboframe.text`
 
-Source: [turboframe/text.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/text.py). Generated from the code by `tools/wiki_api.py`.
+Source: [turboframe/text.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/text.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
 
 What a Turbo Vision screen can draw: ASCII and Turbo Vision's own characters (CP437).
 

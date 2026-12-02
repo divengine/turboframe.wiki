@@ -1,6 +1,6 @@
 # `turboframe.ui.localmenu`
 
-Source: [turboframe/ui/localmenu.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/localmenu.py). Generated from the code by `tools/wiki_api.py`.
+Source: [turboframe/ui/localmenu.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/localmenu.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
 
 Borland's local menu: Alt+F10 (or a right click) on a view opens a menu of what can be done with what is under its bar, at that place on the screen.
 

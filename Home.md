@@ -13,7 +13,9 @@ TurboFrame is a Python framework for desktop-style terminal applications. Your a
 - **Dialogs.** Message boxes, File Open with folders and wildcards, Find and Replace, Go to line, input lines with histories, and Options > Colors. See [[Dialogs]] and [[Histories]].
 - **Themes.** Nine palettes: Turbo Pascal, Turbo C, Free Pascal, a modern dark theme and five phosphor screens. They share colour roles between your CSS and your code, and the colour depth runs from 16 colours to true colour. See [[Themes and Colors]].
 - **Tasks.** A progress box with Esc to stop, a command runner that streams output and never waits on a prompt, a git service and a diff viewer. See [[Progress]], [[Processes]] and [[Git and Diffs]].
-- **Tests that see what users see.** Pilot helpers, and a pytest plugin that drives your application in a real terminal. See [[Testing]].
+- **An editor and its tools.** A code editor with syntax colours, completion, signatures and a language server's diagnostics; the project's explorer, which follows changes made on disk; Find and Replace, Find in files, Go to file and a command palette; the Git windows; log, Output and debugger windows. Mix them into your application as you need them. See [[The Editor]], [[The Explorer]], [[Git and Diffs]] and [[Application Mixins]].
+- **Settings and languages.** One JSON store for the colours, histories, recent files and language, and your own texts translated with TurboFrame's tools. See [[Settings and Recent Files]] and [[Translating Your Application]].
+- **Tests that see what users see.** Pilot helpers, catalogue checks, and a pytest plugin that drives your application in a real terminal. See [[Testing]].
 
 | | |
 |---|---|
@@ -21,15 +23,19 @@ TurboFrame is a Python framework for desktop-style terminal applications. Your a
 | Numbered windows, F6, Tile, and a list you filter by typing | Options > Colors: every theme, previewed as you reach it |
 | ![Find with its history, File Open](images/dialogs.gif) | ![A job under the progress box](images/progress.gif) |
 | Find with its history, then File Open | A job under the progress box, then a command's output |
+| ![The workbench example](images/workbench.gif) | ![A language server in the editor](images/lsp.gif) |
+| The [workbench](Tutorial-Workbench): explorer, editors, Go to file, Find in files, Run | A [language server](Example-Language-Server): completion, signatures, definitions, references |
 
 ## Start here
 
 1. [[Installation]]: Python 3.11 or later, from GitHub.
 2. [[Your First Application]]: a desktop in a few lines, then the tutorial grows it step by step:
    [[windows and menus|Tutorial Windows and Menus]], [[dialogs|Tutorial Dialogs]],
-   [[themes|Tutorial Themes]] and [[tasks|Tutorial Tasks]].
-3. The guides, one per component (see the sidebar), and the [[API Reference]] for every public name.
-4. [[Testing]], [[Packaging]], [[Platforms]] and [[Troubleshooting]] when you need them.
+   [[themes|Tutorial Themes]], [[tasks|Tutorial Tasks]] and [[a workbench|Tutorial Workbench]], a whole editor.
+3. The examples, one component each: [[a language server|Example Language Server]], [[the Git windows|Example Git]],
+   [[watching folders|Example Watching Folders]] and [[a post-mortem debugger|Example Post Mortem Debugger]].
+4. The guides, one per component (see the sidebar), and the [[API Reference]] for every public name.
+5. [[Testing]], [[Packaging]], [[Platforms]] and [[Troubleshooting]] when you need them.
 
 ## A first look
 

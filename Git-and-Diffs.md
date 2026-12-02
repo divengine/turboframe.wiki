@@ -1,10 +1,19 @@
 # Git and Diffs
 
+| | |
+|---|---|
+| Use it for | reading and changing a repository (`turboframe.git`), showing a diff (`DiffView`), a Git menu with its windows (`GitMixin`) |
+| Import | `from turboframe import git`; `from turboframe.ui.diffview import DiffView`; `from turboframe.ui.git import GitMixin` |
+| Needs | the `git` program on the PATH; nothing more to install |
+| Extend | `GIT_FEATURES`, `GIT_REFRESH` and the mixin's hooks; `DiffView.store`, `DiffView.syntax` |
+
 ## The git service
 
 `turboframe.git` runs the system's git, as a person would in a terminal. It reads what git prints in its machine formats (`status --porcelain=v2`, `log` with separators, `for-each-ref`, `blame --porcelain`) into plain dataclasses, and lets git make every change, with its output line by line. It never asks anything: prompts are off (`quiet_env()`), and git runs in a session of its own, so ssh cannot ask for a passphrase on your screen. A remote that needs one fails and says so, and an ssh agent or a credential helper answers for you.
 
 ```python
+from pathlib import Path
+
 from turboframe import git
 
 root = git.find_root(Path.cwd())             # the folder with .git, without running git
@@ -17,13 +26,13 @@ text = await git.diff_of(root, status.changes[0])
 
 | Reading | |
 |---|---|
-| `status(root, ignored=False)` | `Status`: branch, upstream, ahead, behind, changes |
-| `log(root, limit=400, path=None)` | `Commit`s, with the graph |
+| `status(root, ignored=False)` | `Status`: branch, upstream, ahead, behind, changes; `marks(status, root)` turns it into a tree's marks |
+| `log(root, limit=400, path=None, everything=True)` | `Commit`s, with the graph |
 | `details(root, oid)` | a commit's message and files |
-| `blame(root, path)` | `BlameLine`s: who changed each line |
+| `blame(root, path, contents=None)` | `BlameLine`s: who changed each line (`contents`: an editor's unsaved text) |
 | `diff_of(root, change)`, `diff_of_commit(root, oid)`, `head_text(root, path)` | diffs and the last committed text |
 | `branches(root)`, `remotes(root)`, `stashes(root)` | |
-| `parse_diff(text)` | a diff as `DiffFile`s, `Hunk`s and numbered `DiffLine`s |
+| `parse_diff(text)` | a `Diff`: its `DiffFile`s, their `Hunk`s and numbered `DiffLine`s |
 
 | Changing | |
 |---|---|
@@ -33,7 +42,7 @@ text = await git.diff_of(root, status.changes[0])
 | `fetch(root)`, `pull(root)`, `push(root, status)` | with `on_line` and `on_progress`, as `process.run` |
 | `merge`, `abort_merge`, `merging`, `stash`, `unstash`, `drop_stash` | |
 
-A failure raises `GitError` with git's own message.
+A failure raises `GitError` with git's own message. `git.program()` is None when git is not installed: check it before offering a Git menu.
 
 ## The diff viewer
 
@@ -46,7 +55,9 @@ A failure raises `GitError` with git's own message.
 Keys: Up, Down, PgUp, PgDn, Home, End; Left and Right scroll sideways; N and P go to the next and previous hunk; S switches between unified and side by side; Enter posts `DiffView.LineChosen(path, line)`.
 
 ```python
-view = DiffView()
+from turboframe.ui.diffview import DiffView
+
+view = DiffView()                          # a widget: yield it from a window's compose_content()
 view.show(diff_text)                       # a diff
 view.show(file_text, conflict=True)        # a file in conflict: git's markers, ours, theirs
 view.show_message("Nothing to compare.")
@@ -54,39 +65,76 @@ view.show_message("Nothing to compare.")
 
 Two class attributes connect it to your application, once:
 
-- `DiffView.store = settings` keeps the side-by-side choice (`load()` and `save()`, as for [[Histories]]).
+- `DiffView.store = settings` keeps the side-by-side choice, under `"git_diff_side_by_side"` (`load()` and `save()`; see [[Settings and Recent Files]]).
 - `DiffView.syntax = fn` gives the code your editor's colours: `fn(path, text)` returns, per line, `(start, end, token kind)`. `highlight_spans(text_area, text)` reads them from a Textual `TextArea` with a language.
 
 API: [[`turboframe.git`|API-turboframe.git]], [[`turboframe.ui.diffview`|API-turboframe.ui.diffview]].
 
 ## The git windows
 
-`turboframe.ui.git` gives a desktop Turbo Pascal-style windows over the git service. Mix `GitMixin` into your `DesktopApp` (with `ExplorerMixin`, to mark the tree), put `git_menu_items()` in your menu bar, and send its commands to `git_command`:
+`turboframe.ui.git` gives a desktop Turbo Pascal-style windows over the git service. Mix `GitMixin` into your `DesktopApp` (with `ExplorerMixin`, to mark the tree, and `EditorMixin`, to open files: see [[Application Mixins]]), put `git_menu_items()` in your menu bar, and send its commands to `git_command` from a worker:
 
 ```python
-from turboframe.ui.app import DesktopApp
-from turboframe.ui.explorer import ExplorerMixin
-from turboframe.ui.git import GitMixin
+from textual import work
+from textual_vision.menus import Menu, SubMenu
 
-class Workbench(GitMixin, ExplorerMixin, DesktopApp):
+from turboframe.ui.app import DesktopApp
+from turboframe.ui.editing import EditorMixin
+from turboframe.ui.explorer import ExplorerMixin
+from turboframe.ui.git import GIT_COMMANDS, GitMixin
+
+
+class Workbench(GitMixin, EditorMixin, ExplorerMixin, DesktopApp):
     GIT_FEATURES = frozenset({"blame", "branches", "stash"})    # a narrower Git menu; all of them by default
 
+    def __init__(self, folder) -> None:
+        super().__init__()
+        self.folder = folder                                     # git_folder() reads it
+
+    def init_menu_bar(self) -> Menu:
+        return Menu([SubMenu("~G~it", *self.git_menu_items())])   # the offered commands, in groups
+
     def on_mount(self) -> None:
+        self.call_after_refresh(self.start)
+
+    def start(self) -> None:
+        self.show_explorer()
         self.start_git_watch()                                   # the state, every GIT_REFRESH seconds
+
+    def on_command_message(self, message) -> None:
+        if message.command in GIT_COMMANDS:
+            message.stop()
+            self.git(message.command)
+
+    @work(group="command")
+    async def git(self, command: int) -> None:
+        await self.git_command(command)       # returns None, unlike the other dispatchers
 ```
 
 | Window | What it shows |
 |---|---|
 | Changes | what is staged, changed and untracked, and each file's diff; stage, unstage, discard, commit (or amend) |
-| History | the commits, each one's files and diffs |
+| History | the commits, each one's files and diffs; File history: those of the file being edited |
 | Branches | branches and stashes: switch, new branch, merge (its conflicts go to Changes), delete, stash, apply, drop |
 | Blame | who changed each line last, and that commit |
-| Git log | what git said, bounded, following its end |
+| Git | what git said, bounded, following its end (a `LogWindow`, see [[Log and Output Windows]]) |
 
-The diffs are `DiffView`s (unified or side by side); fetch, pull and push run under the progress box (see [[Progress]]). When git changes files that are open, editors without unsaved changes read them again, and the others are named.
+The Git menu also has Commit, Pull, Push, Fetch and Diff of the file. The diffs are `DiffView`s (unified or side by side); fetch, pull and push run under the progress box (see [[Progress]]). When git changes files that are open, editors without unsaved changes read them again, and the others are named. The explorer marks changed files and the folders holding them, and its bottom border says the branch and how far it is from its upstream (`main ↑1 ↓2`); editors mark changed lines in their gutter.
 
-`GIT_FEATURES` takes any of `blame`, `branches`, `discard`, `amend`, `stash`, `merge`, `remote` and `new_branch`; what it leaves out is neither in the menus nor on the windows' keys. The hooks have defaults: `git_folder()` (your `folder`), `editors()` and `open_file()` (the explorer's), `explorer_tree()`, `place_git_window(window)` and `place_git_log(window)` (`insert_window`), and `show_git_status(state)`.
+`GIT_FEATURES` takes any of `FEATURES`: `blame`, `branches`, `discard`, `amend`, `stash`, `merge`, `remote` and `new_branch`. What it leaves out is neither in the menus nor on the windows' keys. `frozenset()` keeps the windows that read (Changes with stage and commit, History, the diffs) and nothing destructive or remote. `GIT_REFRESH` (5 seconds) is how often `start_git_watch()` reads the repository's state; it reads it after every Git action too, in the background.
 
-`turboframe.ui.editor.LogWindow` is the log window on its own: `add(line)`, `set_lines(lines)`, at most `LIMIT` lines, for any program's output.
+The hooks have defaults; override the ones your application does differently:
+
+| Hook | Default |
+|---|---|
+| `git_folder()` | the application's `folder` |
+| `editors()`, `open_file(path)` (async) | `EditorMixin`'s when you have it, else the desktop's `EditorWindow`s |
+| `git_border_window()` | the explorer's window: its border shows the branch |
+| `explorer_tree()` | that window's tree: it shows the marks |
+| `place_git_window(window)`, `place_git_log(window)` | `insert_window(window)`; place them along the bottom, for example |
+| `show_git_status(state)` | your application's `update_status()`, when it has one; `state` is a `git.Status` or None |
+| `editor_changed(window)` | cooperative: marks the editor's lines again once the keys pause; extend it with `super()` |
+
+`git_offers(feature)` and `git_commands()` say what is offered; `git_state` is the last `Status` read.
 
 API: [[`turboframe.ui.git`|API-turboframe.ui.git]].

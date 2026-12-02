@@ -2,6 +2,13 @@
 
 TurboFrame gives your tests two layers: Pilot tests in your test process, and tests in a real terminal.
 
+| | |
+|---|---|
+| Use it for | testing your application headless (Pilot) and in a real terminal |
+| Import | `from turboframe.testing import dialog_ready, wait_for`; `pytest_plugins = ["turboframe.testing"]`; `["turboframe.testing.terminal"]` |
+| Needs | pytest and pytest-asyncio; the `terminal` extra for the real-terminal plugin |
+| Extend | the fixtures in your `conftest.py`; `turboframe_acceptance_prefix` |
+
 ## With Textual's Pilot
 
 `app.run_test()` runs your application headless, and its Pilot presses keys and clicks. `turboframe.testing` adds what such tests keep needing:
@@ -28,6 +35,8 @@ pytest_plugins = ["turboframe.testing"]
 ```
 
 With pytest-asyncio in `auto` mode, `async def` tests need no decorator. TurboFrame's own `pyproject.toml` shows the settings.
+
+To give a component a store without touching any file, use `turboframe.ui.history.MemoryStore` (see [[Settings and Recent Files]]). Your catalogues have checks of their own, in `turboframe.testing.i18n` (see [[Translating Your Application]]), and `check_glyphs` keeps your strings to one cell each (see [[Glyphs]]).
 
 ## In a real terminal
 

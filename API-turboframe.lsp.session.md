@@ -1,6 +1,6 @@
 # `turboframe.lsp.session`
 
-Source: [turboframe/lsp/session.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/lsp/session.py). Generated from the code by `tools/wiki_api.py`.
+Source: [turboframe/lsp/session.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/lsp/session.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
 
 A language server's session: the Language Server Protocol, on pygls's client.
 

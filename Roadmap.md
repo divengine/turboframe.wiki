@@ -30,14 +30,14 @@ Released in [v0.2.0](https://github.com/divengine/turboframe/releases/tag/v0.2.0
 - **The editor**: an editor window over Textual's `TextArea`, with diagnostics, marks, gutter marks and completion (`ui.editor`, see [[The Editor]]).
 - **The explorer**: a project tree with file operations, members and folder watching (`ui.explorer`, `ui.localmenu`, see [[The Explorer]]).
 - **Git windows**: changes, history, branches, stashes and blame, with the features an application offers (`ui.git`, see [[Git and Diffs]]).
-- **Shared pieces**: a command run to its end (`process.communicate`, see [[Processes]]), a settings store (`config.JsonStore`, see [[Histories]]), a debugger's list windows (`ui.debugwindows`), a log window (`ui.editor.LogWindow`), a command palette (`ui.palette`), Options > Language (`ui.language`), recent files (`recent`).
-- **Application flows**: open, save and close; Find and Replace; the language server in the editor (`ui.editing`, `ui.searching`, `ui.lsp`, see [[The Editor]]).
+- **Shared pieces**: a command run to its end (`process.communicate`, see [[Processes]]), a settings store (`config.JsonStore`, see [[Settings and Recent Files]]), a debugger's list windows (`ui.debugwindows`, see [[Debugger Windows]]), a log window (`ui.editor.LogWindow`, see [[Log and Output Windows]]), a command palette (`ui.palette`, see [[Command Palette]]), Options > Language (`ui.language`, see [[Languages]]), recent files (`recent`, see [[Settings and Recent Files]]).
+- **Application flows**: open, save and close; Find and Replace; the language server in the editor (`ui.editing`, `ui.searching`, `ui.lsp`, see [[The Editor]] and [[Application Mixins]]).
 
 What stays in the applications, and why: [the extraction matrix](https://github.com/divengine/turboframe/blob/v0.2.0/docs/extraction-matrix.md#4-what-stays-in-the-applications-and-why).
 
 ## Stage 2
 
-New components that the applications do not have yet, inspired by other terminal frameworks, come after stage 1 is complete and adopted.
+Stage 2, new components that the applications do not have yet, inspired by other terminal frameworks, has not started. Its scope is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). Until the two applications have adopted v0.2.0, TurboFrame changes only to fix a defect they find; the known ones are in the [issues](https://github.com/divengine/turboframe/issues).
 
 ## Later, or not at all
 

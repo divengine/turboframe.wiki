@@ -1,6 +1,6 @@
 # `turboframe.ui.desktop`
 
-Source: [turboframe/ui/desktop.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/desktop.py). Generated from the code by `tools/wiki_api.py`.
+Source: [turboframe/ui/desktop.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/desktop.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
 
 The desktop's bars: F10 opens the first menu; the status line shows a hint, or a spinner while something runs in the background (Find in files over a large tree).
 
