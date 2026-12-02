@@ -1,6 +1,6 @@
 # Roadmap
 
-TurboFrame is **alpha**. The first release is [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
+TurboFrame is **alpha**. The latest release is [v0.2.0](https://github.com/divengine/turboframe/releases/tag/v0.2.0); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
 
 ## In v0.1.0
 
@@ -15,11 +15,11 @@ TurboFrame is **alpha**. The first release is [v0.1.0](https://github.com/diveng
 | Tests | `testing` (Pilot helpers, `isolated_config`), `testing.terminal` (the real-terminal plugin) |
 | Platforms | Linux and Windows, both required in CI |
 
-## Completing stage 1 (planned for v0.2.0)
+## In v0.2.0: stage 1 complete
 
 Stage 1 gathers the generic infrastructure the applications TurboFrame comes from already have.
 
-Already on `main`, not yet released:
+Released in [v0.2.0](https://github.com/divengine/turboframe/releases/tag/v0.2.0), with its [notes](https://github.com/divengine/turboframe/blob/v0.2.0/releases/0.2.0.md):
 
 - **Completion**: the completion list and the signature box (`ui.completion`, see [[Completion]]).
 - **Files**: open and save without losing a byte, list a project's files (`files`, see [[Files]]).
@@ -31,9 +31,9 @@ Already on `main`, not yet released:
 - **The explorer**: a project tree with file operations, members and folder watching (`ui.explorer`, `ui.localmenu`, see [[The Explorer]]).
 - **Git windows**: changes, history, branches, stashes and blame, with the features an application offers (`ui.git`, see [[Git and Diffs]]).
 - **Shared pieces**: a command run to its end (`process.communicate`, see [[Processes]]), a settings store (`config.JsonStore`, see [[Histories]]), a debugger's list windows (`ui.debugwindows`), a log window (`ui.editor.LogWindow`), a command palette (`ui.palette`), Options > Language (`ui.language`), recent files (`recent`).
-
 - **Application flows**: open, save and close; Find and Replace; the language server in the editor (`ui.editing`, `ui.searching`, `ui.lsp`, see [[The Editor]]).
 
+What stays in the applications, and why: [the extraction matrix](https://github.com/divengine/turboframe/blob/v0.2.0/docs/extraction-matrix.md#4-what-stays-in-the-applications-and-why).
 
 ## Stage 2
 

@@ -17,13 +17,13 @@ In a virtual environment:
 ```bash
 python -m venv .venv
 . .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install "turboframe @ git+https://github.com/divengine/turboframe@v0.1.0"
+pip install "turboframe @ git+https://github.com/divengine/turboframe@v0.2.0"
 ```
 
-A tag (`@v0.1.0`) always installs the same code. The [Releases](https://github.com/divengine/turboframe/releases) page lists every version, with its notes, its wheel, its sdist and their `SHA256SUMS`. You can install the wheel directly:
+A tag (`@v0.2.0`) always installs the same code. The [Releases](https://github.com/divengine/turboframe/releases) page lists every version, with its notes, its wheel, its sdist and their `SHA256SUMS`. You can install the wheel directly:
 
 ```bash
-pip install "turboframe @ https://github.com/divengine/turboframe/releases/download/v0.1.0/turboframe-0.1.0-py3-none-any.whl"
+pip install "turboframe @ https://github.com/divengine/turboframe/releases/download/v0.2.0/turboframe-0.2.0-py3-none-any.whl"
 ```
 
 To try a fix before it is released, pin a full commit SHA instead (`@<commit-sha>`); `@main` follows the latest commit and is for experiments only.
@@ -33,8 +33,23 @@ In your project's `pyproject.toml`:
 ```toml
 [project]
 dependencies = [
-    "turboframe @ git+https://github.com/divengine/turboframe@v0.1.0",
+    "turboframe @ git+https://github.com/divengine/turboframe@v0.2.0",
 ]
+```
+
+## Optional extras
+
+Some modules need one more package. Each is imported only by its own module, so an application installs only the extras it uses:
+
+| Extra | Installs | For |
+|---|---|---|
+| `watch` | [watchdog](https://github.com/gorakhargosh/watchdog) | `turboframe.watch` and the explorer's folder watching (see [[Files]], [[The Explorer]]) |
+| `lsp` | [pygls](https://github.com/openlawlibrary/pygls) | `turboframe.lsp.session` and `turboframe.ui.lsp` (see [[LSP Helpers]]) |
+| `i18n` | [Babel](https://babel.pocoo.org/) | `python -m turboframe.i18n_tools`, a development tool (see [[Languages]]) |
+| `terminal` | tui-test, psutil | the real-terminal tests (below) |
+
+```bash
+pip install "turboframe[watch,lsp] @ git+https://github.com/divengine/turboframe@v0.2.0"
 ```
 
 ## The real-terminal test extra
@@ -42,7 +57,7 @@ dependencies = [
 The plugin that tests your application in a real terminal (see [[Testing]]) needs two more packages, [tui-test](https://github.com/microsoft/tui-test) and [psutil](https://github.com/giampaolo/psutil). Install them with the `terminal` extra:
 
 ```bash
-pip install "turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.1.0"
+pip install "turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.2.0"
 ```
 
 ## Check it

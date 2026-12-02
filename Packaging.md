@@ -7,12 +7,12 @@ TurboFrame is distributed from GitHub, not PyPI: its [Releases](https://github.c
 ```toml
 [project]
 dependencies = [
-    "turboframe @ git+https://github.com/divengine/turboframe@v0.1.0",
+    "turboframe @ git+https://github.com/divengine/turboframe@v0.2.0",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.23"]
-acceptance = ["turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.1.0"]
+acceptance = ["turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.2.0"]
 ```
 
 A direct reference (`@ git+...`) is allowed in your project's dependencies, but PyPI refuses packages that have one. To publish your application on PyPI, TurboFrame would have to be there too, which it is not. Distribute your application from GitHub, or as a binary.
