@@ -16,12 +16,18 @@
 ```python
 from turboframe.ui.debugwindows import ListWindow
 
+from myapp.i18n import N_, _   # your application's domain (see [[Translating Your Application]])
+
 
 class BreakpointsWindow(ListWindow):
+    EMPTY = N_("(no breakpoints)")                           # marked for your catalogue
+
     def __init__(self, number: int = 0) -> None:
         super().__init__(_("Breakpoints"), number=number)   # _: your application's gettext
-        self.EMPTY = _("(no breakpoints)")                   # translated when made, in your domain
         self.HINT = _("Enter go to the breakpoint")
+
+    def empty_text(self) -> str:
+        return _(self.EMPTY)                                 # in your domain
 
     def activate(self, index: int) -> None:
         path, row = self.app.breakpoints[index]
@@ -33,10 +39,11 @@ class BreakpointsWindow(ListWindow):
 | `show(lines, keep=None)` | show `lines` (a list of `str`). When only their text changes (the same count), the chosen line stays chosen; `keep` chooses another. Showing the same lines again does nothing. |
 | `activate(index)` | a line was chosen (Enter, a double click). Nothing by default: override it. |
 | `EMPTY` | what an empty window says: `"(not running)"` by default |
+| `empty_text()` | `EMPTY` translated, as an empty window shows it: TurboFrame's `_()` by default; override it to translate your own `EMPTY` in your domain (since v0.2.1) |
 | `HINT` | what your status line says while the window is active (empty by default; see below) |
 | `lines`, `list` | the lines shown, and the `PickList` |
 
-`show([])` shows `EMPTY`, also the first time, so a new window never looks broken. `EMPTY` goes through TurboFrame's `_()` when shown; a text of your own domain is not in TurboFrame's catalogue, so set it already translated, in `__init__`, as above.
+`show([])` shows `empty_text()`, also the first time, so a new window never looks broken. By default that is `EMPTY` through TurboFrame's `_()`, where a text of your own is not found and is shown untranslated; override `empty_text()`, as above, to translate it in your domain. (In v0.2.0, without the hook, set `self.EMPTY` already translated in `__init__`.)
 
 ## CallStackWindow: where the program is
 

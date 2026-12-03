@@ -42,7 +42,7 @@ PYRIGHT = ServerSpec("basedpyright", ("basedpyright-langserver", "--stdio"), lan
 
 class Session(LspSession):
     CLIENT_NAME = "myapp"          # what the server is told (with CLIENT_VERSION)
-    APP_NAME = "myapp"             # its temporary directories: ~/.cache/myapp/tmp
+    APP_NAME = "myapp"             # its temporary directories: ~/.cache/myapp/tmp (%LOCALAPPDATA%\myapp\tmp on Windows)
 
     def settings(self) -> dict:    # what the server asks for (workspace/configuration)
         return {"basedpyright": {"analysis": {"typeCheckingMode": "standard"}}}
@@ -96,7 +96,7 @@ The hooks of a subclass:
 | Class attribute or method | Default |
 |---|---|
 | `CLIENT_NAME`, `CLIENT_VERSION` | `"turboframe"` and TurboFrame's version: what the server is told |
-| `APP_NAME` | `"turboframe"`: the servers' temporary directories are `<cache>/<APP_NAME>/tmp` (`temp_root(app)`), the cache being `$XDG_CACHE_HOME` or `~/.cache` |
+| `APP_NAME` | `"turboframe"`: the servers' temporary directories are `<cache>/<APP_NAME>/tmp` (`temp_root(app)`), the cache being `$XDG_CACHE_HOME` when set, else `%LOCALAPPDATA%` on Windows (since v0.2.1) and `~/.cache` elsewhere |
 | `settings()` | `{}`: the settings the server asks for, by section; `section_of(settings, "python.analysis")` gives each part asked |
 | `prepare(temp)` | nothing: runs before the server starts, with its temporary directory, to put files it should find there |
 

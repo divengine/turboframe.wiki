@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Use it for | opening and saving a user's files safely, listing a project's files, following changes made by other programs |
-| Import | `from turboframe.files import read_source, write_source, project_files, read_text`; `from turboframe.watch import FolderWatcher` |
+| Import | `from turboframe.files import read_source, write_source, newline_of, lf_text, project_files, read_text`; `from turboframe.watch import FolderWatcher` |
 | Needs | `turboframe.files`: nothing more. `turboframe.watch`: the `watch` extra (watchdog) |
 | Extend | `project_files(hidden=, hidden_suffixes=)`; a watcher's callbacks; `observer_factory` in tests |
 
@@ -32,8 +32,24 @@ except ChangedOnDisk:
 
 - `read_source(path)` returns a `SourceFile(path, text, stamp)`. It opens only UTF-8 text. A binary file, a file that is not UTF-8, or one over `MAX_BYTES` (5 MB) is refused with a reason, never decoded with replacements: saving it would rewrite bytes the user never changed. The text keeps its `\r\n` if the file has it.
 - `write_source(path, text, *, expected, overwrite=False)` returns the new `SourceFile`. It writes a temporary file next to the target and then replaces it, so an interrupted save leaves the old file whole. The permissions are kept.
+- `read_source(path, lf=True)` and `write_source(..., newline=)` (since v0.2.1) are for code that counts offsets in `\n` text (a lexer, an outline): see "Newlines" below.
 - `FileProblem` (a binary file, a permission, a full disk) carries a message for the user, in TurboFrame's language; `ChangedOnDisk` is a `FileProblem` too, so catch it first.
 - The `Stamp` (modification time and size) is what the file was when it was read or saved. If the disk no longer matches, the save raises `ChangedOnDisk`, unless `overwrite=True` says the user chose to replace it. A new file has no stamp (`expected=None`); saving it is refused if a file of that name appeared meanwhile. `changed_on_disk(path, stamp)` asks the same question without saving.
+
+## Newlines
+
+By default a file's text is exactly what is on disk, `\r\n` included, and a save writes it back byte for byte. When your code counts in `\n` text, ask for it, and give the file its newlines back when you save:
+
+```python
+source = read_source(path, lf=True)        # source.text has \n newlines; source.newline is the file's: "\r\n"
+...
+write_source(path, text, expected=source.stamp, newline=source.newline)   # every \n written as "\r\n"
+```
+
+- `source.newline` is the file's most frequent newline (`"\r\n"`, `"\n"` or `"\r"`), `"\n"` for a file without any; a file with mixed newlines is saved with the most frequent one. Without `lf` it is None.
+- With `newline=`, the text you give is taken as `\n` text (a `\r\n` in it counts as one newline, never doubled). Anything but the three newlines is a `ValueError`.
+- `newline_of(text)` and `lf_text(text)` are the two helpers underneath.
+- For an editor, set `LF = True` on your `EditorWindow` instead: see [[The Editor]].
 
 ## List and search
 

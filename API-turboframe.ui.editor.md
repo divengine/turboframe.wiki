@@ -1,6 +1,6 @@
 # `turboframe.ui.editor`
 
-Source: [turboframe/ui/editor.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/editor.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/editor.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/ui/editor.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
 The editor: a Textual `TextArea` with syntax colours, in a Turbo Vision window.
 
@@ -126,8 +126,11 @@ EditorWindow(source: SourceFile | None = None, *, root: Path | None = None, numb
 
 An editor for one file (`source`), or an untitled one (no `source`). The bottom border shows `* 12:5` (modified, line:column).
 
-`EDITOR` is the editor's class (an application's `CodeEditor`). `root` names the file relative to it in the title. The application hears `editor_changed(window)` and `cursor_moved(window)`, and the close icon asks it `request_close(window)` (to ask about unsaved changes), when it has them.
+`EDITOR` is the editor's class (an application's `CodeEditor`). `root` names the file relative to it in the title.
 
+`LF` (False by default: the text is the file's, newlines included) set True makes the editor hold `\n` text whatever the file uses, and its save write the file's own newlines back (`newline`): an application whose offsets count `\n` newlines (a lexer, an outline) sets it. `read(path)` reads a file as it says. The application hears `editor_changed(window)` and `cursor_moved(window)`, and the close icon asks it `request_close(window)` (to ask about unsaved changes), when it has them.
+
+- **`read(cls, path: Path) -> SourceFile`**: `path` read for this window: as it is, or (`LF`) with `\n` newlines and the file's in `newline`.
 - **`refresh_indicator() -> None`**
 - **`relabel() -> None`**
 - **`moved(path: Path) -> None`**: The file was renamed or moved (or an untitled one saved): the window follows it.

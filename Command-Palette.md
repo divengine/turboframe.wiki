@@ -123,7 +123,7 @@ A command item's `value` is `(command, param)`; a file item's is its path relati
 - `Item(text, value, key="", name_from=0, offsets=())`: a row.
 - `menu_items(menu)`: every enabled entry of a `Menu`, as `Item("File > Open...", (command, param), key="F3")`.
 - `file_item(rel)`: a file's row, its name lit over its folders.
-- `PaletteDialog(files, commands, *, recent_files=(), text="")`: the dialog. Run it with `await app.run_dialog(dialog)`; once it ends with `Command.OK`, `dialog.chosen` is the `Item`. `text=">"` opens it in the commands.
+- `PaletteDialog(files, commands, *, recent_files=(), text="")`: the dialog; `files` None means they come later (`set_files`). Run it with `await app.run_dialog(dialog)`; once it ends with `Command.OK`, `dialog.chosen` is the `Item`. `text=">"` opens it in the commands.
 
 ```python
 from turboframe.ui.palette import file_item, match, rank
@@ -132,9 +132,12 @@ match("fb", "src/foo/bar.py", name_from=8)   # (6.986, [4, 8]): f of foo, b of b
 rank("app", [file_item(p) for p in ("src/myapp/app.py", "docs/apple.md")])
 ```
 
-## Known limits in v0.2.0
+## Opening at once on a large folder
 
-- The dialog shows its frame a moment before its list is filled; an Enter typed in that moment is dropped (the letters are kept). Tests that type into it wait for the list first. See [issue #58](https://github.com/divengine/turboframe/issues/58).
-- Each time it opens, it lists the folder's files on the event loop, the command palette included; on a very large folder that takes a moment. See [issue #54](https://github.com/divengine/turboframe/issues/54).
+The dialog opens at once. The folder's files are read in a thread while it shows (`palette_items(commands=False)`): the commands work meanwhile, and Go to file says "Reading the folder's files..." until its list is there. Keys typed before are not lost: the letters go to the line, and an Enter acts on the list as soon as it is filled, so `Ctrl+P`, a name and Enter typed at once open the file.
+
+Because of that, an override of `palette_items` must not touch widgets when `commands` is False: read what you need (a folder, a list) and return items. `PaletteDialog(None, commands)` opens a dialog whose files come later through `dialog.set_files(files)`; `dialog.list_ready` says when the list holds what the line asks for.
+
+In v0.2.0 the files were listed on the event loop each time the dialog opened ([#54](https://github.com/divengine/turboframe/issues/54)), and an Enter typed before the list was filled was dropped ([#58](https://github.com/divengine/turboframe/issues/58)); both are fixed in v0.2.1.
 
 API: [`turboframe.ui.palette`](API-turboframe.ui.palette).

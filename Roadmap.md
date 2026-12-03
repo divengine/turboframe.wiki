@@ -1,6 +1,6 @@
 # Roadmap
 
-TurboFrame is **alpha**. The latest release is [v0.2.0](https://github.com/divengine/turboframe/releases/tag/v0.2.0); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
+TurboFrame is **alpha**. The latest release is [v0.2.1](https://github.com/divengine/turboframe/releases/tag/v0.2.1); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
 
 ## In v0.1.0
 
@@ -35,9 +35,19 @@ Released in [v0.2.0](https://github.com/divengine/turboframe/releases/tag/v0.2.0
 
 What stays in the applications, and why: [the extraction matrix](https://github.com/divengine/turboframe/blob/v0.2.0/docs/extraction-matrix.md#4-what-stays-in-the-applications-and-why).
 
+## In v0.2.1: fixes after adoption
+
+Both applications adopted v0.2.0. [v0.2.1](https://github.com/divengine/turboframe/releases/tag/v0.2.1) fixes what they met ([notes](https://github.com/divengine/turboframe/blob/v0.2.1/releases/0.2.1.md)), with no new component:
+
+- `split_arguments` reads a line as a program receives it on Windows too ([[Processes]]); `communicate` keeps the output written before a timeout.
+- Go to file opens at once on a large folder, and an Enter typed early opens the match ([[Command Palette]]).
+- Window > Tile leaves the explorer uncovered ([[The Desktop]]); an editor no longer takes the focus from a window opened over it.
+- `git_command` returns a bool like the other dispatchers ([[Application Mixins]]); `ListWindow.empty_text()` translates an application's own text ([[Debugger Windows]]); a history that cannot be saved no longer raises.
+- Opt-in: an editor that holds `\n` text while the file keeps its own newlines (`EditorWindow.LF`, see [[The Editor]] and [[Files]]).
+
 ## Stage 2
 
-Stage 2, new components that the applications do not have yet, inspired by other terminal frameworks, has not started. Its scope is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). Until the two applications have adopted v0.2.0, TurboFrame changes only to fix a defect they find; the known ones are in the [issues](https://github.com/divengine/turboframe/issues).
+Stage 2, new components that the applications do not have yet, inspired by other terminal frameworks, has not started. Its scope is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). Until then TurboFrame changes only to fix a defect an application finds; the known ones are in the [issues](https://github.com/divengine/turboframe/issues).
 
 ## Later, or not at all
 

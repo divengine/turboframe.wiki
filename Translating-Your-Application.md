@@ -24,6 +24,7 @@ LABELS = {"draft": N_("Draft"), "done": N_("Done")}   # made at import: translat
 - Keep the `~hotkey~` marks: one letter, unique in its menu or dialog (or a key: `~F2~`, `~Alt+X~`).
 - Keep the `{placeholders}`, and use `.format()` after translating, never inside `_()`.
 - Keep to characters one cell wide (see [[Glyphs]]).
+- A TurboFrame class that shows a text of its own translates it with TurboFrame's catalogue. When your subclass replaces such a text, translate it through the class's hook, in your domain: `ListWindow.empty_text()` for `EMPTY` (see [[Debugger Windows]]).
 
 ## Making the catalogues
 

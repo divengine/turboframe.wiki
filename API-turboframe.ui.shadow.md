@@ -1,6 +1,6 @@
 # `turboframe.ui.shadow`
 
-Source: [turboframe/ui/shadow.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/shadow.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/shadow.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/ui/shadow.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
 Turbo Vision drop shadows.
 

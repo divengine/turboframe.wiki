@@ -1,6 +1,6 @@
 # `turboframe.ui.palette`
 
-Source: [turboframe/ui/palette.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/palette.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/palette.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/ui/palette.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
 Go to file and the command palette, as VS Code's Ctrl+P and Ctrl+Shift+P.
 
@@ -60,13 +60,17 @@ A row: `text` (lit where it matched), `key` at the right, `value` what it opens 
 
 ```python
 class PaletteDialog(TVDialog)
-PaletteDialog(files: list[str | Item], commands: list[Item], *, recent_files: list[str] = (), text: str = '')
+PaletteDialog(files: list[str | Item] | None, commands: list[Item], *, recent_files: list[str] = (), text: str = '')
 ```
 
 Go to file, or (`>`) the commands. `chosen` holds the item once it ends with OK: a file's value is its path relative to the folder, a command's (command, param).
 
-`files` are paths relative to the folder (or items: `file_item`), `commands` items (`menu_items`); `recent_files` the files open in windows, the one on top first.
+`files` are paths relative to the folder (or items: `file_item`), or None while they are being read: `set_files` gives them later, and the commands work meanwhile. `commands` are items (`menu_items`); `recent_files` the files open in windows, the one on top first.
 
+The keys typed before the list is ready (the dialog's first refresh, the files read) are not lost: the letters go to the line, and an Enter acts on the list as soon as it is filled.
+
+- **`set_files(files: list[str | Item]) -> None`**: The folder's files, once read (`files` None at the start): Go to file lists them.
+- **`list_ready`** (property): The list holds what the line asks for: an Enter acts on it.
 - **`candidates() -> list[Item]`**: What the list holds before anything is typed: the recent ones first.
 - **`refilter() -> None`**
 - **`accept(index: int) -> None`**
@@ -94,11 +98,13 @@ Go to file and the command palette, mixed into a `DesktopApp`: `await self.palet
 The hooks below have defaults; an application overrides the ones that differ.
 
 - **`palette_root() -> Path | None`**: The folder whose files Go to file lists: the application's `folder` by default (None: no files).
-- **`palette_items(*, commands: bool) -> list[Item]`**: The items of a mode: the menu bar's entries for the commands; the folder's files (`file_item`) for Go to file, none without a folder.
+- **`palette_items(*, commands: bool) -> list[Item]`**: The items of a mode: the menu bar's entries for the commands; the folder's files (`file_item`) for Go to file, none without a folder. The files are read in a thread (`palette`): an override reads what it needs there, and touches no widget.
 - **`palette_recent_files() -> list[str]`**: The files open in windows (those with a `path`) inside the folder, relative to it, the one on top first: Go to file shows them first.
 - **`async palette_open(path: Path) -> None`**: Open a file chosen in Go to file: the application's `open_file(path)` (awaited when it is a coroutine) by default.
 - **`async palette_run(item: Item) -> None`**: What a chosen item does: a command is posted as if chosen in the menu; a file goes to `palette_open` with its full path.
 - **`async palette(*, commands: bool = False) -> None`**: Go to file (`commands`: the command palette). Call from a worker.
+
+The dialog opens at once: the files (`palette_items(commands=False)`, a listing of the folder) are read in a thread meanwhile, and Go to file lists them when they are there.
 - **`async palette_command(command: int) -> bool`**: Run one of `PALETTE_COMMANDS` (from a worker); False for another command.
 
 ### `file_item`

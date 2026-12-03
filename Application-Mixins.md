@@ -88,18 +88,16 @@ A menu item, a status item, a key or your code posts a `CommandMessage`. Each mi
 | `lsp_command(command, info=None)` | `LSP_COMMANDS`: `CM_LSP_DEFINITION`, `CM_LSP_REFERENCES`, `CM_LSP_HOVER`, `CM_LSP_BACK`, `CM_LSP_PROBLEMS`, `CM_LSP_RESTART` | True when it ran it |
 | `palette_command(command)` | `PALETTE_COMMANDS`: `CM_GOTO_FILE`, `CM_COMMANDS` | True when it ran it |
 | `language_command(command)` | `CM_LANGUAGE` | True when it ran it |
-| `git_command(command)` | `GIT_COMMANDS`, those `GIT_FEATURES` offers | **None**: test `command in GIT_COMMANDS` first |
+| `git_command(command)` | `GIT_COMMANDS`, those `GIT_FEATURES` offers (the others do nothing) | True when the command is Git's (since v0.2.1; v0.2.0 returned None) |
 
 Some features have no command of TurboFrame's: number your own and call the method. `find_in_files()`, `choose_colors()`, `choose_language()`, `show_explorer()`, `palette()`, `close_all()`.
 
 ```python
     @work(group="command")
     async def run_command(self, command: int, info: object = None) -> None:
-        if command in GIT_COMMANDS:
-            await self.git_command(command)
-        elif not (await self.editor_command(command, info) or await self.search_command(command)
-                  or await self.lsp_command(command, info) or await self.palette_command(command)
-                  or await self.language_command(command)):
+        if not (await self.git_command(command) or await self.editor_command(command, info)
+                or await self.search_command(command) or await self.lsp_command(command, info)
+                or await self.palette_command(command) or await self.language_command(command)):
             ...                                   # your own commands
 ```
 

@@ -1,6 +1,6 @@
 # `turboframe.ui.debugwindows`
 
-Source: [turboframe/ui/debugwindows.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/debugwindows.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/debugwindows.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/ui/debugwindows.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
 Turbo Pascal's debugger windows: cyan, black text, the chosen line white on red.
 
@@ -29,8 +29,9 @@ class ListWindow(TVWindow)
 ListWindow(title: str, number: int = 0)
 ```
 
-Lines in a debugger window; `show(lines)` keeps the chosen line when only the lines' text changes. `EMPTY` is what an empty window says, `HINT` what the status line says while it is active.
+Lines in a debugger window; `show(lines)` keeps the chosen line when only the lines' text changes. `EMPTY` is what an empty window says (through `empty_text()`), `HINT` what the status line says while it is active.
 
+- **`empty_text() -> str`**: What an empty window says: `EMPTY`, looked up in TurboFrame's catalogue (where an application's text is not, so it is shown as it is). An application's subclass with its own `EMPTY` translates it here, in its own domain: `return DOMAIN.gettext(self.EMPTY)`.
 - **`show(lines: list[str], keep: int | None = None) -> None`**: Show `lines`; `keep` the line to choose (by default the chosen one, when the count is the same).
 - **`activate(index: int) -> None`**: Line `index` was chosen (Enter, a double click); nothing by default.
 

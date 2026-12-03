@@ -1,6 +1,6 @@
 # `turboframe.process`
 
-Source: [turboframe/process.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/process.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/process.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/process.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
 The processes an application starts die with it, and never ask on its screen.
 
@@ -75,17 +75,28 @@ def command_line(argv: list[str]) -> str
 async def communicate(*argv: str, input: bytes | None = None, timeout: float | None = None, group: bool = False, **kwargs) -> Output
 ```
 
-Run `argv` with `input` on its standard input, and wait for it (at most `timeout` seconds): its exit code and its whole output. Out of time, it is killed (its group, when `group`), and the output is what it had written. Cancelled (a progress box stopped with Esc), it is killed and the cancel goes on.
+Run `argv` with `input` on its standard input, and wait for it (at most `timeout` seconds): its exit code and its whole output. Out of time, it is killed (its group, when `group`), and the output is what it had written until then (`timed_out` is True). Cancelled (a progress box stopped with Esc), it is killed and the cancel goes on.
 
 It never waits on a prompt: without `input` its standard input is empty. `OSError` (a program not found) is the caller's to word. `kwargs` go to the process (`cwd`, `env`).
 
 ### `split_arguments`
 
 ```python
-def split_arguments(text: str) -> list[str]
+def split_arguments(text: str, *, strict: bool = False, windows: bool | None = None) -> list[str]
 ```
 
-Arguments typed on one line (Run > Parameters), as this system's shell splits them: quotes keep spaces; bad quoting splits on spaces.
+Arguments typed on one line (Run > Parameters) as a program receives them: `command_line`'s inverse.
+
+They are a program's arguments, not a shell's expression: nothing is expanded or interpreted (no variables, no `*`, no `|`, `>`, `;` or `&&`, no `%VAR%` or `^`); those characters are plain text in the arguments. Quotes keep spaces and are not part of the argument; `""` (or `''`) is an empty argument.
+
+- On POSIX (`windows` False), the shell's quoting: `'...'` keeps everything, `"..."` and outside
+  quotes a backslash escapes the next character.
+- On Windows (`windows` True; by default, this system's), the Microsoft C runtime's, which a Python
+  program started there applies to its command line and `subprocess.list2cmdline` writes for: backslashes
+  are plain (`C:\Users\me`) except before a `"`, where `\"` is a quote in the argument and
+  `\\"` a backslash before a quote that opens or closes; `""` inside quotes is a quote.
+
+Bad quoting (a quote left open): with `strict`, `ValueError`, for a dialog to say; otherwise the text is split on spaces, the quotes kept as typed.
 
 ### `closing`
 

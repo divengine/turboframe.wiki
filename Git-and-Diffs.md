@@ -108,7 +108,7 @@ class Workbench(GitMixin, EditorMixin, ExplorerMixin, DesktopApp):
 
     @work(group="command")
     async def git(self, command: int) -> None:
-        await self.git_command(command)       # returns None, unlike the other dispatchers
+        await self.git_command(command)       # True: the command was Git's (v0.2.1; None in v0.2.0)
 ```
 
 | Window | What it shows |

@@ -83,9 +83,19 @@ A menu item's key text (`"F3"`) is only shown. To make the key work, bind it wit
 | `raise_window(window)` | bring it up; override it (calling `super()`) to update your status line |
 | `action_window(n)` | Alt+n |
 | `cycle_windows(forward=True)` | F6 (forward) and Shift+F6 |
-| `desktop.tile()`, `desktop.cascade()` | textual-vision's arrangements |
+| `desktop.tile()`, `desktop.cascade()` | arrange the windows; `tile()` leaves the windows docked at a side uncovered (below) |
 
 See [[Windows and Lists]] for the windows themselves.
+
+### Tile beside the explorer
+
+`desktop.tile()` arranges the tileable windows in a grid. Since v0.2.1 it leaves out the columns of the windows docked at a side: a window that is shown, not tileable, not zoomed, and against the desktop's left or right edge. The explorer is one (`ExplorerWindow` is not tileable), so Window > Tile puts the editors beside it, not over it. `desktop.tile_region()` says which part it uses; `desktop.tile(region)` uses the region you give. To keep a window of your own out of tiling and docked:
+
+```python
+window.tv_options &= ~OptionFlag.TILEABLE   # from textual_vision.constants
+```
+
+The desktop is TurboFrame's `turboframe.ui.desktop.DeskTop`, which `DesktopApp.init_desktop()` returns.
 
 ## Dialogs
 

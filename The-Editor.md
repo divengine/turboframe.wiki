@@ -76,6 +76,17 @@ The editor hosts the completion list, a call's signature, a completion's documen
 
 It calls your application's `editor_changed(window)` and `cursor_moved(window)`, and its close icon calls `request_close(window)`, so your application can ask about unsaved changes. `EditorMixin` implements all three.
 
+### Newlines: `LF`
+
+By default the editor holds the file's text as it is: a file with `\r\n` newlines gives `\r\n` in `editor.text`, and Save writes it back byte for byte. If your code counts offsets with `\n` newlines (a lexer, an outline, member text), set `LF` on your window class (since v0.2.1):
+
+```python
+class Editor(EditorWindow):
+    LF = True   # the editor holds \n text; Save writes the file's own newlines back
+```
+
+The window then reads with `EditorWindow.read(path)` (`read_source(path, lf=True)`), keeps the file's newline in `window.newline`, and `EditorMixin`'s Save and Save as write it back. Git's reload of an open file and the explorer's members follow the same choice. An untitled window has no newline of its own and is saved as typed. See [[Files]] for the functions underneath.
+
 `OutputWindow` and `LogWindow`, in the same module, show text to read: see [[Log and Output Windows]].
 
 API: [`turboframe.ui.editor`](API-turboframe.ui.editor).

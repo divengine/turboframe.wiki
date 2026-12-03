@@ -1,6 +1,6 @@
 # `turboframe.ui.app`
 
-Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
 The base of a TurboFrame application: what every desktop does before its own features.
 
@@ -43,6 +43,7 @@ A Turbo Vision desktop: themes, shadows, the bars, numbered windows, busy, dialo
 `palette` and `colors` (a colour depth: auto, truecolor, 256, 16) override what the store keeps.
 
 - **`watch_theme(name: str) -> None`**: The CSS follows by itself; what the code paints (shadows, lists, diffs) is painted again.
+- **`init_desktop() -> DeskTop`**: TurboFrame's desktop: Window > Tile (`desktop.tile()`) leaves the explorer uncovered.
 - **`async on_unmount() -> None`**: Nothing new starts while the app closes, what is being started finishes starting (the loop cannot close while asyncio starts a process: CPython gh-103847), and nothing it started outlives it.
 - **`hint(text: str) -> None`**: `text` in the status line (once it is there).
 - **`busy(label: str)`**: A spinner and `label` in the status line while the block runs.

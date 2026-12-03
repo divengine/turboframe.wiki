@@ -24,7 +24,7 @@ from turboframe.ui import history
 history.set_store(JsonStore("myapp"))   # or any object with load() and save()
 ```
 
-Until then they live in memory (`MemoryStore`) for the session. Each history keeps its last 20 entries (`MAX_ENTRIES`).
+Until then they live in memory (`MemoryStore`) for the session. Each history keeps its last 20 entries (`MAX_ENTRIES`). A store that cannot be written (a read-only or full disk: `OSError`) keeps nothing, and the dialog goes on (since v0.2.1; v0.2.0 raised the error).
 
 `entries(history_id)` and `add(history_id, text)` read and write a history directly. The command palette keeps the commands run from it this way, under `"commands"` (see [[Command Palette]]).
 

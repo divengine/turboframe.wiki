@@ -61,9 +61,26 @@ elif done.code != 0:
     show(done.text("err"))
 ```
 
-Its standard input is empty unless you give one, so it never waits on a prompt. Out of time it is killed (its whole group with `group=True`) and reaped, and the `Output` has `timed_out=True` and empty `out` and `err`. Cancelled, from a progress box's Esc, it is killed and the cancel goes on. A program that is not there raises `OSError`, yours to word.
+Its standard input is empty unless you give one, so it never waits on a prompt. Out of time it is killed (its whole group with `group=True`) and reaped, and the `Output` has `timed_out=True` and what the program had written until then in `out` and `err` (since v0.2.1; v0.2.0 gave them empty), which often says why it hung. Cancelled, from a progress box's Esc, it is killed and the cancel goes on. A program that is not there raises `OSError`, yours to word.
 
-`command_line(argv)` shows a command as this system's shell would take it, and `split_arguments(text)` reads arguments typed on one line (Run > Parameters), quotes keeping spaces.
+### A command line, shown and read back
+
+`command_line(argv)` shows a command as this system's shell would take it. `split_arguments(text, *, strict=False, windows=None)` does the reverse: it reads arguments typed on one line (Run > Parameters) into the list a program receives.
+
+```python
+from turboframe.process import command_line, split_arguments
+
+split_arguments('--name "two words" -v')          # ['--name', 'two words', '-v']
+split_arguments('"" x')                            # ['', 'x']: an empty argument
+split_arguments(r'C:\Users\me\a.txt', windows=True)  # ['C:\\Users\\me\\a.txt']: Windows paths as typed
+split_arguments('x "unclosed')                     # ['x', '"unclosed']: bad quoting splits on spaces
+split_arguments('x "unclosed', strict=True)        # ValueError, for your dialog to show
+```
+
+- The quotes keep spaces and are not part of the argument. On Linux and macOS the rules are the shell's (`shlex`): single quotes keep everything, a backslash escapes. On Windows they are the C runtime's, the ones a program started there applies and `command_line` writes for: backslashes are plain, except before a quote. `windows=` picks the rules whatever the system.
+- It reads arguments, not a shell expression. Nothing is expanded or interpreted: `$HOME`, `%PATH%`, `*.py`, `|`, `>`, `;` and `&&` reach the program as typed. To run a shell expression, run the shell (`["sh", "-c", text]`, `["cmd", "/c", text]`) knowingly.
+- With `strict=True`, a quote left open is a `ValueError`; without it, the line is split on spaces with the quotes as typed (what v0.2.0 did).
+- Before v0.2.1, on Windows the quotes stayed inside the arguments (`'"two words"'`).
 
 To show what a command prints, in a window that follows it, see [[Log and Output Windows]].
 

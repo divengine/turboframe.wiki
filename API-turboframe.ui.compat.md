@@ -1,6 +1,6 @@
 # `turboframe.ui.compat`
 
-Source: [turboframe/ui/compat.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/compat.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/compat.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/ui/compat.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
 Terminal compatibility fixes: Textual's key parser, and its scroll bars' thumbs.
 

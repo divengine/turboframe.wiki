@@ -1,6 +1,6 @@
 # `turboframe.ui.git`
 
-Source: [turboframe/ui/git.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/git.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/git.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/ui/git.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
 The Git menu: what changed, the history, the branches, and git run for them.
 
@@ -36,7 +36,7 @@ The application's parts are hooks of `GitMixin` with defaults (for `turboframe.u
 
 ### `FEATURES`
 
-`frozenset({'amend', 'blame', 'discard', 'remote', 'new_branch', 'stash', 'branches', 'merge'})`
+`frozenset({'branches', 'stash', 'merge', 'remote', 'discard', 'amend', 'blame', 'new_branch'})`
 
 ### `CM_GIT_CHANGES`
 
@@ -383,7 +383,7 @@ The Git menu, its windows, the explorer's marks and the editors' gutter marks, m
 - **`git_editor_changed(editor) -> None`**: Typing: the gutter marks again, once the keys pause.
 - **`git_status_changed(state: git.Status | None, root: Path | None = None) -> None`**: The repository's state: the explorer's marks and its window's border, and the status hook (`root` given: the state was read with the ignored files).
 - **`async open_git(kind: type[GitWindow], **kwargs) -> GitWindow | None`**
-- **`async git_command(command: int) -> None`**: The Git menu's commands (those that are offered: the others do nothing).
+- **`async git_command(command: int) -> bool`**: Run one of `GIT_COMMANDS` (from a worker): True when `command` is one of them, False for another, as the other mixins' dispatchers, so that an application chains them with `or`. A Git command that is not offered (`GIT_FEATURES`) does nothing, and is still Git's: True.
 - **`git_blame_commit(win: BlameWindow) -> None`**
 - **`on_diff_view_line_chosen(message: DiffView.LineChosen) -> None`**: Enter on a diff's line: the file, at that line.
 - **`git_action(win: GitWindow | None, action: str) -> None`**: Do `action` on what is under `win`'s bar (`"menu"`: ask with its local menu), in a worker.

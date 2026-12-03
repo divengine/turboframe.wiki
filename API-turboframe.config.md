@@ -1,6 +1,6 @@
 # `turboframe.config`
 
-Source: [turboframe/config.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/config.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/config.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/config.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
 An application's settings in a JSON file of the user's: the store TurboFrame's components take.
 

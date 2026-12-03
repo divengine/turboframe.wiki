@@ -1,6 +1,6 @@
 # `turboframe.ui.history`
 
-Source: [turboframe/ui/history.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/history.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/history.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/ui/history.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
 Turbo Vision's THistory: an input line remembers what was written in it.
 
@@ -74,7 +74,7 @@ The store until the application gives its own: a dict, for the session.
 def add(history_id: str, text: str) -> None
 ```
 
-`text` at the head of the history (once: an earlier copy goes).
+`text` at the head of the history (once: an earlier copy goes). A store that cannot be written (a read-only or full disk: `OSError`) keeps nothing, and the dialog goes on, as the other settings do.
 
 ### `entries`
 

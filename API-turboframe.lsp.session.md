@@ -1,6 +1,6 @@
 # `turboframe.lsp.session`
 
-Source: [turboframe/lsp/session.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/lsp/session.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/lsp/session.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/lsp/session.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
 A language server's session: the Language Server Protocol, on pygls's client.
 
@@ -118,7 +118,7 @@ The server's diagnostics as text ranges, labelled with their source (or `source`
 def temp_root(app: str = 'turboframe') -> Path
 ```
 
-Where `app`'s servers get their temporary directories: `<cache>/<app>/tmp`.
+Where `app`'s servers get their temporary directories: `<cache>/<app>/tmp`. The cache is `$XDG_CACHE_HOME` when it is set; else `%LOCALAPPDATA%` on Windows, `~/.cache` elsewhere.
 
 ### `server_temp_dir`
 

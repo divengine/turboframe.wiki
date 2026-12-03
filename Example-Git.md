@@ -38,7 +38,7 @@ The menu bar takes the Git menu from the mixin, so it lists only what is offered
         ])
 ```
 
-Once the folder is open, `start_git_watch()` looks at the repository every `GIT_REFRESH` seconds. The commands go to `git_command`, from a worker (it returns nothing, so the application tests `GIT_COMMANDS` first):
+Once the folder is open, `start_git_watch()` looks at the repository every `GIT_REFRESH` seconds. The commands go to `git_command`, from a worker. It returns True when the command was Git's, so it chains with the editor's dispatcher:
 
 ```python
     def start(self) -> None:
@@ -51,9 +51,7 @@ Once the folder is open, `start_git_watch()` looks at the repository every `GIT_
         if command == Command.QUIT:
             if await self.close_all():
                 self.exit()
-        elif command in GIT_COMMANDS:
-            await self.git_command(command)
-        else:
+        elif not await self.git_command(command):  # True: the command was Git's
             await self.editor_command(command, info)
 ```
 

@@ -12,13 +12,13 @@ TurboFrame is distributed from GitHub, not PyPI: its [Releases](https://github.c
 ```toml
 [project]
 dependencies = [
-    "turboframe[watch,lsp] @ git+https://github.com/divengine/turboframe@v0.2.0",   # the extras you use
+    "turboframe[watch,lsp] @ git+https://github.com/divengine/turboframe@v0.2.1",   # the extras you use
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.23",
-       "turboframe[i18n] @ git+https://github.com/divengine/turboframe@v0.2.0"]    # catalogues: a development tool
-acceptance = ["turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.2.0"]
+       "turboframe[i18n] @ git+https://github.com/divengine/turboframe@v0.2.1"]    # catalogues: a development tool
+acceptance = ["turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.2.1"]
 ```
 
 List only the extras your application imports: each extra is needed only by its own module (see [[Installation]]).

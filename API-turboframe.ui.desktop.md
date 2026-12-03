@@ -1,12 +1,12 @@
 # `turboframe.ui.desktop`
 
-Source: [turboframe/ui/desktop.py](https://github.com/divengine/turboframe/blob/v0.2.0/src/turboframe/ui/desktop.py). Generated from the code of TurboFrame 0.2.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/desktop.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/ui/desktop.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
 
-The desktop's bars: F10 opens the first menu; the status line shows a hint, or a spinner while something runs in the background (Find in files over a large tree).
+The desktop and its bars: F10 opens the first menu; the status line shows a hint, or a spinner while something runs in the background (Find in files over a large tree); Window > Tile arranges the windows beside the ones docked at a side (the explorer).
 
 ## Contents
 
-[`FRAMEWORK_COMMANDS`](#framework_commands), [`SPINNER`](#spinner), [`DropMenuBar`](#class-dropmenubar), [`HintStatusLine`](#class-hintstatusline), [`check_commands`](#check_commands)
+[`FRAMEWORK_COMMANDS`](#framework_commands), [`SPINNER`](#spinner), [`DeskTop`](#class-desktop), [`DropMenuBar`](#class-dropmenubar), [`HintStatusLine`](#class-hintstatusline), [`check_commands`](#check_commands)
 
 ### `FRAMEWORK_COMMANDS`
 
@@ -15,6 +15,19 @@ The desktop's bars: F10 opens the first menu; the status line shows a hint, or a
 ### `SPINNER`
 
 `'|/-\\'`
+
+### class `DeskTop`
+
+```python
+class DeskTop(DeskTop)
+```
+
+textual-vision's desktop, whose `tile()` without a region leaves the docked windows uncovered.
+
+A window is docked when it is shown, not tileable (the application keeps it out of tiling: the explorer, `ExplorerWindow`), not zoomed, and against the desktop's left or right edge. `DesktopApp` uses this desktop (`init_desktop`).
+
+- **`tile_region() -> Region`**: The part of the desktop that Window > Tile arranges: all of it, less the docked windows' columns.
+- **`tile(region: Region | None = None) -> None`**: Arrange the tileable windows in a grid over `region`, by default `tile_region()`.
 
 ### class `DropMenuBar`
 
