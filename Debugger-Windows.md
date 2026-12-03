@@ -16,7 +16,7 @@
 ```python
 from turboframe.ui.debugwindows import ListWindow
 
-from myapp.i18n import N_, _   # your application's domain (see [[Translating Your Application]])
+from myapp.i18n import N_, _   # your application's domain: see Translating Your Application
 
 
 class BreakpointsWindow(ListWindow):
