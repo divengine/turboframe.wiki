@@ -1,6 +1,6 @@
 # `turboframe.ui.editor`
 
-Source: [turboframe/ui/editor.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/ui/editor.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
+Source: [turboframe/ui/editor.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/ui/editor.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
 
 The editor: a Textual `TextArea` with syntax colours, in a Turbo Vision window.
 
@@ -115,6 +115,7 @@ The application gives the language server's answers through methods the editor l
 - **`set_change_marks(rows: dict[int, str]) -> None`**: git's marks in the gutter: the line number on green (added), brown (changed) or red (lines removed just above).
 - **`set_debug_marks(breakpoints: set[int], execution: int | None) -> None`**: The debugger's bars: the breakpoints' rows in red, the row about to run in cyan (0-based rows).
 - **`reveal_cursor() -> None`**: The cursor in view with its line in the middle, and sideways only as far as needed.
+- **`on_resize() -> None`**: A new size (the window zoomed, the desktop resized) right after a reveal, untouched since: reveal again, so that the line is in the middle of the size it ended with. Before, a reveal that ran before a zoom's layout centred on the old height (#68).
 - **`go_to(row: int, column: int = 0, length: int = 0) -> None`**: Put the cursor at (row, column), selecting `length` characters on that line, and show it.
 
 ### class `EditorWindow`

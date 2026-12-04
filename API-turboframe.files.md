@@ -1,6 +1,6 @@
 # `turboframe.files`
 
-Source: [turboframe/files.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/files.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
+Source: [turboframe/files.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/files.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
 
 A project's files: list them, read them without altering a byte, save them without losing one.
 
@@ -127,7 +127,7 @@ Save `text` to `path`, atomically.
 ### `project_files`
 
 ```python
-def project_files(root: Path, limit: int = 20000, *, hidden: Collection[str] = frozenset({'venv', 'node_modules', '.pytest_cache', '.tox', '.eggs', '.venv', '.mypy_cache', '.svn', '.ruff_cache', '.hg', '.idea', '__pycache__', '.git'}), hidden_suffixes: tuple[str, ...] = ('.pyc', '.pyo')) -> list[str]
+def project_files(root: Path, limit: int = 20000, *, hidden: Collection[str] = frozenset({'.idea', '.pytest_cache', 'node_modules', '.git', '.venv', '.eggs', '.ruff_cache', '__pycache__', '.mypy_cache', '.svn', 'venv', '.tox', '.hg'}), hidden_suffixes: tuple[str, ...] = ('.pyc', '.pyo')) -> list[str]
 ```
 
 The folder's files relative to `root`, with `/`: git's list when it is a repository (the tracked ones and the new ones it does not ignore), else a walk without the `hidden` folders, the folders whose name starts with a dot or ends with `.egg-info`, and the files ending with `hidden_suffixes`.

@@ -1,6 +1,6 @@
 # `turboframe.lsp.session`
 
-Source: [turboframe/lsp/session.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/lsp/session.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
+Source: [turboframe/lsp/session.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/lsp/session.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
 
 A language server's session: the Language Server Protocol, on pygls's client.
 
@@ -16,7 +16,7 @@ It needs pygls, which comes with the `lsp` extra: `pip install "turboframe[lsp] 
 
 ## Contents
 
-[`ServerSpec`](#class-serverspec), [`find_command`](#find_command), [`section_of`](#section_of), [`ServerDiagnostic`](#class-serverdiagnostic), [`Location`](#class-location), [`uri_of`](#uri_of), [`locations`](#locations), [`LspSession`](#class-lspsession), [`diagnostics_in`](#diagnostics_in), [`temp_root`](#temp_root), [`server_temp_dir`](#server_temp_dir)
+[`ServerSpec`](#class-serverspec), [`find_command`](#find_command), [`section_of`](#section_of), [`ServerDiagnostic`](#class-serverdiagnostic), [`Location`](#class-location), [`uri_of`](#uri_of), [`locations`](#locations), [`LspSession`](#class-lspsession), [`LspNoAnswer`](#class-lspnoanswer), [`LspTimeout`](#class-lsptimeout), [`LspRequestFailed`](#class-lsprequestfailed), [`diagnostics_in`](#diagnostics_in), [`temp_root`](#temp_root), [`server_temp_dir`](#server_temp_dir)
 
 ### class `ServerSpec`
 
@@ -97,12 +97,41 @@ A running language server (`start`), its documents and its answers.
 - **`change(path: Path, text: str) -> None`**
 - **`save(path: Path) -> None`**
 - **`close(path: Path) -> None`**
-- **`async completion(path: Path, offset: int, trigger: str | None = None, timeout: float = 10.0) -> tuple[list[types.CompletionItem], bool]`**: `(items, incomplete)` at `offset` of the document as last sent.
+- **`async request(method: str, params, timeout: float)`**: Send the request `method` and await its answer at most `timeout` seconds. When the time runs out, or the awaiting task is cancelled (a newer request superseded it), the server is told to drop it (`$/cancelRequest`): pygls does not, so a slow server would still compute every request nobody waits for. Raises `LspTimeout` and `LspRequestFailed`; a cancel goes on.
+- **`async complete(path: Path, offset: int, trigger: str | None = None, timeout: float = 10.0) -> tuple[list[types.CompletionItem], bool]`**: `(items, incomplete)` at `offset` of the document as last sent; `([], False)` is the server's empty answer, never a missing one: `LspTimeout` (the request cancelled in the server) or `LspRequestFailed`. A cancel of the awaiting task cancels the request in the server too.
+- **`async completion(path: Path, offset: int, trigger: str | None = None, timeout: float = 10.0) -> tuple[list[types.CompletionItem], bool]`**: `(items, incomplete)` at `offset` of the document as last sent; no answer (out of time, an error) is `([], False)` too, as in v0.2. `complete` tells them apart. Either way a request that runs out of time, or whose task is cancelled, is cancelled in the server.
 - **`async hover(path: Path, offset: int, timeout: float = 10.0) -> types.Hover | None`**
 - **`async definition(path: Path, offset: int, timeout: float = 15.0) -> list[Location]`**
 - **`async references(path: Path, offset: int, timeout: float = 60.0) -> list[Location] | None`**: Every use of the symbol at `offset`, its declaration included; None when the server did not answer in time.
 - **`async signature(path: Path, offset: int, timeout: float = 5.0) -> types.SignatureHelp | None`**: The signature of the call the cursor is in (None: not in a call).
 - **`async resolve(item: types.CompletionItem, timeout: float = 5.0) -> types.CompletionItem`**: The item with its documentation (servers send it only when asked).
+
+### class `LspNoAnswer`
+
+```python
+class LspNoAnswer(Exception)
+```
+
+A request got no answer to use: `LspTimeout` or `LspRequestFailed`. Not an empty answer.
+
+
+### class `LspTimeout`
+
+```python
+class LspTimeout(LspNoAnswer)
+```
+
+The server did not answer in time; the request was cancelled in the server (`$/cancelRequest`).
+
+
+### class `LspRequestFailed`
+
+```python
+class LspRequestFailed(LspNoAnswer)
+```
+
+The server answered with an error, or the request could not be sent.
+
 
 ### `diagnostics_in`
 

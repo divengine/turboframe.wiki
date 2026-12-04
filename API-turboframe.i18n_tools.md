@@ -1,6 +1,6 @@
 # `turboframe.i18n_tools`
 
-Source: [turboframe/i18n_tools.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/i18n_tools.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
+Source: [turboframe/i18n_tools.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/i18n_tools.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
 
 An application's catalogues, with Babel (a development tool; the application itself needs only gettext).
 

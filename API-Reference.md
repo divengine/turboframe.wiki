@@ -1,6 +1,6 @@
 # API reference
 
-Every public module of TurboFrame 0.2.1, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
+Every public module of TurboFrame 0.3.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
 
 | Module | What it is |
 |---|---|
@@ -44,3 +44,5 @@ Every public module of TurboFrame 0.2.1, generated from its code (`tools/wiki_ap
 | [`turboframe.testing`](API-turboframe.testing) | test helpers and fixtures |
 | [`turboframe.testing.i18n`](API-turboframe.testing.i18n) | checks of an application's catalogues, for its tests |
 | [`turboframe.testing.terminal`](API-turboframe.testing.terminal) | the real-terminal test plugin |
+| [`turboframe.web`](API-turboframe.web) | the same application in a web browser: --web and --res, the launcher |
+| [`turboframe.web.server`](API-turboframe.web.server) | the web mode's server: the page, the WebSocket, the sessions, what protects them |

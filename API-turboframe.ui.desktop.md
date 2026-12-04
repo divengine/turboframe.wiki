@@ -1,6 +1,6 @@
 # `turboframe.ui.desktop`
 
-Source: [turboframe/ui/desktop.py](https://github.com/divengine/turboframe/blob/v0.2.1/src/turboframe/ui/desktop.py). Generated from the code of TurboFrame 0.2.1 by `tools/wiki_api.py`.
+Source: [turboframe/ui/desktop.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/ui/desktop.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
 
 The desktop and its bars: F10 opens the first menu; the status line shows a hint, or a spinner while something runs in the background (Find in files over a large tree); Window > Tile arranges the windows beside the ones docked at a side (the explorer).
 
@@ -39,6 +39,7 @@ F10 opens the first menu right away.
 
 textual-vision only highlights the bar, leaving keyboard focus in the editor, which then eats Enter and the arrows. With the drop-down open, focus is in the menu and Left/Right still walk the bar.
 
+- **`activate() -> None`**
 - **`open_first() -> None`**
 - **`tv_handle_key(event: events.Key) -> bool`**
 
