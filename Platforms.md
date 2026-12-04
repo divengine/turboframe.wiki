@@ -6,6 +6,8 @@
 | **Windows** | supported | required: Python 3.12, the real-terminal tests |
 | macOS | deferred: untested | a workflow that runs only by hand |
 
+The [[Web Mode]] (`--web`) is tested in Chromium on Linux and Windows in CI.
+
 A pull request to TurboFrame is merged only when Linux and Windows pass.
 
 ## Linux

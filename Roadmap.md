@@ -1,6 +1,6 @@
 # Roadmap
 
-TurboFrame is **alpha**. The latest release is [v0.2.1](https://github.com/divengine/turboframe/releases/tag/v0.2.1); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
+TurboFrame is **alpha**. The latest release is [v0.3.0](https://github.com/divengine/turboframe/releases/tag/v0.3.0); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
 
 ## In v0.1.0
 
@@ -45,9 +45,17 @@ Both applications adopted v0.2.0. [v0.2.1](https://github.com/divengine/turbofra
 - `git_command` returns a bool like the other dispatchers ([[Application Mixins]]); `ListWindow.empty_text()` translates an application's own text ([[Debugger Windows]]); a history that cannot be saved no longer raises.
 - Opt-in: an editor that holds `\n` text while the file keeps its own newlines (`EditorWindow.LF`, see [[The Editor]] and [[Files]]).
 
+## In v0.3.0: the web mode
+
+Stage 2 started with [v0.3.0](https://github.com/divengine/turboframe/releases/tag/v0.3.0) ([notes](https://github.com/divengine/turboframe/blob/v0.3.0/releases/0.3.0.md)):
+
+- The [[Web Mode]]: `app --web 127.0.0.1:9090 --res 120x60` serves the same application to a browser, one process per tab, on this machine only, with an address that opens once ([#67](https://github.com/divengine/turboframe/issues/67)).
+- Completion tells a slow server from an empty answer, cancels what nobody waits for, and retries an explicit request once ([#69](https://github.com/divengine/turboframe/issues/69); [[LSP Helpers]], [[The Editor]]).
+- A menu opened by a click right after a click on the desktop stays open ([#73](https://github.com/divengine/turboframe/issues/73)); an editor revealed before a resize is revealed again ([#68](https://github.com/divengine/turboframe/issues/68)).
+
 ## Stage 2
 
-Stage 2, new components that the applications do not have yet, inspired by other terminal frameworks, has not started. Its scope is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). Until then TurboFrame changes only to fix a defect an application finds; the known ones are in the [issues](https://github.com/divengine/turboframe/issues).
+The rest of stage 2, new components that the applications do not have yet, is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). The known defects are in the [issues](https://github.com/divengine/turboframe/issues).
 
 ## Later, or not at all
 

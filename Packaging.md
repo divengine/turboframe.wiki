@@ -12,13 +12,13 @@ TurboFrame is distributed from GitHub, not PyPI: its [Releases](https://github.c
 ```toml
 [project]
 dependencies = [
-    "turboframe[watch,lsp] @ git+https://github.com/divengine/turboframe@v0.2.1",   # the extras you use
+    "turboframe[watch,lsp] @ git+https://github.com/divengine/turboframe@v0.3.0",   # the extras you use
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.23",
-       "turboframe[i18n] @ git+https://github.com/divengine/turboframe@v0.2.1"]    # catalogues: a development tool
-acceptance = ["turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.2.1"]
+       "turboframe[i18n] @ git+https://github.com/divengine/turboframe@v0.3.0"]    # catalogues: a development tool
+acceptance = ["turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.3.0"]
 ```
 
 List only the extras your application imports: each extra is needed only by its own module (see [[Installation]]).
@@ -50,6 +50,8 @@ pyinstaller --collect-all turboframe --collect-all textual --collect-all textual
 In a `.spec` file, the same is `collect_all(package)` for each of the three, and `collect_submodules("pygments")`.
 
 With the extras, collect their packages the same way: `--collect-all watchdog` for `watch`, `--collect-all pygls --collect-all lsprotocol` for `lsp`; with `textual[syntax]`, tree-sitter and its grammars (`--collect-all tree_sitter`, and each `tree_sitter_*` package you use: `tree_sitter_python`...). Your own catalogues are package data: keep `myapp/locale` (see [[Translating Your Application]]).
+
+With the `web` extra, a binary also serves `--web` (see [[Web Mode]]): it needs TurboFrame's web files (`--collect-data turboframe`, or `--collect-all turboframe` above) and Textual's web driver, which Textual imports by name, so add `--collect-submodules textual.drivers` (with `--collect-all textual` it is there already). Each browser tab then starts the binary itself.
 
 Check the binary in a real terminal (see [[Testing]]): start it, open a dialog, switch the language, exit.
 

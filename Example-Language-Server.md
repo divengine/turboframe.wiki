@@ -3,7 +3,7 @@
 [examples/lsp/](https://github.com/divengine/turboframe/tree/main/examples/lsp) puts a language server behind TurboFrame's editor: completion as you type, a call's signature, hovers, go to definition, references, go back, and the server's diagnostics drawn in the text and listed in a Problems window. It needs the `lsp` extra (pygls), and nothing else: the server is a toy one, beside the example, written with pygls in about 150 lines.
 
 ```bash
-pip install "turboframe[lsp] @ git+https://github.com/divengine/turboframe@v0.2.0"
+pip install "turboframe[lsp] @ git+https://github.com/divengine/turboframe@v0.3.0"
 pip install "textual[syntax]"            # optional: syntax colours
 python examples/lsp/lsp_editor.py         # opens examples/lsp/sample/shop.py
 python examples/lsp/lsp_editor.py my.py   # or a Python file of yours

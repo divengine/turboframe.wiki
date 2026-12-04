@@ -3,7 +3,7 @@
 [examples/watch/watch_folder.py](https://github.com/divengine/turboframe/blob/main/examples/watch/watch_folder.py) shows a folder that another program changes. It needs the `watch` extra (watchdog), which uses the system's own notifications (inotify on Linux, ReadDirectoryChangesW on Windows): nothing is polled.
 
 ```bash
-pip install "turboframe[watch] @ git+https://github.com/divengine/turboframe@v0.2.0"
+pip install "turboframe[watch] @ git+https://github.com/divengine/turboframe@v0.3.0"
 python examples/watch/watch_folder.py [FOLDER]
 ```
 

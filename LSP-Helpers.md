@@ -9,7 +9,7 @@ TurboFrame speaks the Language Server Protocol in three layers. Use the one you 
 | In the editor | `turboframe.ui.lsp` (`LspMixin`) | the `lsp` extra | completion, signatures, hovers, definitions, references and problems in your editors: see [[The Editor]] |
 
 ```bash
-pip install "turboframe[lsp] @ git+https://github.com/divengine/turboframe@v0.2.0"
+pip install "turboframe[lsp] @ git+https://github.com/divengine/turboframe@v0.3.0"
 ```
 
 ## The helpers
@@ -54,7 +54,7 @@ if not await session.start():
     notify(session.failed)                       # "basedpyright did not answer: <its last stderr line>"
 
 session.open(path, text)                         # then change(), save(), close(), with the whole text
-items, incomplete = await session.completion(path, offset)
+items, incomplete = await session.complete(path, offset)   # raises LspTimeout, LspRequestFailed
 hover = await session.hover(path, offset)
 places = await session.definition(path, offset)  # Locations, columns in UTF-16: to_offset() them
 uses = await session.references(path, offset)    # None when the server did not answer in time
@@ -83,13 +83,37 @@ await session.stop()
 | `running` | it started and has not stopped |
 | `await stop()` | shut it down; its process group, its children and its temporary directory go |
 | `open(path, text, language="")`, `change(path, text)`, `save(path)`, `close(path)` | keep it informed of a document, the whole text each time |
-| `await completion(path, offset, trigger=None, timeout=10.0)` | `(items, incomplete)` |
+| `await complete(path, offset, trigger=None, timeout=10.0)` | `(items, incomplete)`; `([], False)` is the server's empty answer, never a missing one: no answer raises `LspTimeout` or `LspRequestFailed` (since v0.3.0) |
+| `await completion(path, offset, trigger=None, timeout=10.0)` | `(items, incomplete)`, with no answer as `([], False)` too, as in v0.2 |
+| `await request(method, params, timeout)` | any request's answer; raises `LspTimeout` or `LspRequestFailed`; out of time or cancelled, the server is told to drop it (since v0.3.0) |
 | `await resolve(item, timeout=5.0)` | a completion item with its documentation |
 | `await signature(path, offset, timeout=5.0)` | the call's `SignatureHelp`, or None |
 | `await hover(path, offset, timeout=10.0)` | the `Hover`, or None |
 | `await definition(path, offset, timeout=15.0)` | `Location`s |
 | `await references(path, offset, timeout=60.0)` | `Location`s, or None when it did not answer in time |
 | `trigger_characters`, `signature_characters` | what the server says opens completion and the signature |
+
+### No answer is not an empty answer (since v0.3.0)
+
+A slow server and a server with nothing to offer used to look the same. Now:
+
+- `LspNoAnswer` is the base of the two ways a request gets no answer to use: `LspTimeout` (the server did not answer
+  in time) and `LspRequestFailed` (it answered with an error, or the request could not be sent).
+- A request that runs out of time, or whose awaiting task is cancelled (a newer one superseded it), is cancelled in
+  the server too, with `$/cancelRequest`. pygls does not do it by itself, so a slow server would otherwise still
+  compute every request nobody waits for.
+- `complete()` raises; `completion()` keeps v0.2's answer, `([], False)`, for code that does not care.
+
+```python
+from turboframe.lsp.session import LspRequestFailed, LspTimeout
+
+try:
+    items, incomplete = await session.complete(path, offset, timeout=10.0)
+except LspTimeout:
+    notify(f"{session.server.name} did not answer in time")
+except LspRequestFailed as exc:
+    notify(f"{session.server.name} could not complete: {exc}")
+```
 
 The hooks of a subclass:
 

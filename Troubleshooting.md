@@ -42,6 +42,10 @@ The application is closing: nothing starts once it does (see [[Processes]]). In 
 
 Start it with `process.start()` (or `process.run()`), not `asyncio.create_subprocess_exec` directly: only tracked processes are killed. A tracked process can still survive a kill on Windows (see [[Platforms]]). The real-terminal test plugin finds them: see `no_process_left` in [[Testing]].
 
+## The browser says "Forbidden", "opened already" or "Misdirected request"
+
+The web mode's address opens once, within 10 minutes, and then only in the browser that opened it; a different host name or port than the one served is refused. The [[Web Mode]] page has a table of every message and what to do.
+
 ## TurboFrame's dialogs are in English though my application is in Spanish
 
 Call `turboframe.i18n.use(language)` when your application chooses its language ([[Languages]]). In a binary, keep TurboFrame's data files ([[Packaging]]).

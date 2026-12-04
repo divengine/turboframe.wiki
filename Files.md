@@ -71,7 +71,7 @@ API: [`turboframe.files`](API-turboframe.files).
 `turboframe.watch` tells an application when entries appear, disappear or move in the folders it shows, through the system's own notifications (inotify on Linux, ReadDirectoryChangesW on Windows; FSEvents on macOS, untested). Nothing is polled. It needs the `watch` extra:
 
 ```bash
-pip install "turboframe[watch] @ git+https://github.com/divengine/turboframe@v0.2.0"
+pip install "turboframe[watch] @ git+https://github.com/divengine/turboframe@v0.3.0"
 ```
 
 The module imports without watchdog; watchdog is needed once a folder is watched. To make watching optional, test for it: `importlib.util.find_spec("watchdog")`, as the explorer does.

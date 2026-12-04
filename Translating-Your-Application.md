@@ -31,7 +31,7 @@ LABELS = {"draft": N_("Draft"), "done": N_("Done")}   # made at import: translat
 `turboframe.i18n_tools` extracts the texts marked `_()`, `N_()` and `ngettext()`, updates each language's `.po`, and compiles the `.mo` files you ship. It uses Babel, from the `i18n` extra, as a development tool; your application needs only gettext.
 
 ```bash
-pip install "turboframe[i18n] @ git+https://github.com/divengine/turboframe@v0.2.0"
+pip install "turboframe[i18n] @ git+https://github.com/divengine/turboframe@v0.3.0"
 python -m turboframe.i18n_tools --domain myapp --src src/myapp extract    # src/myapp/locale/myapp.pot
 python -m turboframe.i18n_tools --domain myapp --src src/myapp init es    # a new language
 python -m turboframe.i18n_tools --domain myapp --src src/myapp update     # the .pot merged into every .po

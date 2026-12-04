@@ -156,12 +156,15 @@ The language server in the editor (needs the `lsp` extra and `EditorMixin`). It 
 
 Only an editor whose language is in its `SMART_LANGUAGES` (and that has a file) goes to a server; the server is the `ServerSpec` of `LSP_SERVERS` whose `language` is the editor's language (see [[LSP Helpers]]).
 
+Completion with a slow server (since v0.3.0): each editor has one completion in flight. Typing on starts a newer one, and the older one is cancelled, in the server too. When an explicit completion (Ctrl+Space) gets no answer in time, it is asked once more while nothing changed (the same text and cursor), and then the user is told: "basedpyright did not answer in time: no completion", or "... could not complete: <why>" for an error. A completion that opened by itself, while typing, shows nothing instead: no answer is never shown as an empty list.
+
 | Class attribute or hook | Default |
 |---|---|
 | `LSP_SERVERS` | `()`: your `ServerSpec`s; several may serve one language |
 | `lsp_store` | None. A store (see [[Settings and Recent Files]]) whose `"lsp"` chooses a server per language (its name, `"auto"`: the first found, or `"off"`), and whose `"lsp_commands"` gives a server's command line by name |
 | `lsp_session_class` | `LspSession`: your subclass, to name your application |
 | `LSP_NAME`, `LSP_SIGILS`, `LSP_TRIGGERS` | what a completion replaces (a regular expression ending in `$`); characters a name may start with that are not part of it (`"$"`); characters after which the list opens by itself (`"."`) |
+| `COMPLETION_TIMEOUT`, `COMPLETION_RETRY` | 10 seconds a completion waits for the server; 10 seconds more for the one retry of an explicit completion (Ctrl+Space) that ran out of time (since v0.3.0) |
 | `SYNC_AFTER`, `BACK_DEPTH`, `LSP_BAR` | 0.25 seconds of quiet before the server hears of a change; 50 places Go back remembers; the status line's progress bar's width |
 | `lsp_server_for(editor)` | `(ServerSpec, command)` for the editor's file, from the store's choice and `find_command`; None: no server |
 | `lsp_root(editor)` | the application's `folder`, else the file's folder |

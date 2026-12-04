@@ -11,7 +11,7 @@
 
 There are three ways to use it, from the least work to the most:
 
-1. **A language server**: `LspMixin` fills `CodeEditor`'s boxes from a server (see [[The Editor]]). Nothing to write but the `ServerSpec`.
+1. **A language server**: `LspMixin` fills `CodeEditor`'s boxes from a server (see [[The Editor]]). Nothing to write but the `ServerSpec`. How it behaves with a slow server is there too.
 2. **Your own provider in `CodeEditor`**: `CodeEditor` already owns both boxes and forwards the keys. Give your application an `lsp_complete(editor, explicit)` that answers with `editor.show_completion(result, explicit)`, as below.
 3. **Your own editor**: own the popups yourself, as the last section shows.
 

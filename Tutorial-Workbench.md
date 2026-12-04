@@ -3,7 +3,7 @@
 Steps 1 to 5 built a desktop from its parts. Step 6 is a whole application made of TurboFrame's larger components: a small code editor with the project's explorer, editors, Find and Replace, Find in files, Go to file and a command palette, a Run command with its output, Options > Colors and Options > Language, and settings that are kept from one start to the next. Its own texts are in English and Spanish. ([[Step 5|Tutorial Tasks]] comes first.)
 
 ```bash
-pip install "turboframe[watch] @ git+https://github.com/divengine/turboframe@v0.2.0"
+pip install "turboframe[watch] @ git+https://github.com/divengine/turboframe@v0.3.0"
 pip install "textual[syntax]"            # optional: syntax colours in the editors
 python examples/workbench/workbench.py [FOLDER] [--language es]
 ```
