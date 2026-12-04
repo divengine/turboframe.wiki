@@ -109,7 +109,10 @@ Any page in your browser can talk to any port of your machine, so the server tre
 - **A cookie for 12 hours.** Opening the address gives that browser a cookie (HttpOnly, SameSite=Strict) that lets
   it in, new tabs and reloads included, for 12 hours; the server checks the time itself. The cookie is not
   extended while in use. Another browser, another profile or a private window has no cookie and needs a new
-  address. A session already open is not cut when the cookie expires: it lasts until its tab closes.
+  address.
+- **Expiry stops new sessions, not open ones.** When the cookie expires, reloads and new tabs are refused, but a
+  session already open is not cut: it lasts until its tab closes, as a terminal does. To end open sessions, close
+  their tabs, or stop or restart the server.
 - **One cookie per port.** The cookie is named `turboframe_session_<port>`. Browsers send a host's cookies to every
   port of it, so this lets two servers on one machine (two applications, or one at two sizes) work side by side in
   one browser.

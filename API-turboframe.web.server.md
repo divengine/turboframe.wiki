@@ -75,6 +75,7 @@ WebServer(argv: list[str], options: WebOptions, *, title: str | None = None, max
 
 Serve `argv` (an application's command, started once per browser tab) on `options`' address.
 
+- **`cookie_name`** (property): `COOKIE` and the port: a browser sends a host's cookies to every port of it, so two servers on one machine (two applications, or one at two sizes) would otherwise overwrite each other's cookie.
 - **`url`** (property): The address to open, with the token.
 - **`allowed_hosts() -> set[str]`**: The `Host` headers that name this server: its address, and `localhost` for a loopback one.
 - **`make_app() -> web.Application`**

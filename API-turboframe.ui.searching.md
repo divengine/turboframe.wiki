@@ -34,7 +34,7 @@ The text and the options are kept in `search_text` and `search_options`, the att
 
 ### `SEARCH_COMMANDS`
 
-`frozenset({10296, 10297, 10295})`
+`frozenset({10295, 10296, 10297})`
 
 ### `initial_query`
 

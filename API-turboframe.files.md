@@ -127,7 +127,7 @@ Save `text` to `path`, atomically.
 ### `project_files`
 
 ```python
-def project_files(root: Path, limit: int = 20000, *, hidden: Collection[str] = frozenset({'.idea', '.pytest_cache', 'node_modules', '.git', '.venv', '.eggs', '.ruff_cache', '__pycache__', '.mypy_cache', '.svn', 'venv', '.tox', '.hg'}), hidden_suffixes: tuple[str, ...] = ('.pyc', '.pyo')) -> list[str]
+def project_files(root: Path, limit: int = 20000, *, hidden: Collection[str] = frozenset({'.eggs', '.git', '.hg', '.idea', '.mypy_cache', '.pytest_cache', '.ruff_cache', '.svn', '.tox', '.venv', '__pycache__', 'node_modules', 'venv'}), hidden_suffixes: tuple[str, ...] = ('.pyc', '.pyo')) -> list[str]
 ```
 
 The folder's files relative to `root`, with `/`: git's list when it is a repository (the tracked ones and the new ones it does not ignore), else a walk without the `hidden` folders, the folders whose name starts with a dot or ends with `.egg-info`, and the files ending with `hidden_suffixes`.
