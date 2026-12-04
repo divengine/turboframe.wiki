@@ -150,7 +150,16 @@ pyinstaller --onedir --name workbench --collect-data turboframe --collect-data t
 dist/workbench/workbench FOLDER --web 127.0.0.1:9393 --res 100x30
 ```
 
-`--collect-data turboframe` also brings TurboFrame's translations. See [[Packaging]].
+`--collect-data turboframe` also brings TurboFrame's translations. `collect_all` works as well, in one file or a
+folder:
+
+```bash
+pyinstaller --onefile --name app --collect-all turboframe --collect-all textual --collect-all textual_vision app.py
+```
+
+TurboFrame's CI builds its test application that way on Linux and Windows and serves it to Chromium on every
+pull request: the page comes from the executable, each session is the executable, and stopping the server leaves
+no process. The build environment needs the `web` extra. See [[Packaging]].
 
 ## Limits
 
