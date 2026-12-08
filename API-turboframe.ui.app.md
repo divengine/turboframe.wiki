@@ -1,6 +1,6 @@
 # `turboframe.ui.app`
 
-Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
 
 The base of a TurboFrame application: what every desktop does before its own features.
 

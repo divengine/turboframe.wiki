@@ -1,6 +1,6 @@
 # `turboframe.testing`
 
-Source: [turboframe/testing/__init__.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/testing/__init__.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
+Source: [turboframe/testing/__init__.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/testing/__init__.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
 
 Helpers for an application's tests (pytest and Textual's Pilot).
 

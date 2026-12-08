@@ -1,6 +1,6 @@
 # `turboframe.search`
 
-Source: [turboframe/search.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/search.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
+Source: [turboframe/search.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/search.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
 
 Find / replace over plain text (UI-independent).
 

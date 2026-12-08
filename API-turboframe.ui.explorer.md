@@ -1,6 +1,6 @@
 # `turboframe.ui.explorer`
 
-Source: [turboframe/ui/explorer.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/ui/explorer.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/explorer.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/ui/explorer.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
 
 The file explorer: the open folder as a tree, its file operations, and files that unfold into their members.
 

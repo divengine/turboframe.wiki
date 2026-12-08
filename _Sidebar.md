@@ -56,6 +56,7 @@
 **Running**
 
 * [[Web Mode]]
+* [[Console]]
 
 **Reference**
 

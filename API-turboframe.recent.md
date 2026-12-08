@@ -1,6 +1,6 @@
 # `turboframe.recent`
 
-Source: [turboframe/recent.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/recent.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
+Source: [turboframe/recent.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/recent.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
 
 The folders and files opened lately, newest first, in the application's store.
 

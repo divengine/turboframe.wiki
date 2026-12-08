@@ -1,6 +1,6 @@
 # API reference
 
-Every public module of TurboFrame 0.3.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
+Every public module of TurboFrame 0.4.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
 
 | Module | What it is |
 |---|---|
@@ -46,3 +46,11 @@ Every public module of TurboFrame 0.3.0, generated from its code (`tools/wiki_ap
 | [`turboframe.testing.terminal`](API-turboframe.testing.terminal) | the real-terminal test plugin |
 | [`turboframe.web`](API-turboframe.web) | the same application in a web browser: --web and --res, the launcher |
 | [`turboframe.web.server`](API-turboframe.web.server) | the web mode's server: the page, the WebSocket, the sessions, what protects them |
+| [`turboframe.console`](API-turboframe.console) | the embedded terminal (console): the package and what it exports |
+| [`turboframe.console.channel`](API-turboframe.console.channel) | a console's source of bytes: the Channel protocol and a fake for tests |
+| [`turboframe.console.vt`](API-turboframe.console.vt) | the VT adapter: what the console answers, watches and keeps from the program's output |
+| [`turboframe.console.emulator`](API-turboframe.console.emulator) | the Emulator protocol: the screen, the history, the cells a view draws |
+| [`turboframe.console.avt`](API-turboframe.console.avt) | the emulator on pyavt (asciinema's avt), the console extra |
+| [`turboframe.console.session`](API-turboframe.console.session) | a console's pump: channel to emulator, keys and pastes to the program, the redraws |
+| [`turboframe.console.local`](API-turboframe.console.local) | a local program on a PTY (Linux) or ConPTY (Windows), and the user's shell |
+| [`turboframe.ui.console`](API-turboframe.ui.console) | the console's view, its window and the mixin with New console |

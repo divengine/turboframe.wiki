@@ -127,6 +127,8 @@ Any page in your browser can talk to any port of your machine, so the server tre
 
 TLS is not used: the traffic stays on your machine.
 
+An application with a [[Console]] is different: in web mode a console is a shell on this machine for whoever has the browser's session. That is why consoles are offered in web mode only when the application sets `CONSOLE_IN_WEB = True`; read the Console page before setting it.
+
 ## From another machine
 
 Serve on loopback and forward the port over SSH. On the machine with the browser:

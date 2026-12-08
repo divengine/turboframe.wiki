@@ -2,7 +2,7 @@
 
 **Desktop applications for the terminal, the Turbo Vision way, in Python.**
 
-TurboFrame is a Python framework for desktop-style terminal applications. Your application gets overlapping, numbered windows, drop-down menus, dialogs with shadows, a status line that always shows the next key, themes from Turbo Pascal's blue to green phosphor, and a progress box for long jobs. It is built on [Textual](https://github.com/Textualize/textual) and [textual-vision](https://github.com/karellen/textual-vision), and it runs anywhere there is a terminal: on your machine, over SSH, inside tmux, and, since v0.3.0, in a web browser.
+TurboFrame is a Python framework for desktop-style terminal applications. Your application gets overlapping, numbered windows, drop-down menus, dialogs with shadows, a status line that always shows the next key, themes from Turbo Pascal's blue to green phosphor, and a progress box for long jobs. It is built on [Textual](https://github.com/Textualize/textual) and [textual-vision](https://github.com/karellen/textual-vision), and it runs anywhere there is a terminal: on your machine, over SSH, inside tmux, and, since v0.3.0, in a web browser. Since v0.4.0 its windows can hold a terminal of their own.
 
 ![A TurboFrame desktop: four windows, menus and a status line](images/desktop.png)
 
@@ -16,6 +16,7 @@ TurboFrame is a Python framework for desktop-style terminal applications. Your a
 - **An editor and its tools.** A code editor with syntax colours, completion, signatures and a language server's diagnostics; the project's explorer, which follows changes made on disk; Find and Replace, Find in files, Go to file and a command palette; the Git windows; log, Output and debugger windows. Mix them into your application as you need them. See [[The Editor]], [[The Explorer]], [[Git and Diffs]] and [[Application Mixins]].
 - **Settings and languages.** One JSON store for the colours, histories, recent files and language, and your own texts translated with TurboFrame's tools. See [[Settings and Recent Files]] and [[Translating Your Application]].
 - **The same application in a browser.** `app --web 127.0.0.1:9090 --res 120x60` serves it to a browser tab, unchanged, on this machine only (new in v0.3.0). See [[Web Mode]].
+- **A terminal in a window.** The user's shell, `vim`, `htop` or a REPL in a console window, on Linux and Windows, natively or in a browser; or fed by your own channel, such as an SSH session (new in v0.4.0). See [[Console]].
 - **Tests that see what users see.** Pilot helpers, catalogue checks, and a pytest plugin that drives your application in a real terminal. See [[Testing]].
 
 | | |
@@ -66,6 +67,6 @@ Hello().run()
 
 TurboFrame gathers what two terminal applications built and proved in daily use: [divide](https://github.com/divengine/divide), an IDE for code generators, and [turbodoo](https://github.com/divengine/turbodoo), a workbench for Odoo developers. You do not need either to use it. TurboFrame never depends on an application, and every component here runs and is tested on its own.
 
-**Status: alpha, [v0.3.0](https://github.com/divengine/turboframe/releases/tag/v0.3.0).** Before 1.0, a minor release may change the API, and its notes say how to migrate; pin a release (see [[Installation]]). What exists and what is planned: [[Roadmap]].
+**Status: alpha, [v0.4.0](https://github.com/divengine/turboframe/releases/tag/v0.4.0).** Before 1.0, a minor release may change the API, and its notes say how to migrate; pin a release (see [[Installation]]). What exists and what is planned: [[Roadmap]].
 
 TurboFrame is part of [Divengine](https://github.com/divengine) and is free software under the GPL-3.0-or-later. Source code: [divengine/turboframe](https://github.com/divengine/turboframe).

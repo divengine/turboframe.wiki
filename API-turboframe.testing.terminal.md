@@ -1,6 +1,6 @@
 # `turboframe.testing.terminal`
 
-Source: [turboframe/testing/terminal.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/testing/terminal.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
+Source: [turboframe/testing/terminal.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/testing/terminal.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
 
 Acceptance tests in a real terminal: a pytest plugin.
 
@@ -154,6 +154,8 @@ async def start(tt, command: str | list[str], box: Sandbox, *args: str, cols: in
 ```
 
 Start `command` (a program, or a program and its first arguments) and `args` in the terminal, in the box's project, with its settings and mark.
+
+`COLUMNS` and `LINES` are set empty: tui-test hands the program `COLUMNS=80`, and Python's `shutil.get_terminal_size` (Textual's) prefers those to the terminal's own size, so the program would draw 80 columns in a wider terminal and never follow a resize. Empty, they are ignored.
 
 ### `wait_none_left`
 

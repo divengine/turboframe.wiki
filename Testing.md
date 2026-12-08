@@ -82,6 +82,8 @@ async def test_exit_leaves_nothing(box, evidence, checkpoint, no_process_left, t
 | `no_process_left` | fails the test when a process with its mark outlives it, describes it in the evidence and kills it. Ask for it before `terminal`. |
 | `terminal` | the tui-test terminal |
 
+`term.start()` runs your application in a terminal of `term.COLS` by `term.ROWS` (120x34). Since v0.4.0 it gives the program `COLUMNS` and `LINES` empty, so it reads that size and follows `terminal.resize()`: tui-test handed it `COLUMNS=80`, which Python's `shutil.get_terminal_size` (and so Textual) prefers, and before v0.4.0 your application drew 80 columns. A test that relied on that narrower layout may need its expectation updated.
+
 `need(ok, reason)` skips a test whose tool is missing on this machine, and fails it in CI (`MYAPP_ACCEPTANCE_STRICT=1`), so a missing tool never passes as a skipped test.
 
 TurboFrame's own [acceptance/terminal](https://github.com/divengine/turboframe/tree/main/acceptance/terminal) tests use exactly this, on Linux and Windows in CI.

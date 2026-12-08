@@ -1,6 +1,6 @@
 # Roadmap
 
-TurboFrame is **alpha**. The latest release is [v0.3.0](https://github.com/divengine/turboframe/releases/tag/v0.3.0); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
+TurboFrame is **alpha**. The latest release is [v0.4.0](https://github.com/divengine/turboframe/releases/tag/v0.4.0); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
 
 ## In v0.1.0
 
@@ -52,6 +52,13 @@ Stage 2 started with [v0.3.0](https://github.com/divengine/turboframe/releases/t
 - The [[Web Mode]]: `app --web 127.0.0.1:9090 --res 120x60` serves the same application to a browser, one process per tab, on this machine only, with an address that opens once ([#67](https://github.com/divengine/turboframe/issues/67)).
 - Completion tells a slow server from an empty answer, cancels what nobody waits for, and retries an explicit request once ([#69](https://github.com/divengine/turboframe/issues/69); [[LSP Helpers]], [[The Editor]]).
 - A menu opened by a click right after a click on the desktop stays open ([#73](https://github.com/divengine/turboframe/issues/73)); an editor revealed before a resize is revealed again ([#68](https://github.com/divengine/turboframe/issues/68)).
+
+## In v0.4.0: the console
+
+[v0.4.0](https://github.com/divengine/turboframe/releases/tag/v0.4.0) ([notes](https://github.com/divengine/turboframe/blob/v0.4.0/releases/0.4.0.md)):
+
+- The [[Console]]: a terminal in a window for the user's shell or any interactive program, a PTY on Linux and ConPTY on Windows, or fed by a channel your application gives (an SSH session), natively and in a browser ([#21](https://github.com/divengine/turboframe/issues/21)). In web mode it is offered only when the application asks, since it is a shell.
+- The real-terminal test plugin runs your application at the terminal's full size: tui-test's `COLUMNS=80` had kept it at 80 columns ([[Testing]]).
 
 ## Stage 2
 

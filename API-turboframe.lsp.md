@@ -1,6 +1,6 @@
 # `turboframe.lsp`
 
-Source: [turboframe/lsp/__init__.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/lsp/__init__.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
+Source: [turboframe/lsp/__init__.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/lsp/__init__.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
 
 What the Language Server Protocol counts, as the editor counts it.
 

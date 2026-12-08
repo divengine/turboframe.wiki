@@ -1,6 +1,6 @@
 # `turboframe.ui.themes`
 
-Source: [turboframe/ui/themes.py](https://github.com/divengine/turboframe/blob/v0.3.0/src/turboframe/ui/themes.py). Generated from the code of TurboFrame 0.3.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/themes.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/ui/themes.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
 
 Colour themes: every colour a Turbo Vision desktop draws, in one place.
 
@@ -24,11 +24,15 @@ Colours are written in full RGB; Textual (through Rich) sends them as the termin
 
 ## Contents
 
-[`CGA`](#cga), [`CSS_PREFIX`](#css_prefix), [`DEFAULT`](#default), [`DEPTHS`](#depths), [`DEPTH_LABELS`](#depth_labels), [`PHOSPHORS`](#phosphors), [`PHOSPHOR_ATTRS`](#phosphor_attrs), [`SLOTS`](#slots), [`SYNTAX_ROLES`](#syntax_roles), [`THEMES`](#themes), [`TOKENS`](#tokens), [`UI_ROLES`](#ui_roles), [`Palette`](#class-palette), [`Phosphor`](#class-phosphor), [`add_css_alias`](#add_css_alias), [`ansi16`](#ansi16), [`current`](#current), [`get`](#get), [`recolour`](#recolour), [`set_ansi16`](#set_ansi16), [`token`](#token), [`treesitter_tokens`](#treesitter_tokens), [`use`](#use)
+[`CGA`](#cga), [`CONSOLE_SLOTS`](#console_slots), [`CSS_PREFIX`](#css_prefix), [`DEFAULT`](#default), [`DEPTHS`](#depths), [`DEPTH_LABELS`](#depth_labels), [`PHOSPHORS`](#phosphors), [`PHOSPHOR_ATTRS`](#phosphor_attrs), [`SLOTS`](#slots), [`SYNTAX_ROLES`](#syntax_roles), [`THEMES`](#themes), [`TOKENS`](#tokens), [`UI_ROLES`](#ui_roles), [`Palette`](#class-palette), [`Phosphor`](#class-phosphor), [`add_css_alias`](#add_css_alias), [`ansi16`](#ansi16), [`current`](#current), [`get`](#get), [`recolour`](#recolour), [`set_ansi16`](#set_ansi16), [`token`](#token), [`treesitter_tokens`](#treesitter_tokens), [`use`](#use)
 
 ### `CGA`
 
 `dict (16 entries)`
+
+### `CONSOLE_SLOTS`
+
+`tuple (16 entries)`
 
 ### `CSS_PREFIX`
 
@@ -72,7 +76,7 @@ Colours are written in full RGB; Textual (through Rich) sends them as the termin
 
 ### `UI_ROLES`
 
-`tuple (67 entries)`
+`tuple (87 entries)`
 
 ### class `Palette`
 
