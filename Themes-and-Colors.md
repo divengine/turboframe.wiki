@@ -57,6 +57,7 @@ alerts.palette = "green"   # at any time; only that window changes
 - The 16-colour themes (turbo-pascal, turbo-c, free-pascal) follow Turbo Vision: cyan is its debugger windows' colours (black title, white frame when active, black when not, the list black on cyan, the chosen item cyan on black), gray its dialog colours, and red, magenta and green are drawn by the same rules.
 - **modern-dark** keeps its surfaces near neutral and tells each palette by its accent (frame, title, selection) and a faint tint.
 - The **phosphor** themes have one hue, so the palettes differ by light: red is the loudest window (the brightest ground and frame), green the darkest. A phosphor screen cannot say "danger" by colour: say it in the title too.
+- With **16 colours** only the 16-colour themes keep the six apart: modern-dark's tints and the phosphor light levels snap to the same few slots.
 
 Only the window with the palette changes: its background and text, its frame (active and passive, title and controls) and the lists in it (the chosen item, and how it looks when the focus is elsewhere). Dialogs, consoles and editors keep their colours. The debugger's list windows use `cyan`. A subclass sets its own default with `PALETTE = "gray"`.
 
