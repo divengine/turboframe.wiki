@@ -60,6 +60,10 @@ Stage 2 started with [v0.3.0](https://github.com/divengine/turboframe/releases/t
 - The [[Console]]: a terminal in a window for the user's shell or any interactive program, a PTY on Linux and ConPTY on Windows, or fed by a channel your application gives (an SSH session), natively and in a browser ([#21](https://github.com/divengine/turboframe/issues/21)). In web mode it is offered only when the application asks, since it is a shell.
 - The real-terminal test plugin runs your application at the terminal's full size: tui-test's `COLUMNS=80` had kept it at 80 columns ([[Testing]]).
 
+## Next: v0.5.0, the multiuser web mode (in design)
+
+A hosted web mode for serving an application to several people over a network ([#90](https://github.com/divengine/turboframe/issues/90)): accounts declared in a YAML file and managed with a `turboframe web` tool, a login desktop, sessions with limits, expiry and reconnection, a User menu with Profile and Logout, and one workspace folder per user behind a rooted file system. The current `--web` and native mode stay as they are. Consoles and running programs stay refused in the hosted mode until an operating system sandbox exists. The design is [docs/multiuser-web.md](https://github.com/divengine/turboframe/blob/main/docs/multiuser-web.md) (until merged, in [#91](https://github.com/divengine/turboframe/pull/91)); nothing of it is released yet.
+
 ## Stage 2
 
 The rest of stage 2, new components that the applications do not have yet, is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). The known defects are in the [issues](https://github.com/divengine/turboframe/issues).
