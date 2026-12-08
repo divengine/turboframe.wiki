@@ -41,6 +41,35 @@ Textual's theme colours (`$primary`, `$surface`...) colour textual-vision's widg
 
 An application whose CSS already uses a prefix of its own keeps it: `themes.add_css_alias("myapp")` defines `$myapp-<role>` too.
 
+## Window palettes
+
+Since 0.5.0 (in development; it reaches a release with v0.5.0). A window can take one of six generic palettes: `blue` (the default), `cyan`, `gray`, `red`, `magenta` and `green`. You name a palette, not colours, and every theme draws it in its own way:
+
+```python
+from turboframe.ui.windows import TVWindow
+
+watches = TVWindow("Watches", number=3, palette="cyan")
+alerts = TVWindow("Alerts", number=4, palette="red")
+alerts.palette = "green"   # at any time; only that window changes
+```
+
+- **blue** is the window the theme always drew. A window without `palette=` looks exactly as before.
+- The 16-colour themes (turbo-pascal, turbo-c, free-pascal) follow Turbo Vision: cyan is its debugger windows' colours (black title, white frame when active, black when not, the list black on cyan, the chosen item cyan on black), gray its dialog colours, and red, magenta and green are drawn by the same rules.
+- **modern-dark** keeps its surfaces near neutral and tells each palette by its accent (frame, title, selection) and a faint tint.
+- The **phosphor** themes have one hue, so the palettes differ by light: red is the loudest window (the brightest ground and frame), green the darkest. A phosphor screen cannot say "danger" by colour: say it in the title too.
+
+Only the window with the palette changes: its background and text, its frame (active and passive, title and controls) and the lists in it (the chosen item, and how it looks when the focus is elsewhere). Dialogs, consoles and editors keep their colours. The debugger's list windows use `cyan`. A subclass sets its own default with `PALETTE = "gray"`.
+
+Each palette has the same roles (`themes.WINDOW_ROLES`), as `$tf-window-<palette>-<role>` in CSS (`$tf-window-red-frame`, `$tf-window-cyan-selected-bg`...) or `themes.current().window_roles("red")` in code. A theme of yours without them still gets all six: cyan from its `debug-*` roles, the others from Turbo Vision's colours in its 16 slots; give `windows={...}` to draw them your way. The roles, the rules and the full matrix (theme by palette) are in docs/window-palettes.md, added by [pull request 94](https://github.com/divengine/turboframe/pull/94).
+
+The demo shows the six at once: `python examples/palettes.py [theme]` (or `--web`). Options switches the theme, F6 and Shift+F6 change the active window, and Window > Palette gives the active window another palette.
+
+| Turbo Pascal | Free Pascal |
+|---|---|
+| ![palettes in turbo-pascal](images/palettes-turbo-pascal.png) | ![palettes in free-pascal](images/palettes-free-pascal.png) |
+| **Modern dark** | **Phosphor amber** |
+| ![palettes in modern-dark](images/palettes-modern-dark.png) | ![palettes in phosphor-amber](images/palettes-phosphor-amber.png) |
+
 ## Your own token kinds
 
 A syntax highlighter of yours names its tokens (`"sql.keyword"`, `"sql.string"`); `token()` says which syntax role, and which attributes, each takes in every theme:

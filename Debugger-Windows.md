@@ -89,7 +89,7 @@ class MyApp(DesktopApp):
 
 ## Colours, and a window of your own
 
-The windows take their colours from the theme's `debug-*` roles: `debug-bg`, `debug-text`, `debug-frame`, `debug-frame-passive`, `debug-title`, `debug-selected` and `debug-selected-bg` (see [[Themes and Colors]]). A subclass of `ListWindow` gets them. A debugger window of another kind (a tree of variables, say) takes them with `debug_css(name)`, the CSS for a window whose class is `name`:
+Since 0.5.0 (in development) the list windows are in the `cyan` window palette (`ListWindow.PALETTE`, see [[Themes and Colors#window-palettes]]), made from the same roles, so they look as before; `PickList` keeps its own colours inside it. The windows take their colours from the theme's `debug-*` roles: `debug-bg`, `debug-text`, `debug-frame`, `debug-frame-passive`, `debug-title`, `debug-selected` and `debug-selected-bg` (see [[Themes and Colors]]). A subclass of `ListWindow` gets them. A debugger window of another kind (a tree of variables, say) takes them with `debug_css(name)`, the CSS for a window whose class is `name`:
 
 ```python
 from turboframe.ui.debugwindows import debug_css
