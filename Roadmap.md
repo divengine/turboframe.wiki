@@ -76,7 +76,9 @@ Accounts and sign-in ([#97](https://github.com/divengine/turboframe/pull/97), me
 
 The administration tool ([#98](https://github.com/divengine/turboframe/pull/98), merged): `turboframe web configure`, `config check`, `user` and `workspace`. Passwords are asked twice and never shown, only their hashes are written, and every change is checked as the server would check it before the file is replaced.
 
-The session's context and the execution policy ([#99](https://github.com/divengine/turboframe/pull/99), in review): a hosted session knows who signed in and its workspace. Where programs are not allowed, every place that starts one refuses with the reason, and consoles, git and language servers are hidden.
+The session's context and the execution policy ([#99](https://github.com/divengine/turboframe/pull/99), merged): a hosted session knows who signed in and its workspace. Where programs are not allowed, every place that starts one refuses with the reason, and consoles, git and language servers are hidden.
+
+Sign-ins and sessions ([#100](https://github.com/divengine/turboframe/pull/100), in review): limits per account and per server, idle and lifetime ends with a notice before the lifetime ends, and reconnection that gives a tab back its own session only.
 
 Still to come before v0.5.0 is released: the session manager, the hosted server, the login desktop, the User menu and the isolation of consoles and programs. v0.5.0 is published only when the whole multiuser mode is done.
 
