@@ -80,9 +80,11 @@ The session's context and the execution policy ([#99](https://github.com/divengi
 
 Sign-ins and sessions ([#100](https://github.com/divengine/turboframe/pull/100), merged): limits per account and per server, idle and lifetime ends with a notice before the lifetime ends, and reconnection that gives a tab back its own session only.
 
-The hosted server ([#101](https://github.com/divengine/turboframe/pull/101), in review): sign-in through a login process that runs none of the application's code, a one-use ticket for the cookie, each session inside the sandbox with its account's folders, and reconnection and logout. The local `--web` mode does not change.
+The hosted server ([#101](https://github.com/divengine/turboframe/pull/101), merged): sign-in through a login process that runs none of the application's code, a one-use ticket for the cookie, each session inside the sandbox with its account's folders, and reconnection and logout. The local `--web` mode does not change.
 
-Still to come before v0.5.0 is released: the login desktop and the page's sign-in steps, the User menu, the file components on the workspace, and `launch(hosted=True)` with the guide. v0.5.0 is published only when the whole multiuser mode is done.
+The login desktop and the User menu ([#102](https://github.com/divengine/turboframe/pull/102), in review): the Login dialog, the choice of workspace, Profile, and Logout, which first asks about unsaved changes in other tabs. The page signs in, keeps each tab's session, and reconnects.
+
+Still to come before v0.5.0 is released: the file components on the workspace, and `launch(hosted=True)` with the guide. v0.5.0 is published only when the whole multiuser mode is done.
 
 ## Stage 2
 
