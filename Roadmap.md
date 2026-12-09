@@ -72,9 +72,11 @@ In `main`, not released yet:
 
 Isolation of programs and consoles in the hosted mode: one interface with a backend per platform, and never a silent run without isolation. Linux uses bubblewrap ([#95](https://github.com/divengine/turboframe/pull/95), in `main`). Windows uses AppContainer with a job object ([#96](https://github.com/divengine/turboframe/pull/96), in `main`); its negative tests passed on the Windows runner, with consoles inside the container included. macOS has no adequate mechanism (Seatbelt is deprecated and not an API), so programs and consoles stay disabled there in the hosted mode, with a message.
 
-Accounts and sign-in ([#97](https://github.com/divengine/turboframe/pull/97), in review): Argon2id, the same answer and cost for every failure, a throttle per account and per address.
+Accounts and sign-in ([#97](https://github.com/divengine/turboframe/pull/97), merged): Argon2id, the same answer and cost for every failure, a throttle per account and per address.
 
-Still to come before v0.5.0 is released: the session manager, the hosted server, the login desktop, the User menu, the administration tool and the isolation of consoles and programs. v0.5.0 is published only when the whole multiuser mode is done.
+The administration tool ([#98](https://github.com/divengine/turboframe/pull/98), in review): `turboframe web configure`, `config check`, `user` and `workspace`. Passwords are asked twice and never shown, only their hashes are written, and every change is checked as the server would check it before the file is replaced.
+
+Still to come before v0.5.0 is released: the session manager, the hosted server, the login desktop, the User menu and the isolation of consoles and programs. v0.5.0 is published only when the whole multiuser mode is done.
 
 ## Stage 2
 
