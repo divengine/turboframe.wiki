@@ -82,7 +82,7 @@ Sign-ins and sessions ([#100](https://github.com/divengine/turboframe/pull/100),
 
 The hosted server ([#101](https://github.com/divengine/turboframe/pull/101), in review): sign-in through a login process that runs none of the application's code, a one-use ticket for the cookie, each session inside the sandbox with its account's folders, and reconnection and logout. The local `--web` mode does not change.
 
-Still to come before v0.5.0 is released: the login desktop, the User menu and the isolation of consoles and programs. v0.5.0 is published only when the whole multiuser mode is done.
+Still to come before v0.5.0 is released: the login desktop and the page's sign-in steps, the User menu, the file components on the workspace, and `launch(hosted=True)` with the guide. v0.5.0 is published only when the whole multiuser mode is done.
 
 ## Stage 2
 
