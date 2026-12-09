@@ -60,9 +60,17 @@ Stage 2 started with [v0.3.0](https://github.com/divengine/turboframe/releases/t
 - The [[Console]]: a terminal in a window for the user's shell or any interactive program, a PTY on Linux and ConPTY on Windows, or fed by a channel your application gives (an SSH session), natively and in a browser ([#21](https://github.com/divengine/turboframe/issues/21)). In web mode it is offered only when the application asks, since it is a shell.
 - The real-terminal test plugin runs your application at the terminal's full size: tui-test's `COLUMNS=80` had kept it at 80 columns ([[Testing]]).
 
-## Next: v0.5.0, the multiuser web mode (in design)
+## Next: v0.5.0, the multiuser web mode (in progress)
 
-A hosted web mode for serving an application to several people over a network ([#90](https://github.com/divengine/turboframe/issues/90)): accounts declared in a YAML file and managed with a `turboframe web` tool, a login desktop, sessions with limits, expiry and reconnection, a User menu with Profile and Logout, and one workspace folder per user behind a rooted file system. The current `--web` and native mode stay as they are. Consoles and running programs stay refused in the hosted mode until an operating system sandbox exists. The design is [docs/multiuser-web.md](https://github.com/divengine/turboframe/blob/main/docs/multiuser-web.md) (until merged, in [#91](https://github.com/divengine/turboframe/pull/91)); nothing of it is released yet.
+A hosted web mode for serving an application to several people over a network ([#90](https://github.com/divengine/turboframe/issues/90)): accounts declared in a YAML file and managed with a `turboframe web` tool, a login desktop, sessions with limits, expiry and reconnection, a User menu with Profile and Logout, and one workspace folder per user behind a rooted file system. The current `--web` and native mode stay as they are. Consoles and running programs stay refused in the hosted mode until an operating system sandbox exists. The design is [docs/multiuser-web.md](https://github.com/divengine/turboframe/blob/main/docs/multiuser-web.md), built one pull request per part in the order of its section 15.
+
+In `main`, not released yet:
+
+- the hosted configuration: `turboframe.web.config.load()` reads and checks the YAML file (server, sessions, login, execution policy, workspaces, accounts), with the `hosted` extra (ruamel.yaml, argon2-cffi) ([#92](https://github.com/divengine/turboframe/pull/92));
+- the rooted file system: `turboframe.vfs.RootedFS`, a workspace folder that no path, link, hard link, race or special name leaves, on Linux and Windows ([#93](https://github.com/divengine/turboframe/pull/93));
+- window palettes, independent of the web mode: `TVWindow(palette="cyan")` and five more, in every theme ([#94](https://github.com/divengine/turboframe/pull/94), [[Themes and Colors#window-palettes]]).
+
+Still to come before v0.5.0 is released: sign-in with Argon2id, the session manager, the hosted server, the login desktop, the User menu, the administration tool and the isolation of consoles and programs. v0.5.0 is published only when the whole multiuser mode is done.
 
 ## Stage 2
 

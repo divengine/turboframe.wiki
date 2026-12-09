@@ -43,7 +43,7 @@ An application whose CSS already uses a prefix of its own keeps it: `themes.add_
 
 ## Window palettes
 
-Since 0.5.0 (in development; it reaches a release with v0.5.0). A window can take one of six generic palettes: `blue` (the default), `cyan`, `gray`, `red`, `magenta` and `green`. You name a palette, not colours, and every theme draws it in its own way:
+Since 0.5.0 (in `main`; released with v0.5.0). A window can take one of six generic palettes: `blue` (the default), `cyan`, `gray`, `red`, `magenta` and `green`. You name a palette, not colours, and every theme draws it in its own way:
 
 ```python
 from turboframe.ui.windows import TVWindow
@@ -61,7 +61,7 @@ alerts.palette = "green"   # at any time; only that window changes
 
 Only the window with the palette changes: its background and text, its frame (active and passive, title and controls) and the lists in it (the chosen item, and how it looks when the focus is elsewhere). Dialogs, consoles and editors keep their colours. The debugger's list windows use `cyan`. A subclass sets its own default with `PALETTE = "gray"`.
 
-Each palette has the same roles (`themes.WINDOW_ROLES`), as `$tf-window-<palette>-<role>` in CSS (`$tf-window-red-frame`, `$tf-window-cyan-selected-bg`...) or `themes.current().window_roles("red")` in code. A theme of yours without them still gets all six: cyan from its `debug-*` roles, the others from Turbo Vision's colours in its 16 slots; give `windows={...}` to draw them your way. The roles, the rules and the full matrix (theme by palette) are in docs/window-palettes.md, added by [pull request 94](https://github.com/divengine/turboframe/pull/94).
+Each palette has the same roles (`themes.WINDOW_ROLES`), as `$tf-window-<palette>-<role>` in CSS (`$tf-window-red-frame`, `$tf-window-cyan-selected-bg`...) or `themes.current().window_roles("red")` in code. A theme of yours without them still gets all six: cyan from its `debug-*` roles, the others from Turbo Vision's colours in its 16 slots; give `windows={...}` to draw them your way. The roles, the rules and the full matrix (theme by palette) are in [docs/window-palettes.md](https://github.com/divengine/turboframe/blob/main/docs/window-palettes.md).
 
 The demo shows the six at once: `python examples/palettes.py [theme]` (or `--web`). Options switches the theme, F6 and Shift+F6 change the active window, and Window > Palette gives the active window another palette.
 
