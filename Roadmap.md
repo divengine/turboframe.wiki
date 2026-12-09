@@ -78,9 +78,11 @@ The administration tool ([#98](https://github.com/divengine/turboframe/pull/98),
 
 The session's context and the execution policy ([#99](https://github.com/divengine/turboframe/pull/99), merged): a hosted session knows who signed in and its workspace. Where programs are not allowed, every place that starts one refuses with the reason, and consoles, git and language servers are hidden.
 
-Sign-ins and sessions ([#100](https://github.com/divengine/turboframe/pull/100), in review): limits per account and per server, idle and lifetime ends with a notice before the lifetime ends, and reconnection that gives a tab back its own session only.
+Sign-ins and sessions ([#100](https://github.com/divengine/turboframe/pull/100), merged): limits per account and per server, idle and lifetime ends with a notice before the lifetime ends, and reconnection that gives a tab back its own session only.
 
-Still to come before v0.5.0 is released: the session manager, the hosted server, the login desktop, the User menu and the isolation of consoles and programs. v0.5.0 is published only when the whole multiuser mode is done.
+The hosted server ([#101](https://github.com/divengine/turboframe/pull/101), in review): sign-in through a login process that runs none of the application's code, a one-use ticket for the cookie, each session inside the sandbox with its account's folders, and reconnection and logout. The local `--web` mode does not change.
+
+Still to come before v0.5.0 is released: the login desktop, the User menu and the isolation of consoles and programs. v0.5.0 is published only when the whole multiuser mode is done.
 
 ## Stage 2
 
