@@ -70,9 +70,11 @@ In `main`, not released yet:
 - the rooted file system: `turboframe.vfs.RootedFS`, a workspace folder that no path, link, hard link, race or special name leaves, on Linux and Windows ([#93](https://github.com/divengine/turboframe/pull/93));
 - window palettes, independent of the web mode: `TVWindow(palette="cyan")` and five more, in every theme ([#94](https://github.com/divengine/turboframe/pull/94), [[Themes and Colors#window-palettes]]).
 
-Isolation of programs and consoles in the hosted mode: one interface with a backend per platform, and never a silent run without isolation. Linux uses bubblewrap ([#95](https://github.com/divengine/turboframe/pull/95), in `main`). Windows uses AppContainer with a job object ([#96](https://github.com/divengine/turboframe/pull/96), in review); its negative tests passed on the Windows runner, with consoles inside the container included. macOS has no adequate mechanism (Seatbelt is deprecated and not an API), so programs and consoles stay disabled there in the hosted mode, with a message.
+Isolation of programs and consoles in the hosted mode: one interface with a backend per platform, and never a silent run without isolation. Linux uses bubblewrap ([#95](https://github.com/divengine/turboframe/pull/95), in `main`). Windows uses AppContainer with a job object ([#96](https://github.com/divengine/turboframe/pull/96), in `main`); its negative tests passed on the Windows runner, with consoles inside the container included. macOS has no adequate mechanism (Seatbelt is deprecated and not an API), so programs and consoles stay disabled there in the hosted mode, with a message.
 
-Still to come before v0.5.0 is released: sign-in with Argon2id, the session manager, the hosted server, the login desktop, the User menu, the administration tool and the isolation of consoles and programs. v0.5.0 is published only when the whole multiuser mode is done.
+Accounts and sign-in ([#97](https://github.com/divengine/turboframe/pull/97), in review): Argon2id, the same answer and cost for every failure, a throttle per account and per address.
+
+Still to come before v0.5.0 is released: the session manager, the hosted server, the login desktop, the User menu, the administration tool and the isolation of consoles and programs. v0.5.0 is published only when the whole multiuser mode is done.
 
 ## Stage 2
 
