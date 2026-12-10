@@ -1,6 +1,6 @@
 # `turboframe.ui.dialogs`
 
-Source: [turboframe/ui/dialogs.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/ui/dialogs.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/dialogs.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/dialogs.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 Turbo Vision dialogs over the desktop: message boxes, the file and folder dialog, Find and Replace, Go to line, a one-line input with Browse.
 
@@ -161,4 +161,4 @@ def replace_prompt() -> MessageBox
 def shown_path(path: Path) -> str
 ```
 
-`path` with the home folder as `~`, as a shell shows it.
+`path` with the home folder as `~`, as a shell shows it (a hosted workspace's: its virtual path).

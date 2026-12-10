@@ -1,6 +1,6 @@
 # `turboframe.watch`
 
-Source: [turboframe/watch.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/watch.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/watch.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/watch.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 Folders watched for changes made outside the application, through the system's own notifications.
 

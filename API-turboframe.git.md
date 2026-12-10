@@ -1,6 +1,6 @@
 # `turboframe.git`
 
-Source: [turboframe/git.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/git.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/git.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/git.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 Git for a project (UI-independent): what changed, the history, the branches, and git's own commands.
 
@@ -47,7 +47,7 @@ git could not do it (not found, or it failed: the message is git's).
 def program() -> str | None
 ```
 
-The git command, or None when it is not installed.
+The git command, or None when it is not installed, or in a hosted session (the git commands are then hidden, as without git): git works on the computer's paths, and a hosted session's components on the workspace's (`turboframe.workspace`); the console, when the server allows programs, has git.
 
 ### `find_root`
 

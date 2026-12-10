@@ -1,6 +1,6 @@
 # `turboframe.ui.editor`
 
-Source: [turboframe/ui/editor.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/ui/editor.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/editor.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/editor.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 The editor: a Textual `TextArea` with syntax colours, in a Turbo Vision window.
 

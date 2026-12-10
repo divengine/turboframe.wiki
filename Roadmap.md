@@ -1,6 +1,6 @@
 # Roadmap
 
-TurboFrame is **alpha**. The latest release is [v0.4.0](https://github.com/divengine/turboframe/releases/tag/v0.4.0); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
+TurboFrame is **alpha**. The latest release is [v0.5.0](https://github.com/divengine/turboframe/releases/tag/v0.5.0); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
 
 ## In v0.1.0
 
@@ -60,31 +60,13 @@ Stage 2 started with [v0.3.0](https://github.com/divengine/turboframe/releases/t
 - The [[Console]]: a terminal in a window for the user's shell or any interactive program, a PTY on Linux and ConPTY on Windows, or fed by a channel your application gives (an SSH session), natively and in a browser ([#21](https://github.com/divengine/turboframe/issues/21)). In web mode it is offered only when the application asks, since it is a shell.
 - The real-terminal test plugin runs your application at the terminal's full size: tui-test's `COLUMNS=80` had kept it at 80 columns ([[Testing]]).
 
-## Next: v0.5.0, the multiuser web mode (in progress)
+## In v0.5.0: the hosted web mode
 
-A hosted web mode for serving an application to several people over a network ([#90](https://github.com/divengine/turboframe/issues/90)): accounts declared in a YAML file and managed with a `turboframe web` tool, a login desktop, sessions with limits, expiry and reconnection, a User menu with Profile and Logout, and one workspace folder per user behind a rooted file system. The current `--web` and native mode stay as they are. Consoles and running programs stay refused in the hosted mode until an operating system sandbox exists. The design is [docs/multiuser-web.md](https://github.com/divengine/turboframe/blob/main/docs/multiuser-web.md), built one pull request per part in the order of its section 15.
+[v0.5.0](https://github.com/divengine/turboframe/releases/tag/v0.5.0) ([notes](https://github.com/divengine/turboframe/blob/v0.5.0/releases/0.5.0.md)):
 
-In `main`, not released yet:
-
-- the hosted configuration: `turboframe.web.config.load()` reads and checks the YAML file (server, sessions, login, execution policy, workspaces, accounts), with the `hosted` extra (ruamel.yaml, argon2-cffi) ([#92](https://github.com/divengine/turboframe/pull/92));
-- the rooted file system: `turboframe.vfs.RootedFS`, a workspace folder that no path, link, hard link, race or special name leaves, on Linux and Windows ([#93](https://github.com/divengine/turboframe/pull/93));
-- window palettes, independent of the web mode: `TVWindow(palette="cyan")` and five more, in every theme ([#94](https://github.com/divengine/turboframe/pull/94), [[Themes and Colors#window-palettes]]).
-
-Isolation of programs and consoles in the hosted mode: one interface with a backend per platform, and never a silent run without isolation. Linux uses bubblewrap ([#95](https://github.com/divengine/turboframe/pull/95), in `main`). Windows uses AppContainer with a job object ([#96](https://github.com/divengine/turboframe/pull/96), in `main`); its negative tests passed on the Windows runner, with consoles inside the container included. macOS has no adequate mechanism (Seatbelt is deprecated and not an API), so programs and consoles stay disabled there in the hosted mode, with a message.
-
-Accounts and sign-in ([#97](https://github.com/divengine/turboframe/pull/97), merged): Argon2id, the same answer and cost for every failure, a throttle per account and per address.
-
-The administration tool ([#98](https://github.com/divengine/turboframe/pull/98), merged): `turboframe web configure`, `config check`, `user` and `workspace`. Passwords are asked twice and never shown, only their hashes are written, and every change is checked as the server would check it before the file is replaced.
-
-The session's context and the execution policy ([#99](https://github.com/divengine/turboframe/pull/99), merged): a hosted session knows who signed in and its workspace. Where programs are not allowed, every place that starts one refuses with the reason, and consoles, git and language servers are hidden.
-
-Sign-ins and sessions ([#100](https://github.com/divengine/turboframe/pull/100), merged): limits per account and per server, idle and lifetime ends with a notice before the lifetime ends, and reconnection that gives a tab back its own session only.
-
-The hosted server ([#101](https://github.com/divengine/turboframe/pull/101), merged): sign-in through a login process that runs none of the application's code, a one-use ticket for the cookie, each session inside the sandbox with its account's folders, and reconnection and logout. The local `--web` mode does not change.
-
-The login desktop and the User menu ([#102](https://github.com/divengine/turboframe/pull/102), in review): the Login dialog, the choice of workspace, Profile, and Logout, which first asks about unsaved changes in other tabs. The page signs in, keeps each tab's session, and reconnects.
-
-Still to come before v0.5.0 is released: the file components on the workspace, and `launch(hosted=True)` with the guide. v0.5.0 is published only when the whole multiuser mode is done.
+- The [[Hosted Web Mode]] ([#90](https://github.com/divengine/turboframe/issues/90), pull requests #91 to #104): `app --web-config FILE` serves your application to several people. Accounts live in a YAML file managed with `turboframe web` (Argon2id, never shown). A login desktop runs none of your code. Each tab is a session, with limits, idle and lifetime ends and reconnection. A User menu has Profile and Logout. Each user works in a workspace behind a rooted file system that no path, link or race leaves, and TurboFrame's file components work on it.
+- Programs in hosted sessions only inside a sandbox: bubblewrap on Linux, AppContainer with a job object on Windows; none on macOS, where they stay disabled. Git and language servers are off in hosted sessions.
+- Window palettes: `TVWindow(palette="cyan")` and five more, in every theme ([[Themes and Colors#window-palettes]]).
 
 ## Stage 2
 

@@ -1,10 +1,12 @@
 # `turboframe.recent`
 
-Source: [turboframe/recent.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/recent.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/recent.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/recent.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 The folders and files opened lately, newest first, in the application's store.
 
 `Recent(store)` keeps, under the store's `"recent"`, a list of paths per kind (`{"folders": [...], "files": [...]}`): `add` puts a path first (once, resolved), `forget` takes it out, `entries` reads those still on disk. Only real paths are kept; one that no longer exists is left out when the list is read. The store is any object with `load() -> dict` and `save(dict)` (`turboframe.config.JsonStore`).
+
+In a hosted session the paths are the workspace's virtual ones (`turboframe.workspace`), kept under the key followed by the workspace's id: an account with two workspaces has two lists.
 
 ## Contents
 

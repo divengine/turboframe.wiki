@@ -1,6 +1,6 @@
 # `turboframe.ui.themes`
 
-Source: [turboframe/ui/themes.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/ui/themes.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/themes.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/themes.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 Colour themes: every colour a Turbo Vision desktop draws, in one place.
 
@@ -24,7 +24,7 @@ Colours are written in full RGB; Textual (through Rich) sends them as the termin
 
 ## Contents
 
-[`CGA`](#cga), [`CONSOLE_SLOTS`](#console_slots), [`CSS_PREFIX`](#css_prefix), [`DEFAULT`](#default), [`DEPTHS`](#depths), [`DEPTH_LABELS`](#depth_labels), [`PHOSPHORS`](#phosphors), [`PHOSPHOR_ATTRS`](#phosphor_attrs), [`SLOTS`](#slots), [`SYNTAX_ROLES`](#syntax_roles), [`THEMES`](#themes), [`TOKENS`](#tokens), [`UI_ROLES`](#ui_roles), [`Palette`](#class-palette), [`Phosphor`](#class-phosphor), [`add_css_alias`](#add_css_alias), [`ansi16`](#ansi16), [`current`](#current), [`get`](#get), [`recolour`](#recolour), [`set_ansi16`](#set_ansi16), [`token`](#token), [`treesitter_tokens`](#treesitter_tokens), [`use`](#use)
+[`CGA`](#cga), [`CONSOLE_SLOTS`](#console_slots), [`CSS_PREFIX`](#css_prefix), [`DEFAULT`](#default), [`DEPTHS`](#depths), [`DEPTH_LABELS`](#depth_labels), [`PHOSPHORS`](#phosphors), [`PHOSPHOR_ATTRS`](#phosphor_attrs), [`SLOTS`](#slots), [`SYNTAX_ROLES`](#syntax_roles), [`THEMES`](#themes), [`TOKENS`](#tokens), [`UI_ROLES`](#ui_roles), [`WINDOW_PALETTES`](#window_palettes), [`WINDOW_ROLES`](#window_roles), [`Palette`](#class-palette), [`Phosphor`](#class-phosphor), [`add_css_alias`](#add_css_alias), [`ansi16`](#ansi16), [`current`](#current), [`get`](#get), [`recolour`](#recolour), [`set_ansi16`](#set_ansi16), [`token`](#token), [`treesitter_tokens`](#treesitter_tokens), [`use`](#use)
 
 ### `CGA`
 
@@ -78,14 +78,22 @@ Colours are written in full RGB; Textual (through Rich) sends them as the termin
 
 `tuple (87 entries)`
 
+### `WINDOW_PALETTES`
+
+`('blue', 'cyan', 'gray', 'red', 'magenta', 'green')`
+
+### `WINDOW_ROLES`
+
+`tuple (12 entries)`
+
 ### class `Palette`
 
 ```python
 class Palette
-Palette(name: str, label: str, description: str, ansi: Mapping[str, str], chrome: Theme, ui: Mapping[str, str], syntax: Mapping[str, str], ansi16_slots: tuple[str, ...] | None = None, token_attrs: Mapping[str, Mapping[str, bool]] = <factory>, marks: bool = False, menu_active: str | None = None, hotkey_style: str = 'none', _styles: dict = <factory>)
+Palette(name: str, label: str, description: str, ansi: Mapping[str, str], chrome: Theme, ui: Mapping[str, str], syntax: Mapping[str, str], ansi16_slots: tuple[str, ...] | None = None, token_attrs: Mapping[str, Mapping[str, bool]] = <factory>, marks: bool = False, menu_active: str | None = None, hotkey_style: str = 'none', windows: Mapping[str, Mapping[str, str]] = <factory>, _styles: dict = <factory>)
 ```
 
-Palette(name: 'str', label: 'str', description: 'str', ansi: 'Mapping[str, str]', chrome: 'Theme', ui: 'Mapping[str, str]', syntax: 'Mapping[str, str]', ansi16_slots: 'tuple[str, ...] | None' = None, token_attrs: 'Mapping[str, Mapping[str, bool]]' = <factory>, marks: 'bool' = False, menu_active: 'str | None' = None, hotkey_style: 'str' = 'none', _styles: 'dict' = <factory>)
+Palette(name: 'str', label: 'str', description: 'str', ansi: 'Mapping[str, str]', chrome: 'Theme', ui: 'Mapping[str, str]', syntax: 'Mapping[str, str]', ansi16_slots: 'tuple[str, ...] | None' = None, token_attrs: 'Mapping[str, Mapping[str, bool]]' = <factory>, marks: 'bool' = False, menu_active: 'str | None' = None, hotkey_style: 'str' = 'none', windows: 'Mapping[str, Mapping[str, str]]' = <factory>, _styles: 'dict' = <factory>)
 
 - **`hex(colour: str) -> str`**: A slot name or a `#RRGGBB`, as `#RRGGBB` (as the terminal's 16 colours, when that is all it has: see `set_ansi16`).
 - **`slot_of(value: str) -> str`**: The slot of this palette a `#RRGGBB` is, or is nearest to.
@@ -94,6 +102,7 @@ Palette(name: 'str', label: 'str', description: 'str', ansi: 'Mapping[str, str]'
 - **`colour(role: str) -> str`**: The `#RRGGBB` of a UI role (or a syntax role).
 - **`style(fg: str | None = None, bg: str | None = None, **attrs: bool) -> Style`**: A Rich style from roles.
 - **`token_styles() -> dict[str, Style]`**: Token kind -> style, for the editor and everything that shows code.
+- **`window_roles(palette: str) -> dict[str, str]`**: The `#RRGGBB` of each of `WINDOW_ROLES` in window palette `palette` (one of `WINDOW_PALETTES`): the theme's own, else the fallback (see `_window_fallback`).
 - **`textual_theme() -> Theme`**: The chrome, with the roles as `$tf-<role>` variables (and as `$<alias>-<role>`, for each `add_css_alias`).
 
 ### class `Phosphor`

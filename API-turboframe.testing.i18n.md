@@ -1,6 +1,6 @@
 # `turboframe.testing.i18n`
 
-Source: [turboframe/testing/i18n.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/testing/i18n.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/testing/i18n.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/testing/i18n.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 Checks of an application's catalogues, for its tests: every function returns what is wrong (an empty list when nothing is), so a test asserts `== []` and the failure names each problem.
 

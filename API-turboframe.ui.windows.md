@@ -1,12 +1,12 @@
 # `turboframe.ui.windows`
 
-Source: [turboframe/ui/windows.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/ui/windows.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/windows.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/windows.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 Turbo Vision windows: the frame with the window number and the `* 12:5` indicator, the scroll bars drawn on the border of the active window, inner rules, and a list of places in files (Find in files).
 
 ## Contents
 
-[`RuleFrame`](#class-ruleframe), [`IndicatorFrame`](#class-indicatorframe), [`Rule`](#class-rule), [`VRule`](#class-vrule), [`HRule`](#class-hrule), [`WheelList`](#class-wheellist), [`PassiveScrollBar`](#class-passivescrollbar), [`FrameScrollBar`](#class-framescrollbar), [`HBAR_AFTER_INDICATOR`](#hbar_after_indicator), [`TVWindow`](#class-tvwindow), [`MessageItem`](#class-messageitem), [`MessageList`](#class-messagelist), [`LocationsWindow`](#class-locationswindow)
+[`RuleFrame`](#class-ruleframe), [`IndicatorFrame`](#class-indicatorframe), [`Rule`](#class-rule), [`VRule`](#class-vrule), [`HRule`](#class-hrule), [`WheelList`](#class-wheellist), [`PassiveScrollBar`](#class-passivescrollbar), [`FrameScrollBar`](#class-framescrollbar), [`HBAR_AFTER_INDICATOR`](#hbar_after_indicator), [`TVWindow`](#class-tvwindow), [`palette_css`](#palette_css), [`MessageItem`](#class-messageitem), [`MessageList`](#class-messagelist), [`LocationsWindow`](#class-locationswindow)
 
 ### class `RuleFrame`
 
@@ -98,17 +98,26 @@ As `TWindow::standardScrollBar` does, the vertical bar takes the right border an
 
 ```python
 class TVWindow(Window)
-TVWindow(title: str = '', *, number: int = 0, **kwargs)
+TVWindow(title: str = '', *, number: int = 0, palette: str | None = None, **kwargs)
 ```
 
 Window whose frame is an IndicatorFrame and whose content is composed.
 
 Its scrolling view (the largest one) gets the standard scroll bars on the border where the view reaches it; the view's own bars go away there.
 
+- **`palette`** (property): The window's palette, one of `themes.WINDOW_PALETTES`: blue (the default, the theme's window as it always was), cyan, gray, red, magenta or green. Set it to change the window's colours at any time; every theme has all six. Only this window changes: its siblings and dialogs keep theirs.
 - **`closing`** (property): Being taken off (Textual marks it and all it holds before its children go) or gone: work that ends then (a check with Div, a theme change) has nothing left to paint.
 - **`scroll_view() -> Widget | None`**: The view the border's bars scroll: the largest scrolling one.
 - **`update_scroll_bars() -> None`**: Bind, place and show the bars (after a layout change, or the window's activation).
 - **`sync_scroll_bars() -> None`**
+
+### `palette_css`
+
+```python
+def palette_css(palette: str) -> str
+```
+
+The CSS of window palette `palette` (not blue, which is the chrome's own window and is not restyled), which `DesktopApp` carries for the five others (it needs TurboFrame's themes, which give the variables): the window's background and text, its frame (active, passive, title, icons) and the lists in it, from the theme's `$tf-window-<palette>-<role>` variables. A list with colours of its own (the debugger's, the locations') states them with `!important` to keep them in a palette window.
 
 ### class `MessageItem`
 

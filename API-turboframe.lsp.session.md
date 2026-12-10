@@ -1,6 +1,6 @@
 # `turboframe.lsp.session`
 
-Source: [turboframe/lsp/session.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/lsp/session.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/lsp/session.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/lsp/session.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 A language server's session: the Language Server Protocol, on pygls's client.
 
@@ -34,7 +34,7 @@ A language server an application knows: its name, its command (the program is lo
 def find_command(server: ServerSpec, root: Path, override: list[str] | None = None, *, folders: Iterable[Path] = ()) -> list[str] | None
 ```
 
-The command line of `server`: the user's (`override`), else the project's copy (`project_bins`), else one in `folders` (an environment's `bin`), else the PATH's. None when there is none.
+The command line of `server`: the user's (`override`), else the project's copy (`project_bins`), else one in `folders` (an environment's `bin`), else the PATH's. None when there is none, and in a hosted session (as if none were installed: a language server works on the computer's paths, and a hosted session's editors on the workspace's).
 
 ### `section_of`
 

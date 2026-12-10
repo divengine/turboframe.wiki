@@ -1,6 +1,6 @@
 # `turboframe.ui.lsp`
 
-Source: [turboframe/ui/lsp.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/ui/lsp.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/lsp.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/lsp.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 A language server in the editor: its documents, diagnostics, completions, signatures, hovers, definitions, references and problems.
 

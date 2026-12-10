@@ -1,6 +1,6 @@
 # `turboframe.console.local`
 
-Source: [turboframe/console/local.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/console/local.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/console/local.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/console/local.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 A local program on a pseudo-terminal, as a console's channel (docs/console.md, 4.1 and 4.1.1).
 
@@ -51,4 +51,4 @@ The user's shell: `$SHELL` or `/bin/sh` on Linux, `%COMSPEC%` or `cmd.exe` on Wi
 async def open_local(argv: Sequence[str] | None = None, *, cwd: str | Path | None = None, env: Mapping[str, str] | None = None, cols: int = 80, rows: int = 24) -> LocalChannel
 ```
 
-Start `argv` (`default_shell()` by default) on a pseudo-terminal of `cols` by `rows`.
+Start `argv` (`default_shell()` by default) on a pseudo-terminal of `cols` by `rows`. `turboframe.hosting.ProgramsNotAllowed` in a hosted session that may not run programs.

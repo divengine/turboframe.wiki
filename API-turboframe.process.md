@@ -1,6 +1,6 @@
 # `turboframe.process`
 
-Source: [turboframe/process.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/process.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/process.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/process.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 The processes an application starts die with it, and never ask on its screen.
 
@@ -38,7 +38,7 @@ process.kill_all()
 
 ## Contents
 
-[`Output`](#class-output), [`Result`](#class-result), [`command_line`](#command_line), [`communicate`](#communicate), [`split_arguments`](#split_arguments), [`closing`](#closing), [`kill`](#kill), [`kill_all`](#kill_all), [`kill_group`](#kill_group), [`opening`](#opening), [`options`](#options), [`quiet_env`](#quiet_env), [`run`](#run), [`running`](#running), [`settle`](#settle), [`start`](#start), [`track`](#track)
+[`Output`](#class-output), [`ProgramsNotAllowed`](#class-programsnotallowed), [`Result`](#class-result), [`command_line`](#command_line), [`communicate`](#communicate), [`split_arguments`](#split_arguments), [`closing`](#closing), [`kill`](#kill), [`kill_all`](#kill_all), [`kill_group`](#kill_group), [`opening`](#opening), [`options`](#options), [`quiet_env`](#quiet_env), [`run`](#run), [`running`](#running), [`settle`](#settle), [`start`](#start), [`track`](#track)
 
 ### class `Output`
 
@@ -50,6 +50,13 @@ Output(code: int | None, out: bytes, err: bytes, timed_out: bool = False)
 What `communicate` got: the exit code, standard output and error as bytes, and whether the time ran out (the process was killed then).
 
 - **`text(which: str = 'out') -> str`**: `out` or `err` decoded as UTF-8, bad bytes replaced.
+
+### class `ProgramsNotAllowed`
+
+```python
+class ProgramsNotAllowed(OSError)
+```
+
 
 ### class `Result`
 
@@ -197,7 +204,7 @@ On Python 3.11 and 3.12 (CPython gh-103847, fixed in 3.13), a task cancelled whi
 async def start(*argv, group: bool = False, **kwargs)
 ```
 
-`asyncio.create_subprocess_exec(*argv, **kwargs)` with `options(group=group)` (which `kwargs` may extend), `track()`-ed. Raises `asyncio.CancelledError` once the app on this loop is closing.
+`asyncio.create_subprocess_exec(*argv, **kwargs)` with `options(group=group)` (which `kwargs` may extend), `track()`-ed. Raises `asyncio.CancelledError` once the app on this loop is closing, and `ProgramsNotAllowed` (an `OSError`) in a hosted session that may not run programs (docs/multiuser-web.md, 9); `run()` and `communicate()` start through it.
 
 ### `track`
 

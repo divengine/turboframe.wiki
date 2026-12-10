@@ -6,6 +6,8 @@ Your application, unchanged, in a web browser: `app --web 127.0.0.1:9090 --res 1
 (xterm.js, shipped in the package) and each browser tab runs your application's own process, exactly as it runs in
 a terminal. There is no second UI to write or keep in step: what the terminal shows, the browser shows.
 
+To serve it to several people with accounts, see [[Hosted Web Mode]] (v0.5.0).
+
 ![The workbench example in Chromium, served with --res 120x40](images/web-fixed.png)
 
 ## Install

@@ -1,6 +1,6 @@
 # `turboframe.ui.console`
 
-Source: [turboframe/ui/console.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/ui/console.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/console.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/console.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 The console's view and window, and the mixin that opens local consoles (docs/console.md, 4.5 and 5).
 
@@ -37,7 +37,7 @@ The hooks have defaults: the user's shell, in the application's `folder`, with t
 - **`console_env() -> Mapping[str, str] | None`**: Its environment: None for the application's own.
 - **`console_title() -> str`**
 - **`place_console(window: ConsoleWindow) -> None`**: Put a new console window on the desktop (an application places it as it likes).
-- **`console_offered() -> bool`**: Whether New console is offered: always natively; in web mode only with `CONSOLE_IN_WEB`.
+- **`console_offered() -> bool`**: Whether New console is offered: always natively; in web mode only with `CONSOLE_IN_WEB`; in a hosted session also only when it may run programs (docs/multiuser-web.md, 9), whatever `CONSOLE_IN_WEB` says.
 - **`console_menu_items() -> list[MenuItem]`**: The menu entry, or nothing where the console is not offered.
 - **`async open_console(title: str | None = None) -> ConsoleWindow | None`**: A new console running `console_argv()`; None where the console is not offered.
 - **`async console_command(command: int) -> bool`**: Run `CM_NEW_CONSOLE` (from a worker); False for another command.

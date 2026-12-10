@@ -1,6 +1,6 @@
 # `turboframe.console.session`
 
-Source: [turboframe/console/session.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/console/session.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/console/session.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/console/session.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 A console's session: the pump between a channel, the VT adapter and an emulator (docs/console.md, 4.4).
 

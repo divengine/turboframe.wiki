@@ -1,6 +1,6 @@
 # API reference
 
-Every public module of TurboFrame 0.4.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
+Every public module of TurboFrame 0.5.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
 
 | Module | What it is |
 |---|---|
@@ -54,3 +54,14 @@ Every public module of TurboFrame 0.4.0, generated from its code (`tools/wiki_ap
 | [`turboframe.console.session`](API-turboframe.console.session) | a console's pump: channel to emulator, keys and pastes to the program, the redraws |
 | [`turboframe.console.local`](API-turboframe.console.local) | a local program on a PTY (Linux) or ConPTY (Windows), and the user's shell |
 | [`turboframe.ui.console`](API-turboframe.ui.console) | the console's view, its window and the mixin with New console |
+| [`turboframe.hosting`](API-turboframe.hosting) | a hosted session's context: the account, the workspace, its folders, the execution policy |
+| [`turboframe.isolation`](API-turboframe.isolation) | the sandbox of hosted sessions: bubblewrap on Linux, AppContainer on Windows |
+| [`turboframe.vfs`](API-turboframe.vfs) | RootedFS: a workspace under one root, reached by virtual paths only |
+| [`turboframe.workspace`](API-turboframe.workspace) | the paths TurboFrame's file components use: Path natively, the workspace's when hosted |
+| [`turboframe.web.config`](API-turboframe.web.config) | the hosted mode's YAML file, read and checked whole |
+| [`turboframe.web.auth`](API-turboframe.web.auth) | accounts, Argon2id and the sign-in throttle |
+| [`turboframe.web.sessions`](API-turboframe.web.sessions) | sign-ins and sessions: limits, expiry, reconnection |
+| [`turboframe.web.hosted`](API-turboframe.web.hosted) | the hosted server (--web-config) |
+| [`turboframe.web.admin`](API-turboframe.web.admin) | the turboframe web tool: configure, config check, user, workspace |
+| [`turboframe.ui.login`](API-turboframe.ui.login) | the login desktop of the hosted mode |
+| [`turboframe.ui.user`](API-turboframe.ui.user) | the User menu: Profile and Logout |

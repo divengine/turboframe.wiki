@@ -1,6 +1,6 @@
 # `turboframe.ui.explorer`
 
-Source: [turboframe/ui/explorer.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/ui/explorer.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/explorer.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/explorer.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 The file explorer: the open folder as a tree, its file operations, and files that unfold into their members.
 
@@ -144,6 +144,7 @@ The open folder: Ins new file, F7 new folder, F2 rename, Del delete, Ctrl+R refr
 
 The application's parts are hooks: `unfolds`, `members`, `member_label`, `folder_mark`, `forget_folder_marks`, `HIDDEN_NAMES`, `HIDDEN_SUFFIXES` and `watcher_factory` (a callable taking `on_change` and `on_error`, as `FolderWatcher`; None: the folders are not watched, Ctrl+R refreshes).
 
+- **`PATH(value: Any = '.') -> Path | WorkspacePath`**: A component's path: `Path(value)` natively; hosted, the virtual path (a relative one is from `/`).
 - **`shown(cls, path: Path) -> bool`**: The tree shows `path` (`HIDDEN_NAMES` and `HIDDEN_SUFFIXES` are left out). Called from threads too: it looks at the name only.
 - **`unfolds(path: Path) -> bool`**: `path` (a file) unfolds into its members. None does by default.
 - **`members(path: Path, text: str) -> list`**: The members of `path`, whose text (from its editor, unsaved changes included, or from the disk) is `text`. None by default.
@@ -188,6 +189,7 @@ The open folder: Ins new file, F7 new folder, F2 rename, Del delete, Ctrl+R refr
 
 The application's parts are hooks: `unfolds`, `members`, `member_label`, `folder_mark`, `forget_folder_marks`, `HIDDEN_NAMES`, `HIDDEN_SUFFIXES` and `watcher_factory` (a callable taking `on_change` and `on_error`, as `FolderWatcher`; None: the folders are not watched, Ctrl+R refreshes).
 
+- **`PATH(value: Any = '.') -> Path | WorkspacePath`**: A component's path: `Path(value)` natively; hosted, the virtual path (a relative one is from `/`).
 - **`shown(cls, path: Path) -> bool`**: The tree shows `path` (`HIDDEN_NAMES` and `HIDDEN_SUFFIXES` are left out). Called from threads too: it looks at the name only.
 - **`unfolds(path: Path) -> bool`**: `path` (a file) unfolds into its members. None does by default.
 - **`members(path: Path, text: str) -> list`**: The members of `path`, whose text (from its editor, unsaved changes included, or from the disk) is `text`. None by default.

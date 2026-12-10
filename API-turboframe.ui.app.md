@@ -1,6 +1,6 @@
 # `turboframe.ui.app`
 
-Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/v0.4.0/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.4.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
 
 The base of a TurboFrame application: what every desktop does before its own features.
 
@@ -45,6 +45,9 @@ A Turbo Vision desktop: themes, shadows, the bars, numbered windows, busy, dialo
 - **`watch_theme(name: str) -> None`**: The CSS follows by itself; what the code paints (shadows, lists, diffs) is painted again.
 - **`on_mouse_down(event: events.MouseDown) -> None`**: textual-vision's `Application.on_mouse_down` closes an open menu on a click outside it. It gets the click as it bubbles back up from the widget it went to, a moment later; a click on the desktop just before another on the menu bar came back after the second had opened the menu, and closed it at once (#73). A click older than the menu's opening is not a click on the open menu: it does not close it.
 - **`init_desktop() -> DeskTop`**: TurboFrame's desktop: Window > Tile (`desktop.tile()`) leaves the explorer uncovered.
+- **`hosted() -> bool`**: A hosted session (docs/multiuser-web.md, 8): the User menu is there.
+- **`on_command_message(message) -> None`**: The User menu's commands (an application's own handler runs first, and does not know them).
+- **`on_hosted_meta(message) -> None`**: The server's packets (`turboframe.web.driver.HostedMeta`): a notice, the question about unsaved documents, the answer to this tab's logout check.
 - **`async on_unmount() -> None`**: Nothing new starts while the app closes, what is being started finishes starting (the loop cannot close while asyncio starts a process: CPython gh-103847), and nothing it started outlives it.
 - **`hint(text: str) -> None`**: `text` in the status line (once it is there).
 - **`busy(label: str)`**: A spinner and `label` in the status line while the block runs.
