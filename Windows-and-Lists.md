@@ -16,7 +16,7 @@
 - a frame with the title, the number at the right, and the close and zoom boxes; double when active, single when not;
 - scroll bars **on the border**, bound to its largest scrolling widget, as Turbo Pascal's editor windows had them;
 - its content from `compose_content()`;
-- since 0.5.0 (in development), a **window palette**: `palette="cyan"`, `"gray"`, `"red"`, `"magenta"` or `"green"` (blue, the default, is the window as it always was). `window.palette = "red"` changes it at any time. Every theme draws all six in its own colours: see [[Themes and Colors#window-palettes]].
+- since 0.5.0, a **window palette**: `palette="cyan"`, `"gray"`, `"red"`, `"magenta"` or `"green"` (blue, the default, is the window as it always was). `window.palette = "red"` changes it at any time. Every theme draws all six in its own colours: see [[Themes and Colors#window-palettes]].
 
 ```python
 from textual.app import ComposeResult

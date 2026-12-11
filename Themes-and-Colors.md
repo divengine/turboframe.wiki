@@ -43,7 +43,7 @@ An application whose CSS already uses a prefix of its own keeps it: `themes.add_
 
 ## Window palettes
 
-Since 0.5.0 (in `main`; released with v0.5.0). A window can take one of six generic palettes: `blue` (the default), `cyan`, `gray`, `red`, `magenta` and `green`. You name a palette, not colours, and every theme draws it in its own way:
+Since 0.5.0. A window can take one of six generic palettes: `blue` (the default), `cyan`, `gray`, `red`, `magenta` and `green`. You name a palette, not colours, and every theme draws it in its own way:
 
 ```python
 from turboframe.ui.windows import TVWindow

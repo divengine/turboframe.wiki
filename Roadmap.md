@@ -1,6 +1,6 @@
 # Roadmap
 
-TurboFrame is **alpha**. The latest release is [v0.5.0](https://github.com/divengine/turboframe/releases/tag/v0.5.0); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
+TurboFrame is **alpha**. The latest release is [v0.5.1](https://github.com/divengine/turboframe/releases/tag/v0.5.1); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
 
 ## In v0.1.0
 
@@ -67,6 +67,13 @@ Stage 2 started with [v0.3.0](https://github.com/divengine/turboframe/releases/t
 - The [[Hosted Web Mode]] ([#90](https://github.com/divengine/turboframe/issues/90), pull requests #91 to #104): `app --web-config FILE` serves your application to several people. Accounts live in a YAML file managed with `turboframe web` (Argon2id, never shown). A login desktop runs none of your code. Each tab is a session, with limits, idle and lifetime ends and reconnection. A User menu has Profile and Logout. Each user works in a workspace behind a rooted file system that no path, link or race leaves, and TurboFrame's file components work on it.
 - Programs in hosted sessions only inside a sandbox: bubblewrap on Linux, AppContainer with a job object on Windows; none on macOS, where they stay disabled. Git and language servers are off in hosted sessions.
 - Window palettes: `TVWindow(palette="cyan")` and five more, in every theme ([[Themes and Colors#window-palettes]]).
+
+## In v0.5.1: two fixes
+
+[v0.5.1](https://github.com/divengine/turboframe/releases/tag/v0.5.1) ([notes](https://github.com/divengine/turboframe/blob/v0.5.1/releases/0.5.1.md)):
+
+- In the hosted sign-in, Login pressed with a field empty puts the cursor in that field; the focus no longer stays on the button, losing what is typed next (#106).
+- On Windows, a save tries again, for about one second, a file another program holds open for a moment (git, an antivirus), instead of failing with "Access is denied" (#109).
 
 ## Stage 2
 

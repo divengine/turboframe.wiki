@@ -104,7 +104,7 @@ ends every session, then the server.
 Any page in your browser can talk to any port of your machine, so the server treats the browser as the way in:
 
 - **This machine only.** Only loopback addresses are served (127.0.0.0/8, `::1`, `localhost`). `--web 0.0.0.0`
-  is refused with a message. There is no supported way to serve to a network yet: a separate hosted mode with accounts and TLS is planned for v0.5.0 ([[Roadmap]]).
+  is refused with a message. To serve to a network, use the [[Hosted Web Mode]] (v0.5.0), with accounts, behind a TLS proxy.
 - **The address opens once.** The token in the printed address opens the page once, within 10 minutes. Unused, it
   expires; used, it opens nothing for anyone else ("opened already"). Until it is used, treat it as a password:
   whoever opens it first gets in.
