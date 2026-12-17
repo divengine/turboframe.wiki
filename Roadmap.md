@@ -1,6 +1,6 @@
 # Roadmap
 
-TurboFrame is **alpha**. The latest release is [v0.5.1](https://github.com/divengine/turboframe/releases/tag/v0.5.1); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
+TurboFrame is **alpha**. The latest release is [v0.5.2](https://github.com/divengine/turboframe/releases/tag/v0.5.2); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
 
 ## In v0.1.0
 
@@ -74,6 +74,12 @@ Stage 2 started with [v0.3.0](https://github.com/divengine/turboframe/releases/t
 
 - In the hosted sign-in, Login pressed with a field empty puts the cursor in that field; the focus no longer stays on the button, losing what is typed next (#106).
 - On Windows, a save tries again, for about one second, a file another program holds open for a moment (git, an antivirus), instead of failing with "Access is denied" (#109).
+
+## In v0.5.2: the console on uv's Pythons
+
+[v0.5.2](https://github.com/divengine/turboframe/releases/tag/v0.5.2) ([notes](https://github.com/divengine/turboframe/blob/v0.5.2/releases/0.5.2.md)):
+
+- On Linux, a [[Console]] starts local programs when the application runs on a Python installed by uv (`uv tool install` included). Before, it said "posix_spawn: setsid unavailable on this platform" ([#112](https://github.com/divengine/turboframe/issues/112)).
 
 ## Stage 2
 

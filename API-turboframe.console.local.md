@@ -8,10 +8,12 @@ A local program on a pseudo-terminal, as a console's channel (docs/console.md, 4
 
 - **Linux**: a PTY from the standard library. The program is started with `os.posix_spawn(..., setsid=True)` and
   file actions that open the PTY's slave by its path, so it leads a new session with the PTY as its controlling
-  terminal (a shell has job control) and no Python code runs in the child between fork and exec. The master is
-  read only when `read()` is awaited, so the kernel's buffer is the backpressure. `close()` hangs up (SIGHUP
-  to the foreground group, the master closed), waits `CLOSE_GRACE` for the program, then kills with SIGKILL every
-  process still in its session.
+  terminal (a shell has job control) and no Python code runs in the child between fork and exec. A Python built
+  against a glibc older than 2.26 (the ones uv installs) has no `setsid` there: `subprocess` starts
+  `/bin/sh` in a new session, which opens the slave by its path and is replaced by the program (`exec`: the
+  same process), with the same result. The master is read only when `read()` is awaited, so the kernel's buffer
+  is the backpressure. `close()` hangs up (SIGHUP to the foreground group, the master closed), waits
+  `CLOSE_GRACE` for the program, then kills with SIGKILL every process still in its session.
 - **Windows**: ConPTY through pywinpty (the `console` extra). The program is put in a job object that kills what
   is left in it when it closes; a reader thread fills a bounded queue. `close()` ends the program, then closes
   the job.
