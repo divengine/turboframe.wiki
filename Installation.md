@@ -17,13 +17,13 @@ In a virtual environment:
 ```bash
 python -m venv .venv
 . .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install "turboframe @ git+https://github.com/divengine/turboframe@v0.5.2"
+pip install "turboframe @ git+https://github.com/divengine/turboframe@v0.5.3"
 ```
 
-A tag (`@v0.5.2`) always installs the same code. The [Releases](https://github.com/divengine/turboframe/releases) page lists every version, with its notes, its wheel, its sdist and their `SHA256SUMS`. You can install the wheel directly:
+A tag (`@v0.5.3`) always installs the same code. The [Releases](https://github.com/divengine/turboframe/releases) page lists every version, with its notes, its wheel, its sdist and their `SHA256SUMS`. You can install the wheel directly:
 
 ```bash
-pip install "turboframe @ https://github.com/divengine/turboframe/releases/download/v0.5.2/turboframe-0.5.2-py3-none-any.whl"
+pip install "turboframe @ https://github.com/divengine/turboframe/releases/download/v0.5.3/turboframe-0.5.3-py3-none-any.whl"
 ```
 
 To try a fix before it is released, pin a full commit SHA instead (`@<commit-sha>`); `@main` follows the latest commit and is for experiments only.
@@ -33,7 +33,7 @@ In your project's `pyproject.toml`:
 ```toml
 [project]
 dependencies = [
-    "turboframe @ git+https://github.com/divengine/turboframe@v0.5.2",
+    "turboframe @ git+https://github.com/divengine/turboframe@v0.5.3",
 ]
 ```
 
@@ -53,10 +53,10 @@ Some modules need one more package. Each is imported only by its own module, so 
 Everything else needs no extra: the desktop, the dialogs, the editor, the explorer (it then refreshes with Ctrl+R), the git windows (they need the `git` program), the command palette, the languages. The editor's syntax colours come from Textual's tree-sitter grammars: install `textual[syntax]` for them.
 
 ```bash
-pip install "turboframe[watch,lsp] @ git+https://github.com/divengine/turboframe@v0.5.2"
-pip install "turboframe[web] @ git+https://github.com/divengine/turboframe@v0.5.2"   # --web, the browser
-pip install "turboframe[console] @ git+https://github.com/divengine/turboframe@v0.5.2"   # consoles
-pip install "turboframe[hosted] @ git+https://github.com/divengine/turboframe@v0.5.2"   # --web-config, accounts
+pip install "turboframe[watch,lsp] @ git+https://github.com/divengine/turboframe@v0.5.3"
+pip install "turboframe[web] @ git+https://github.com/divengine/turboframe@v0.5.3"   # --web, the browser
+pip install "turboframe[console] @ git+https://github.com/divengine/turboframe@v0.5.3"   # consoles
+pip install "turboframe[hosted] @ git+https://github.com/divengine/turboframe@v0.5.3"   # --web-config, accounts
 ```
 
 ## The real-terminal test extra
@@ -64,7 +64,7 @@ pip install "turboframe[hosted] @ git+https://github.com/divengine/turboframe@v0
 The plugin that tests your application in a real terminal (see [[Testing]]) needs two more packages, [tui-test](https://github.com/microsoft/tui-test) and [psutil](https://github.com/giampaolo/psutil). Install them with the `terminal` extra:
 
 ```bash
-pip install "turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.5.2"
+pip install "turboframe[terminal] @ git+https://github.com/divengine/turboframe@v0.5.3"
 ```
 
 ## Check it
