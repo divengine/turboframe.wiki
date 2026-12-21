@@ -1,6 +1,6 @@
 # `turboframe.isolation`
 
-Source: [turboframe/isolation.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/isolation.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
+Source: [turboframe/isolation.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/isolation.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
 
 Operating system isolation for a hosted session: one interface, a backend per platform (docs/multiuser-web.md, 11).
 

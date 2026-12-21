@@ -1,6 +1,6 @@
 # `turboframe.vfs`
 
-Source: [turboframe/vfs.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/vfs.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
+Source: [turboframe/vfs.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/vfs.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
 
 A workspace's files under one root, named by virtual paths: `/` is the root and nothing outside it can be named (docs/multiuser-web.md, 10).
 

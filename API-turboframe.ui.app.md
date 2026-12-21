@@ -1,6 +1,6 @@
 # `turboframe.ui.app`
 
-Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
 
 The base of a TurboFrame application: what every desktop does before its own features.
 
@@ -19,7 +19,10 @@ The base of a TurboFrame application: what every desktop does before its own fea
 - draws Turbo Vision's shadows (`ShadowScreen`);
 - puts `DropMenuBar` and `HintStatusLine` in place of textual-vision's bars;
 - numbers its windows 1 to 9: Alt+1..9 brings one up, `cycle_windows` is F6
-  and Shift+F6;
+  and Shift+F6; the window brought up gets the focus back where it had it;
+- defines each command once (`COMMAND_DEFS`, `turboframe.ui.commands`): its menu
+  item, key, status line item, hint, whether it can run now and whether it is
+  checked;
 - shows a spinner while a block runs (`with app.busy("Indexing"):`);
 - runs a dialog modally (`await app.run_dialog(dialog)`, from a worker);
 - lets processes start once mounted and, when it closes, starts no more,
@@ -34,16 +37,17 @@ An application subclasses it, mixes in its own features, and adds its menus, sta
 ### class `DesktopApp`
 
 ```python
-class DesktopApp(ColorsMixin, Application)
+class DesktopApp(CommandsMixin, ColorsMixin, Application)
 DesktopApp(*, palette: str | None = None, colors: str | None = None, **kwargs)
 ```
 
-A Turbo Vision desktop: themes, shadows, the bars, numbered windows, busy, dialogs, its processes.
+A Turbo Vision desktop: themes, shadows, the bars, numbered windows, commands, busy, dialogs, processes.
 
 `palette` and `colors` (a colour depth: auto, truecolor, 256, 16) override what the store keeps.
 
 - **`watch_theme(name: str) -> None`**: The CSS follows by itself; what the code paints (shadows, lists, diffs) is painted again.
 - **`on_mouse_down(event: events.MouseDown) -> None`**: textual-vision's `Application.on_mouse_down` closes an open menu on a click outside it. It gets the click as it bubbles back up from the widget it went to, a moment later; a click on the desktop just before another on the menu bar came back after the second had opened the menu, and closed it at once (#73). A click older than the menu's opening is not a click on the open menu: it does not close it.
+- **`on_descendant_focus(event: events.DescendantFocus) -> None`**: Each window remembers the widget with the focus in it, to give it back when the window comes up.
 - **`init_desktop() -> DeskTop`**: TurboFrame's desktop: Window > Tile (`desktop.tile()`) leaves the explorer uncovered.
 - **`hosted() -> bool`**: A hosted session (docs/multiuser-web.md, 8): the User menu is there.
 - **`on_command_message(message) -> None`**: The User menu's commands (an application's own handler runs first, and does not know them).

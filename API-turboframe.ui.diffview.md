@@ -1,6 +1,6 @@
 # `turboframe.ui.diffview`
 
-Source: [turboframe/ui/diffview.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/diffview.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/diffview.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/ui/diffview.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
 
 A diff as a code review shows it: unified, or side by side.
 

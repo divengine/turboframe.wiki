@@ -1,6 +1,6 @@
 # `turboframe.testing`
 
-Source: [turboframe/testing/__init__.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/testing/__init__.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
+Source: [turboframe/testing/__init__.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/testing/__init__.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
 
 Helpers for an application's tests (pytest and Textual's Pilot).
 
@@ -23,7 +23,7 @@ Helpers for an application's tests (pytest and Textual's Pilot).
 def dialog_ready(app) -> bool
 ```
 
-A dialog is up and takes keys: its screen is pushed, the dialog is mounted and done starting (a dialog of `turboframe.ui.dialogs`: its text selected), and the widget with the focus is mounted. The screen is pushed first; keys pressed before the rest are lost, or replaced when the text is selected after them.
+A dialog is up and takes keys: its screen is pushed, the dialog is mounted and done starting (a dialog of `turboframe.ui.dialogs`: its text selected), and the widget with the focus is mounted. The screen is pushed first; keys pressed before the focused widget is mounted are lost.
 
 ### `isolated_config`
 

@@ -1,6 +1,6 @@
 # `turboframe.workspace`
 
-Source: [turboframe/workspace.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/workspace.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
+Source: [turboframe/workspace.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/workspace.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
 
 The files TurboFrame's components show: the computer's natively, the workspace's in a hosted session (docs/multiuser-web.md, 10, "Use").
 

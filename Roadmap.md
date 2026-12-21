@@ -1,6 +1,6 @@
 # Roadmap
 
-TurboFrame is **alpha**. The latest release is [v0.5.3](https://github.com/divengine/turboframe/releases/tag/v0.5.3); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
+TurboFrame is **alpha**. The latest release is [v0.6.0](https://github.com/divengine/turboframe/releases/tag/v0.6.0); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
 
 ## In v0.1.0
 
@@ -87,9 +87,18 @@ Stage 2 started with [v0.3.0](https://github.com/divengine/turboframe/releases/t
 
 - On Linux, a [[Console]]'s local programs start with SIGPIPE and SIGXFSZ at their default action, as in any terminal. Before, they inherited them ignored from Python, and `yes | head -1` printed "Broken pipe" ([#115](https://github.com/divengine/turboframe/issues/115)).
 
+## In v0.6.0: the catalog, commands and the desktop's windows
+
+[v0.6.0](https://github.com/divengine/turboframe/releases/tag/v0.6.0) ([notes](https://github.com/divengine/turboframe/blob/v0.6.0/releases/0.6.0.md)):
+
+- An [[Example Catalog]] of the components, each with its code, and three starters to copy ([#11](https://github.com/divengine/turboframe/issues/11)).
+- [[Commands]] defined once: menu item, key, status line, hint and palette from one definition, with whether each can run now and whether it is checked ([#12](https://github.com/divengine/turboframe/issues/12)).
+- [[Windows and Layout]]: docked windows, split panes, tabbed documents, the window list (Alt+0), every window kept inside a smaller terminal, and the layout kept between runs ([#13](https://github.com/divengine/turboframe/issues/13)).
+- A raised window gets its focus back; keys typed while a dialog opens go to its line ([#119](https://github.com/divengine/turboframe/issues/119)).
+
 ## Stage 2
 
-The rest of stage 2, new components that the applications do not have yet, is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). Its first step, the [capability matrix](https://github.com/divengine/turboframe/blob/main/docs/capability-matrix.md) (#10), compares Terminal.Gui v2 with what Textual, textual-vision and TurboFrame already give: TurboFrame stays on Textual, and the few gaps (forms, large tables, a hex viewer, a colour picker, graphs and images) are planned in their own issues. A catalog of what exists (#11) comes next. The known defects are in the [issues](https://github.com/divengine/turboframe/issues).
+The rest of stage 2, new components that the applications do not have yet, is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). Its first step, the [capability matrix](https://github.com/divengine/turboframe/blob/main/docs/capability-matrix.md) (#10), compares Terminal.Gui v2 with what Textual, textual-vision and TurboFrame already give: TurboFrame stays on Textual, and the few gaps (forms, large tables, a hex viewer, a colour picker, graphs and images) are planned in their own issues. The catalog (#11), commands (#12) and the windows (#13) are done. The known defects are in the [issues](https://github.com/divengine/turboframe/issues).
 
 ## Later, or not at all
 

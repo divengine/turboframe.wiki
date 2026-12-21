@@ -1,6 +1,6 @@
 # API reference
 
-Every public module of TurboFrame 0.5.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
+Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
 
 | Module | What it is |
 |---|---|
@@ -17,7 +17,8 @@ Every public module of TurboFrame 0.5.0, generated from its code (`tools/wiki_ap
 | [`turboframe.i18n`](API-turboframe.i18n) | the framework's language, an application's domain, the language chosen |
 | [`turboframe.i18n_tools`](API-turboframe.i18n_tools) | extract, update, compile and check an application's catalogues |
 | [`turboframe.ui.app`](API-turboframe.ui.app) | DesktopApp, the base of an application |
-| [`turboframe.ui.desktop`](API-turboframe.ui.desktop) | the menu bar, the status line, the command range |
+| [`turboframe.ui.commands`](API-turboframe.ui.commands) | commands defined once: menus, keys, status line, hints, state, scopes, keys by name |
+| [`turboframe.ui.desktop`](API-turboframe.ui.desktop) | the menu bar, the status line, the command range, the focus a window gets back |
 | [`turboframe.ui.windows`](API-turboframe.ui.windows) | windows, scroll bars, lists, the locations window |
 | [`turboframe.ui.filter`](API-turboframe.ui.filter) | type-to-filter lists and trees |
 | [`turboframe.ui.findfiles`](API-turboframe.ui.findfiles) | find in files: the dialog, the search, the results window |
@@ -34,6 +35,10 @@ Every public module of TurboFrame 0.5.0, generated from its code (`tools/wiki_ap
 | [`turboframe.ui.completion`](API-turboframe.ui.completion) | the completion list and the signature or documentation box |
 | [`turboframe.ui.editor`](API-turboframe.ui.editor) | the editor, its window, the Output and log windows |
 | [`turboframe.ui.localmenu`](API-turboframe.ui.localmenu) | Borland's local menu (Alt+F10, a right click) at a place on the screen |
+| [`turboframe.ui.layout`](API-turboframe.ui.layout) | the desktop's layout between runs: places, sizes, zoom, stacking |
+| [`turboframe.ui.windowlist`](API-turboframe.ui.windowlist) | Window > List (Alt+0): every window, the one on top first |
+| [`turboframe.ui.panes`](API-turboframe.ui.panes) | split panes: two widgets and a divider the mouse drags |
+| [`turboframe.ui.tabs`](API-turboframe.ui.tabs) | tabbed documents in a window |
 | [`turboframe.ui.explorer`](API-turboframe.ui.explorer) | the file explorer: the folder's tree, its file operations, files that unfold |
 | [`turboframe.ui.git`](API-turboframe.ui.git) | the Git windows: changes, history, branches, blame, commit, pull and push |
 | [`turboframe.ui.debugwindows`](API-turboframe.ui.debugwindows) | a debugger's list windows and call stack |

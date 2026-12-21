@@ -1,6 +1,6 @@
 # `turboframe.ui.git`
 
-Source: [turboframe/ui/git.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/git.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/git.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/ui/git.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
 
 The Git menu: what changed, the history, the branches, and git run for them.
 

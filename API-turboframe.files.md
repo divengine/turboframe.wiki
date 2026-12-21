@@ -1,6 +1,6 @@
 # `turboframe.files`
 
-Source: [turboframe/files.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/files.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
+Source: [turboframe/files.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/files.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
 
 A project's files: list them, read them without altering a byte, save them without losing one.
 

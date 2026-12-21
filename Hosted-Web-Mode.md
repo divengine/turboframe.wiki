@@ -11,7 +11,7 @@ workspaces you assign them, and gets their own sessions, settings and recent fil
 ## Install
 
 ```bash
-pip install "turboframe[web,hosted] @ git+https://github.com/divengine/turboframe@v0.5.3"
+pip install "turboframe[web,hosted] @ git+https://github.com/divengine/turboframe@v0.6.0"
 ```
 
 ## Add it to your application
@@ -63,7 +63,7 @@ unconfined. macOS has no sandbox, so programs stay off there.
 ## More
 
 - The full guide, with TLS, Caddy and nginx examples, systemd, AppArmor on Ubuntu, frozen executables and
-  troubleshooting: [docs/hosted-web.md](https://github.com/divengine/turboframe/blob/v0.5.3/docs/hosted-web.md).
-- The design and its reasons: [docs/multiuser-web.md](https://github.com/divengine/turboframe/blob/v0.5.3/docs/multiuser-web.md).
+  troubleshooting: [docs/hosted-web.md](https://github.com/divengine/turboframe/blob/v0.6.0/docs/hosted-web.md).
+- The design and its reasons: [docs/multiuser-web.md](https://github.com/divengine/turboframe/blob/v0.6.0/docs/multiuser-web.md).
 - A sample: the workbench with `examples/workbench/hosted.yaml`.
 - The API: [`turboframe.web.config`](API-turboframe.web.config), [`turboframe.hosting`](API-turboframe.hosting), [`turboframe.workspace`](API-turboframe.workspace), [`turboframe.vfs`](API-turboframe.vfs).

@@ -1,6 +1,6 @@
 # `turboframe.console.local`
 
-Source: [turboframe/console/local.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/console/local.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
+Source: [turboframe/console/local.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/console/local.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
 
 A local program on a pseudo-terminal, as a console's channel (docs/console.md, 4.1 and 4.1.1).
 
@@ -11,8 +11,7 @@ A local program on a pseudo-terminal, as a console's channel (docs/console.md, 4
   terminal (a shell has job control) and no Python code runs in the child between fork and exec. A Python built
   against a glibc older than 2.26 (the ones uv installs) has no `setsid` there: `subprocess` starts
   `/bin/sh` in a new session, which opens the slave by its path and is replaced by the program (`exec`: the
-  same process), with the same result. Either way, SIGPIPE and SIGXFSZ, which Python ignores, are
-  at their default action in the program. The master is read only when `read()` is awaited, so the kernel's buffer
+  same process), with the same result. The master is read only when `read()` is awaited, so the kernel's buffer
   is the backpressure. `close()` hangs up (SIGHUP to the foreground group, the master closed), waits
   `CLOSE_GRACE` for the program, then kills with SIGKILL every process still in its session.
 - **Windows**: ConPTY through pywinpty (the `console` extra). The program is put in a job object that kills what

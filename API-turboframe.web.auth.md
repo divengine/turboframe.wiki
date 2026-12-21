@@ -1,6 +1,6 @@
 # `turboframe.web.auth`
 
-Source: [turboframe/web/auth.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/web/auth.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
+Source: [turboframe/web/auth.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/web/auth.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
 
 Accounts and sign-in for the hosted web mode (docs/multiuser-web.md, 5).
 

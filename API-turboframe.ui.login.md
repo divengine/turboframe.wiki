@@ -1,6 +1,6 @@
 # `turboframe.ui.login`
 
-Source: [turboframe/ui/login.py](https://github.com/divengine/turboframe/blob/v0.5.0/src/turboframe/ui/login.py). Generated from the code of TurboFrame 0.5.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/login.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/ui/login.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
 
 The login desktop of the hosted web mode (docs/multiuser-web.md, 7).
 
