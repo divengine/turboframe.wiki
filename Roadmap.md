@@ -89,7 +89,7 @@ Stage 2 started with [v0.3.0](https://github.com/divengine/turboframe/releases/t
 
 ## Stage 2
 
-The rest of stage 2, new components that the applications do not have yet, is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). The known defects are in the [issues](https://github.com/divengine/turboframe/issues).
+The rest of stage 2, new components that the applications do not have yet, is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). Its first step, the [capability matrix](https://github.com/divengine/turboframe/blob/main/docs/capability-matrix.md) (#10), compares Terminal.Gui v2 with what Textual, textual-vision and TurboFrame already give: TurboFrame stays on Textual, and the few gaps (forms, large tables, a hex viewer, a colour picker, graphs and images) are planned in their own issues. A catalog of what exists (#11) comes next. The known defects are in the [issues](https://github.com/divengine/turboframe/issues).
 
 ## Later, or not at all
 
