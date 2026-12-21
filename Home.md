@@ -37,6 +37,7 @@ TurboFrame is a Python framework for desktop-style terminal applications. Your a
    [[themes|Tutorial Themes]], [[tasks|Tutorial Tasks]] and [[a workbench|Tutorial Workbench]], a whole editor.
 3. The examples, one component each: [[a language server|Example Language Server]], [[the Git windows|Example Git]],
    [[watching folders|Example Watching Folders]] and [[a post-mortem debugger|Example Post Mortem Debugger]].
+   [[The catalog|Example Catalog]] shows every widget and component you can build with, each with its code.
 4. The guides, one per component (see the sidebar), and the [[API Reference]] for every public name.
 5. [[Web Mode]] to run your application in a browser.
 6. [[Testing]], [[Packaging]], [[Platforms]] and [[Troubleshooting]] when you need them.

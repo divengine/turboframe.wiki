@@ -14,6 +14,7 @@
 
 **Examples**
 
+* [[Catalog|Example Catalog]]
 * [[Language server|Example Language Server]]
 * [[Git windows|Example Git]]
 * [[Watching folders|Example Watching Folders]]
