@@ -3,7 +3,7 @@
 `turboframe.ui.palette` is one dialog with two modes, as VS Code's Ctrl+P and Ctrl+Shift+P:
 
 - **Go to file**: the folder's files. Type a few letters of a name, Enter opens it.
-- **Commands**: every entry of your menu bar (`File > Open...`), with its key. Type `>` at the start of the line to switch to it; delete the `>` to go back to the files.
+- **Commands**: every entry of your menu bar (`File > Open...`), with its key. With [[Commands]] defined in `COMMAND_DEFS`, only what can run now, and the commands on no menu too. Type `>` at the start of the line to switch to it; delete the `>` to go back to the files.
 
 | | |
 |---|---|

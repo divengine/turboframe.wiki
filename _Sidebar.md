@@ -31,6 +31,7 @@
 * [[Themes and Colors]]
 * [[Glyphs]]
 * [[Settings and Recent Files]]
+* [[Commands]]
 * [[Command Palette]]
 
 **Editing**
