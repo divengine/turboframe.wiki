@@ -32,6 +32,7 @@
 * [[Glyphs]]
 * [[Settings and Recent Files]]
 * [[Commands]]
+* [[Windows and Layout]]
 * [[Command Palette]]
 
 **Editing**
