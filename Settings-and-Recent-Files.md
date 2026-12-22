@@ -77,6 +77,45 @@ class MyApp(LanguageMixin, DesktopApp):
 
 `colors_store` is read when `DesktopApp` starts, to choose the theme. Set it as a class attribute, or on `self` before `super().__init__()`.
 
+## Typed settings in layers
+
+On `main`, after v0.6.0: `turboframe.settings`. The application gives its settings as a dataclass and the places they come from, lowest first; there is no global object: it makes one `Settings` and passes it where it is needed.
+
+```python
+from dataclasses import dataclass, field
+from turboframe.config import JsonStore
+from turboframe.settings import Layer, Settings
+
+@dataclass
+class Editor:
+    tab_size: int = 4
+    wrap: bool = False
+
+@dataclass
+class MySettings:
+    theme: str = "turbo-pascal"
+    editor: Editor = field(default_factory=Editor)
+    keys: dict[str, str] = field(default_factory=dict)
+
+settings = Settings(MySettings, [Layer("user", JsonStore("myapp")),
+                                 Layer("project", project_store, writable=False)],
+                    version=2, migrations={1: rename_v1})
+
+settings.values.editor.tab_size        # the value in force
+settings.source("editor.tab_size")     # "default", "user", "project" or "runtime"
+settings.set("editor.tab_size", 8)     # into the first writable layer, at once
+settings.override(editor__tab_size=2)  # this run only (a command-line option)
+settings.problems                      # what was not taken, and why
+```
+
+- **Precedence**: the dataclass's defaults, then each layer in order, then the overrides.
+- **Types**: a value of the wrong type (`"four"` for an int) is not taken; the layer below gives it, and `problems` says why.
+- **Versions**: each file keeps `settings_version`. An older one is migrated in memory by `migrations[n]` (version n to n + 1) and written in the new form at the next `set`; a newer one is read but never written.
+- **Shared files**: the user's `JsonStore` is the one the histories and the colours use too: a `set` reads the file again and changes only its own fields. Each write is atomic.
+- **Broken files**: a file that is not JSON is renamed `config.json.corrupt` (the user's settings are not lost), read as empty, and reported.
+
+[examples/settings](https://github.com/divengine/turboframe/blob/main/examples/settings/settings_desk.py) shows each setting and its source, and keeps a theme and keys of the user's.
+
 ## Recent folders and files
 
 `Recent(store, key="recent", *, limit=12, kinds=("folders", "files"))` keeps a list of paths per kind, newest first, under the store's `"recent"`:

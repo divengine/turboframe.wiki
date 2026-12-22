@@ -91,6 +91,21 @@ problems = self.set_command_keys({"notes.save": "ctrl+s", "view.wrap": ""})  # "
 
 It goes through Textual's keymap. It refuses, and says why, an unknown name, a command defined without a key, F10, an Alt+digit, a menu's Alt+letter, or a key another command has. The menus and the status line show the keys in force. `command_problems()` lists what is wrong with the keys in force; an application's test can assert it is empty.
 
+### The user changes them: Options > Keys
+
+On `main`, after v0.6.0: `turboframe.ui.keymap`. The dialog lists every command of `COMMAND_DEFS` with its key in force (a `*` where it is not the command's own); typing filters. Enter (or Change) asks for the new key, which is pressed, not typed (Esc gives up); a key the menu bar keeps or another command has is refused, and the dialog says whose. Remove takes a key away, Default gives the command's own back. OK puts the keys in force.
+
+```python
+from turboframe.ui.keymap import edit_keys
+
+keys = await edit_keys(app)          # from a worker; None: cancelled
+if keys is not None:
+    settings.set("keys", keys)       # what differs from COMMAND_DEFS, by name
+
+# at the next start
+problems = app.set_command_keys(settings.values.keys)
+```
+
 ## The focus a window gets back
 
 When a window comes up (Alt+number, F6, a click, or the one left on top when another closes), the focus goes back to the widget that had it in that window, else to its first widget that takes it. This holds for every `DesktopApp`, with or without `COMMAND_DEFS`.

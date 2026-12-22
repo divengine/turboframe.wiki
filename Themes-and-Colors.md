@@ -122,6 +122,35 @@ class MyApp(DesktopApp):
         await self.choose_colors()
 ```
 
+## Themes of your users
+
+On `main`, after v0.6.0. A user's theme is made from one of TurboFrame's, with some colours changed: the 16 slots (`ansi`), the `$tf-*` roles (`ui`) and the syntax roles. The menus' and dialogs' own colours and the window palettes stay the base theme's.
+
+```python
+from turboframe.ui import themes
+
+dusk = themes.derive(themes.get("turbo-pascal"), "dusk", ui={"desktop": "#203040", "editor-bg": "blue"})
+themes.register(dusk, app, base="turbo-pascal")   # Options > Colors lists it
+app.theme = "dusk"
+themes.theme_data(dusk)    # {"name": "dusk", "label": "dusk", "base": "turbo-pascal", "ui": {...}}: to keep
+problems = themes.load_user_themes(settings.values.themes, app)   # at the next start, before app.theme = ...
+```
+
+![The theme editor: the dialog's frame already yellow, the colour applied a moment ago](images/settings.png)
+
+**Options > Edit theme** (`turboframe.ui.themeeditor`) edits one: every colour in a list (typing filters), Enter on one, then a slot name (`blue`, `yellow`...) or `#RRGGBB` and Enter: the whole desktop is painted in the theme at once. OK keeps it under its Name (small letters, digits and dashes; never a built-in theme's), Cancel goes back to the theme there was.
+
+```python
+from turboframe.ui.themeeditor import edit_theme
+
+palette = await edit_theme(app)      # from a worker; None: cancelled
+if palette is not None:
+    kept = [t for t in settings.values.themes if t["name"] != palette.name]
+    settings.update({"themes": kept + [themes.theme_data(palette)], "theme": palette.name})
+```
+
+[examples/settings](https://github.com/divengine/turboframe/blob/main/examples/settings/settings_desk.py) keeps both for the next start.
+
 ## Shadows
 
 Menus, dialogs and windows cast Turbo Vision's shadow: what is behind them, darkened, two cells to the right and one below. `ShadowScreen` (`turboframe.ui.shadow`) draws them, and `install_shadows(screen)` gives any screen of yours the same (the local menu uses it). `shadow.enabled = False` (`from turboframe.ui import shadow`), before the screens are made, turns them off. A widget of yours casts one when it has `tv_shadow = True`, as the completion list does. They post-process Textual's private compositor, so a Textual update could affect them: the switch is there for that.
