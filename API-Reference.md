@@ -1,6 +1,6 @@
 # API reference
 
-Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
+Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag. `turboframe.ui.fields` and `turboframe.ui.forms` are newer than 0.6.0: their pages are generated from `main` and link it.
 
 | Module | What it is |
 |---|---|
@@ -39,6 +39,8 @@ Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_ap
 | [`turboframe.ui.windowlist`](API-turboframe.ui.windowlist) | Window > List (Alt+0): every window, the one on top first |
 | [`turboframe.ui.panes`](API-turboframe.ui.panes) | split panes: two widgets and a divider the mouse drags |
 | [`turboframe.ui.tabs`](API-turboframe.ui.tabs) | tabbed documents in a window |
+| [`turboframe.ui.fields`](API-turboframe.ui.fields) | typed input lines (numbers, dates, times) and the calendar |
+| [`turboframe.ui.forms`](API-turboframe.ui.forms) | typed forms over dataclasses, the form dialog (prompt) and wizards |
 | [`turboframe.ui.explorer`](API-turboframe.ui.explorer) | the file explorer: the folder's tree, its file operations, files that unfold |
 | [`turboframe.ui.git`](API-turboframe.ui.git) | the Git windows: changes, history, branches, blame, commit, pull and push |
 | [`turboframe.ui.debugwindows`](API-turboframe.ui.debugwindows) | a debugger's list windows and call stack |

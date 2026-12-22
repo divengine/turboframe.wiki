@@ -63,7 +63,7 @@ The catalog lists every function it finds under `@scenario`, and its test (`test
 | Starter | What it is | Code lines |
 |---|---|---|
 | `minimal.py` | a menu bar, a status line and one numbered window | 23 |
-| `crud.py` | contacts in a list filtered by typing: Ins adds, Enter edits, Del deletes after a question, kept in a JSON file | 113 |
+| `crud.py` | contacts in a list filtered by typing: Ins adds, Enter edits, Del deletes after a question, kept in a JSON file; its dialog is a form made from a dataclass ([[Forms and Wizards]]) | 87 |
 | `inline.py` | a picker below the prompt, like fzf: type to filter, Enter prints the line | 43 |
 
 Code lines leave out blank lines, comments and docstrings; `python tools/code_size.py` measures them. The inline picker is a Textual `App` run with `inline=True` that takes TurboFrame's filtered list and a theme, because the desktop needs the whole screen.

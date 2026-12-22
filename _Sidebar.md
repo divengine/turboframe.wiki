@@ -33,6 +33,7 @@
 * [[Settings and Recent Files]]
 * [[Commands]]
 * [[Windows and Layout]]
+* [[Forms and Wizards]]
 * [[Command Palette]]
 
 **Editing**
