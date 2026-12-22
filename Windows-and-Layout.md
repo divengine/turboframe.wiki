@@ -17,7 +17,7 @@ Nothing to write for these, in any `DesktopApp`:
 
 - **A smaller terminal.** When the desktop gets smaller, every window is moved back inside it, and made smaller when it is larger than the desktop. No window is left out of reach, its close and zoom icons included. A zoomed window follows the desktop as before.
 - **Tile and Cascade** (`app.desktop.tile()`, `app.desktop.cascade()`) arrange only the tileable windows, in the room the others leave. A window without `OptionFlag.TILEABLE` stays where it is: that is how a docked window works. Cascade staggers them in their stacking order, the one on top last.
-- **The focus comes back** to the control it was in when a window is brought up again, and when the window above it closes.
+- **The focus comes back** to the control it was in when a window is brought up again, and when the window above it closes. While a menu is open the keys stay in the menu: the window on top gets the focus when the menu closes (v0.6.1).
 
 ## Docked windows
 

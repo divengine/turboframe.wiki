@@ -1,6 +1,6 @@
 # Roadmap
 
-TurboFrame is **alpha**. The latest release is [v0.6.0](https://github.com/divengine/turboframe/releases/tag/v0.6.0); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
+TurboFrame is **alpha**. The latest release is [v0.6.1](https://github.com/divengine/turboframe/releases/tag/v0.6.1); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
 
 ## In v0.1.0
 
@@ -95,6 +95,12 @@ Stage 2 started with [v0.3.0](https://github.com/divengine/turboframe/releases/t
 - [[Commands]] defined once: menu item, key, status line, hint and palette from one definition, with whether each can run now and whether it is checked ([#12](https://github.com/divengine/turboframe/issues/12)).
 - [[Windows and Layout]]: docked windows, split panes, tabbed documents, the window list (Alt+0), every window kept inside a smaller terminal, and the layout kept between runs ([#13](https://github.com/divengine/turboframe/issues/13)).
 - A raised window gets its focus back; keys typed while a dialog opens go to its line ([#119](https://github.com/divengine/turboframe/issues/119)).
+
+## In v0.6.1
+
+[v0.6.1](https://github.com/divengine/turboframe/releases/tag/v0.6.1) ([notes](https://github.com/divengine/turboframe/blob/v0.6.1/releases/0.6.1.md)), a maintenance release:
+
+- While a menu is open, the keys stay in it. A window that comes up, is raised from code or is added in the background no longer takes the focus from the menu; before, a menu opened right after a window came up could type an item's letter into the editor. When the menu closes with Esc, the window on top has the focus where it had it; a command the menu runs decides where the focus goes ([#135](https://github.com/divengine/turboframe/issues/135)).
 
 ## Stage 2
 
