@@ -1,6 +1,6 @@
 # API reference
 
-Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag. `turboframe.settings`, `turboframe.ui.data`, `turboframe.ui.fields`, `turboframe.ui.forms`, `turboframe.ui.keymap` and `turboframe.ui.themeeditor` are newer than 0.6.0: their pages are generated from `main` and link it.
+Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag. `turboframe.settings`, `turboframe.ui.data`, `turboframe.ui.fields`, `turboframe.ui.forms`, `turboframe.ui.keymap`, `turboframe.ui.themeeditor`, `turboframe.ui.hexview`, `turboframe.ui.textview` and `turboframe.ui.clipboard` are newer than 0.6.1: their pages are generated from `main` and link it.
 
 | Module | What it is |
 |---|---|
@@ -43,6 +43,9 @@ Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_ap
 | [`turboframe.ui.keymap`](API-turboframe.ui.keymap) | Options > Keys: the commands' keys changed by the user |
 | [`turboframe.ui.themeeditor`](API-turboframe.ui.themeeditor) | Options > Edit theme: a theme of the user's, made from one of TurboFrame's |
 | [`turboframe.ui.data`](API-turboframe.ui.data) | records from a data source a page at a time: a DataTable and a Tree fed by a source |
+| [`turboframe.ui.hexview`](API-turboframe.ui.hexview) | a file's bytes in hexadecimal and as text, changed in place only when asked |
+| [`turboframe.ui.textview`](API-turboframe.ui.textview) | a text file of any size, read only, a screen at a time, with Find and Go to line |
+| [`turboframe.ui.clipboard`](API-turboframe.ui.clipboard) | the system's clipboard besides the terminal's: copies reach other programs |
 | [`turboframe.ui.fields`](API-turboframe.ui.fields) | typed input lines (numbers, dates, times) and the calendar |
 | [`turboframe.ui.forms`](API-turboframe.ui.forms) | typed forms over dataclasses, the form dialog (prompt) and wizards |
 | [`turboframe.ui.explorer`](API-turboframe.ui.explorer) | the file explorer: the folder's tree, its file operations, files that unfold |

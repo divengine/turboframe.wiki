@@ -35,6 +35,7 @@
 * [[Windows and Layout]]
 * [[Forms and Wizards]]
 * [[Large Data]]
+* [[Viewers]]
 * [[Command Palette]]
 
 **Editing**
