@@ -1,6 +1,6 @@
 # API reference
 
-Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag. `turboframe.settings`, `turboframe.ui.data`, `turboframe.ui.fields`, `turboframe.ui.forms`, `turboframe.ui.keymap`, `turboframe.ui.themeeditor`, `turboframe.ui.hexview`, `turboframe.ui.textview`, `turboframe.ui.clipboard`, `turboframe.ui.colorpicker`, `turboframe.ui.charts` and `turboframe.ui.images` are newer than 0.6.1: their pages are generated from `main` and link it.
+Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag. `turboframe.settings`, `turboframe.ui.data`, `turboframe.ui.fields`, `turboframe.ui.forms`, `turboframe.ui.keymap`, `turboframe.ui.themeeditor`, `turboframe.ui.hexview`, `turboframe.ui.textview`, `turboframe.ui.clipboard`, `turboframe.ui.colorpicker`, `turboframe.ui.charts`, `turboframe.ui.images`, `turboframe.ui.tasks`, `turboframe.ui.notices` and `turboframe.ui.inline` are newer than 0.6.1: their pages are generated from `main` and link it.
 
 | Module | What it is |
 |---|---|
@@ -49,6 +49,9 @@ Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_ap
 | [`turboframe.ui.colorpicker`](API-turboframe.ui.colorpicker) | a colour of the theme's 16 or #RRGGBB, with a background and attributes |
 | [`turboframe.ui.charts`](API-turboframe.ui.charts) | bars with a legend in colour, monochrome or ASCII; plots on axes (extra charts) |
 | [`turboframe.ui.images`](API-turboframe.ui.images) | an image's preview: Kitty or Sixel, half cells, or its name and size (extra images) |
+| [`turboframe.ui.tasks`](API-turboframe.ui.tasks) | background tasks: progress, a dialog to wait for one, the task list, cancel, errors |
+| [`turboframe.ui.notices`](API-turboframe.ui.notices) | the notifications already gone: their history and a window that lists it |
+| [`turboframe.ui.inline`](API-turboframe.ui.inline) | small applications inline, under the prompt: a task under a bar, then the shell |
 | [`turboframe.ui.fields`](API-turboframe.ui.fields) | typed input lines (numbers, dates, times) and the calendar |
 | [`turboframe.ui.forms`](API-turboframe.ui.forms) | typed forms over dataclasses, the form dialog (prompt) and wizards |
 | [`turboframe.ui.explorer`](API-turboframe.ui.explorer) | the file explorer: the folder's tree, its file operations, files that unfold |
