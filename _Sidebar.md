@@ -36,6 +36,7 @@
 * [[Forms and Wizards]]
 * [[Large Data]]
 * [[Viewers]]
+* [[Charts, Colors and Images|Charts-Colors-and-Images]]
 * [[Command Palette]]
 
 **Editing**

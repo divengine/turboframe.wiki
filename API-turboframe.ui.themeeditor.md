@@ -4,7 +4,7 @@ Source: [turboframe/ui/themeeditor.py](https://github.com/divengine/turboframe/b
 
 Options > Edit theme: a theme of the user's, made from one of TurboFrame's (#17).
 
-The list holds every colour a theme gives: the 16 `ansi` slots, the `ui` roles (`$tf-*`) and the `syntax` roles; typing filters it. Enter on a role puts its colour in the Colour line; a slot name (`blue`, `yellow`...) or a `#RRGGBB` there, and Enter (or Apply), changes it, and the whole desktop is painted in the theme at once. OK keeps the theme under its Name (letters, digits and dashes; never a built-in theme's); Cancel goes back to the theme there was. The menus' and dialogs' own colours (the chrome) and the window palettes stay the base theme's.
+The list holds every colour a theme gives: the 16 `ansi` slots, the `ui` roles (`$tf-*`) and the `syntax` roles; typing filters it. Enter on a role puts its colour in the Colour line; a slot name (`blue`, `yellow`...) or a `#RRGGBB` there, and Enter (or Apply), changes it, and the whole desktop is painted in the theme at once; Pick... chooses it in the colour dialog (`ui.colorpicker`). OK keeps the theme under its Name (letters, digits and dashes; never a built-in theme's); Cancel goes back to the theme there was. The menus' and dialogs' own colours (the chrome) and the window palettes stay the base theme's.
 
 From a worker:
 
@@ -20,11 +20,15 @@ At the next start: `themes.load_user_themes(settings.values.themes, app)` before
 
 ## Contents
 
-[`CM_THEME_APPLY`](#cm_theme_apply), [`ThemeEditorDialog`](#class-themeeditordialog), [`edit_theme`](#edit_theme)
+[`CM_THEME_APPLY`](#cm_theme_apply), [`CM_THEME_PICK`](#cm_theme_pick), [`ThemeEditorDialog`](#class-themeeditordialog), [`edit_theme`](#edit_theme)
 
 ### `CM_THEME_APPLY`
 
 `10322`
+
+### `CM_THEME_PICK`
+
+`10323`
 
 ### class `ThemeEditorDialog`
 
@@ -41,6 +45,7 @@ Edits the colours of a theme made from `base` (the theme in force by default). A
 - **`pick(index: int) -> None`**: Role `index` to change: its colour in the Colour line, the focus there.
 - **`apply() -> bool`**
 - **`preview() -> None`**: The whole desktop in the theme as it stands.
+- **`async pick_colour() -> None`**: The colour dialog for the role chosen; its colour applied (a slot as its #RRGGBB for an ansi slot).
 - **`valid(command: Command) -> bool`**
 
 ### `edit_theme`

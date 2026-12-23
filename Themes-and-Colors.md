@@ -138,7 +138,7 @@ problems = themes.load_user_themes(settings.values.themes, app)   # at the next 
 
 ![The theme editor: the dialog's frame already yellow, the colour applied a moment ago](images/settings.png)
 
-**Options > Edit theme** (`turboframe.ui.themeeditor`) edits one: every colour in a list (typing filters), Enter on one, then a slot name (`blue`, `yellow`...) or `#RRGGBB` and Enter: the whole desktop is painted in the theme at once. OK keeps it under its Name (small letters, digits and dashes; never a built-in theme's), Cancel goes back to the theme there was.
+**Options > Edit theme** (`turboframe.ui.themeeditor`) edits one: every colour in a list (typing filters), Enter on one, then a slot name (`blue`, `yellow`...) or `#RRGGBB` and Enter: the whole desktop is painted in the theme at once. Pick... chooses the colour in the colour dialog instead ([[Charts, Colors and Images|Charts-Colors-and-Images]]). OK keeps it under its Name (small letters, digits and dashes; never a built-in theme's), Cancel goes back to the theme there was.
 
 ```python
 from turboframe.ui.themeeditor import edit_theme
