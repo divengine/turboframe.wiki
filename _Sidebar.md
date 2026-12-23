@@ -38,6 +38,7 @@
 * [[Viewers]]
 * [[Charts, Colors and Images|Charts-Colors-and-Images]]
 * [[Tasks and Notifications]]
+* [[Interaction Contract]]
 * [[Command Palette]]
 
 **Editing**

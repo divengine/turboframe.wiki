@@ -29,4 +29,14 @@ def test_only_ascii_and_cp437():
 
 It reports `path:line 'c' U+XXXX` for each one it finds.
 
+## Widths in cells (on `main`, after v0.6.1)
+
+Data the user owns keeps its Unicode, so it is measured and cut in cells, by grapheme, as Textual draws it:
+
+- `cell_width(text)`: the cells it takes (a CJK character two, a combining accent none).
+- `graphemes(text)`: what a person sees as characters, each with its width.
+- `fit_cells(text, width, *, ellipsis="...", pad=False)`: at most `width` cells, cut between graphemes, the dots at the end when it was cut; `pad=True` fills up to `width`, so the next column stays in place.
+
+See [[Interaction Contract]] for what terminals disagree on (flags, emoji sequences, right-to-left text).
+
 API: [`turboframe.text`](API-turboframe.text).
