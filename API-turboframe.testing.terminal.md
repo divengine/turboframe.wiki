@@ -1,6 +1,6 @@
 # `turboframe.testing.terminal`
 
-Source: [turboframe/testing/terminal.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/testing/terminal.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
+Source: [turboframe/testing/terminal.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/testing/terminal.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 Acceptance tests in a real terminal: a pytest plugin.
 

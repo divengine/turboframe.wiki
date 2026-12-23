@@ -1,6 +1,6 @@
 # Roadmap
 
-TurboFrame is **alpha**. The latest release is [v0.6.1](https://github.com/divengine/turboframe/releases/tag/v0.6.1); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
+TurboFrame is **alpha**. The latest release is [v0.7.0](https://github.com/divengine/turboframe/releases/tag/v0.7.0); the first was [v0.1.0](https://github.com/divengine/turboframe/releases/tag/v0.1.0). Before 1.0, a minor release may change the API; its notes say how to migrate.
 
 ## In v0.1.0
 
@@ -102,9 +102,24 @@ Stage 2 started with [v0.3.0](https://github.com/divengine/turboframe/releases/t
 
 - While a menu is open, the keys stay in it. A window that comes up, is raised from code or is added in the background no longer takes the focus from the menu; before, a menu opened right after a window came up could type an item's letter into the editor. When the menu closes with Esc, the window on top has the focus where it had it; a command the menu runs decides where the focus goes ([#135](https://github.com/divengine/turboframe/issues/135)).
 
+## In v0.7.0
+
+[v0.7.0](https://github.com/divengine/turboframe/releases/tag/v0.7.0) ([notes](https://github.com/divengine/turboframe/blob/v0.7.0/releases/0.7.0.md)), a minor release with eight groups of new components:
+
+- [[Forms and Wizards]] ([#14](https://github.com/divengine/turboframe/issues/14)): typed input lines, a calendar, forms made from a dataclass, a form dialog and wizards.
+- The file dialog's options ([#15](https://github.com/divengine/turboframe/issues/15), [[Dialogs]]): file types, sorting, hidden files, breadcrumbs, several files, Save's checks.
+- [[Large Data]] ([#16](https://github.com/divengine/turboframe/issues/16)): a table fed a page at a time and a tree whose branches come when opened.
+- Settings, themes and keys ([#17](https://github.com/divengine/turboframe/issues/17)): typed settings in layers ([[Settings and Recent Files]]), the user's own themes and their editor ([[Themes and Colors]]), and the keys editor ([[Commands]]).
+- [[Viewers]] ([#18](https://github.com/divengine/turboframe/issues/18)): a text file of any size, a hex viewer and editor, and the system's clipboard.
+- [[Charts, Colors and Images|Charts-Colors-and-Images]] ([#19](https://github.com/divengine/turboframe/issues/19)): behind the new extras `charts` and `images`.
+- [[Tasks and Notifications]] ([#20](https://github.com/divengine/turboframe/issues/20)): background tasks, their dialog and list, error reports, the notifications' history, and bars inline.
+- The [[Interaction Contract]] ([#22](https://github.com/divengine/turboframe/issues/22)): what an application can promise, and the checks that hold it.
+
+Under `NO_COLOR` the desktop now starts in the theme made for greys. Rich must be 14.3 or later.
+
 ## Stage 2
 
-The rest of stage 2, new components that the applications do not have yet, is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). Its first step, the [capability matrix](https://github.com/divengine/turboframe/blob/main/docs/capability-matrix.md) (#10), compares Terminal.Gui v2 with what Textual, textual-vision and TurboFrame already give: TurboFrame stays on Textual, and the few gaps (forms, large tables, a hex viewer, a colour picker, graphs and images) are planned in their own issues. The catalog (#11), commands (#12) and the windows (#13) are done, in v0.6.0. [[Forms and Wizards]] (#14) are done on `main`, for the next release: typed input lines and a calendar, forms made from a dataclass, a form dialog (`prompt`) and wizards. File dialogs (#15) too: file types, sorting, hidden files, breadcrumbs, several files, Save's checks ([[Dialogs]]). Large data (#16): a table fed by a data source a page at a time and a tree whose branches come when opened ([[Large Data]]). Settings, themes and keys (#17): typed settings in layers ([[Settings and Recent Files]]), themes of the user's and their editor ([[Themes and Colors]]), the keys editor ([[Commands]]). [[Viewers]] (#18): a text file of any size, a hex viewer and editor, the system's clipboard. [[Charts, Colors and Images|Charts-Colors-and-Images]] (#19): a colour and attribute picker, bars with a legend, plots and image previews behind the extras `charts` and `images`. [[Tasks and Notifications]] (#20): background tasks with a dialog, a list and error reports, the notifications' history, a task under a bar inline. The [[Interaction Contract]] (#22): what an application can promise (the keyboard alone, the mouse's keys, any terminal size, text in cells, the clipboard's routes, few colours or none, each language) and the checks that hold it. The known defects are in the [issues](https://github.com/divengine/turboframe/issues).
+The rest of stage 2, new components that the applications do not have yet, is decided in [issue #9](https://github.com/divengine/turboframe/issues/9). Its first step, the [capability matrix](https://github.com/divengine/turboframe/blob/main/docs/capability-matrix.md) (#10), compares Terminal.Gui v2 with what Textual, textual-vision and TurboFrame already give: TurboFrame stays on Textual, and the few gaps (forms, large tables, a hex viewer, a colour picker, graphs and images) are planned in their own issues. The catalog (#11), commands (#12) and the windows (#13) are done, in v0.6.0. [[Forms and Wizards]] (#14) are done in v0.7.0: typed input lines and a calendar, forms made from a dataclass, a form dialog (`prompt`) and wizards. File dialogs (#15) too: file types, sorting, hidden files, breadcrumbs, several files, Save's checks ([[Dialogs]]). Large data (#16): a table fed by a data source a page at a time and a tree whose branches come when opened ([[Large Data]]). Settings, themes and keys (#17): typed settings in layers ([[Settings and Recent Files]]), themes of the user's and their editor ([[Themes and Colors]]), the keys editor ([[Commands]]). [[Viewers]] (#18): a text file of any size, a hex viewer and editor, the system's clipboard. [[Charts, Colors and Images|Charts-Colors-and-Images]] (#19): a colour and attribute picker, bars with a legend, plots and image previews behind the extras `charts` and `images`. [[Tasks and Notifications]] (#20): background tasks with a dialog, a list and error reports, the notifications' history, a task under a bar inline. The [[Interaction Contract]] (#22): what an application can promise (the keyboard alone, the mouse's keys, any terminal size, text in cells, the clipboard's routes, few colours or none, each language) and the checks that hold it. The known defects are in the [issues](https://github.com/divengine/turboframe/issues).
 
 ## Later, or not at all
 

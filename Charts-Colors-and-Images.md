@@ -6,7 +6,7 @@ A colour and its attributes chosen in a dialog, bars with a legend, plots on axe
 |---|---|
 | Use it for | letting the user choose a colour or a style; showing figures as bars or lines; previewing an image file |
 | Import | `from turboframe.ui.colorpicker import pick_colour, pick_attribute, Attribute`, `from turboframe.ui.charts import BarChart, Chart`, `from turboframe.ui.images import ImagePreview, prepare` |
-| Needs | nothing for the colour dialog and `BarChart`; `pip install "turboframe[charts]"` for `Chart` (textual-plotext, MIT), `pip install "turboframe[images]"` for pixels in `ImagePreview` (textual-image, LGPL-3.0-or-later, Python 3.12 or later: on 3.11 the preview is the file's name and size). On `main`, after v0.6.1 |
+| Needs | nothing for the colour dialog and `BarChart`; `pip install "turboframe[charts]"` for `Chart` (textual-plotext, MIT), `pip install "turboframe[images]"` for pixels in `ImagePreview` (textual-image, LGPL-3.0-or-later, Python 3.12 or later: on 3.11 the preview is the file's name and size). Since v0.7.0 |
 | Example | [examples/charts/charts_desk.py](https://github.com/divengine/turboframe/blob/main/examples/charts/charts_desk.py) (`--mono`, `--ascii`); the catalog has "Bars with a legend" and "A colour and attributes" |
 
 ![Bars with a legend, a plot of two series in the theme's colours, an image in half cells, and the colour dialog](images/charts.png)

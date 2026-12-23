@@ -1,6 +1,6 @@
 # `turboframe.ui.themes`
 
-Source: [turboframe/ui/themes.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/ui/themes.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/themes.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/themes.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 Colour themes: every colour a Turbo Vision desktop draws, in one place.
 
@@ -24,7 +24,11 @@ Colours are written in full RGB; Textual (through Rich) sends them as the termin
 
 ## Contents
 
-[`CGA`](#cga), [`CONSOLE_SLOTS`](#console_slots), [`CSS_PREFIX`](#css_prefix), [`DEFAULT`](#default), [`DEPTHS`](#depths), [`DEPTH_LABELS`](#depth_labels), [`PHOSPHORS`](#phosphors), [`PHOSPHOR_ATTRS`](#phosphor_attrs), [`SLOTS`](#slots), [`SYNTAX_ROLES`](#syntax_roles), [`THEMES`](#themes), [`TOKENS`](#tokens), [`UI_ROLES`](#ui_roles), [`WINDOW_PALETTES`](#window_palettes), [`WINDOW_ROLES`](#window_roles), [`Palette`](#class-palette), [`Phosphor`](#class-phosphor), [`add_css_alias`](#add_css_alias), [`ansi16`](#ansi16), [`current`](#current), [`get`](#get), [`recolour`](#recolour), [`set_ansi16`](#set_ansi16), [`token`](#token), [`treesitter_tokens`](#treesitter_tokens), [`use`](#use)
+[`BUILT_IN`](#built_in), [`CGA`](#cga), [`CONSOLE_SLOTS`](#console_slots), [`CSS_PREFIX`](#css_prefix), [`DEFAULT`](#default), [`DEPTHS`](#depths), [`DEPTH_LABELS`](#depth_labels), [`MIN_CONTRAST`](#min_contrast), [`NO_COLOR_THEME`](#no_color_theme), [`PHOSPHORS`](#phosphors), [`PHOSPHOR_ATTRS`](#phosphor_attrs), [`SLOTS`](#slots), [`SYNTAX_ROLES`](#syntax_roles), [`THEMES`](#themes), [`TOKENS`](#tokens), [`UI_ROLES`](#ui_roles), [`WINDOW_PALETTES`](#window_palettes), [`WINDOW_ROLES`](#window_roles), [`Palette`](#class-palette), [`Phosphor`](#class-phosphor), [`add_css_alias`](#add_css_alias), [`ansi16`](#ansi16), [`current`](#current), [`base_of`](#base_of), [`derive`](#derive), [`get`](#get), [`is_colour`](#is_colour), [`legibility_problems`](#legibility_problems), [`load_user_themes`](#load_user_themes), [`recolour`](#recolour), [`register`](#register), [`set_ansi16`](#set_ansi16), [`theme_data`](#theme_data), [`theme_from_data`](#theme_from_data), [`token`](#token), [`treesitter_tokens`](#treesitter_tokens), [`unregister`](#unregister), [`use`](#use)
+
+### `BUILT_IN`
+
+`frozenset (9 entries)`
 
 ### `CGA`
 
@@ -49,6 +53,14 @@ Colours are written in full RGB; Textual (through Rich) sends them as the termin
 ### `DEPTH_LABELS`
 
 `dict (4 entries)`
+
+### `MIN_CONTRAST`
+
+`3.0`
+
+### `NO_COLOR_THEME`
+
+`'phosphor-white'`
 
 ### `PHOSPHORS`
 
@@ -137,11 +149,51 @@ def current() -> Palette
 
 The palette of the running app (one app runs at a time).
 
+### `base_of`
+
+```python
+def base_of(name: str) -> str
+```
+
+The built-in theme `name` was made from (a built-in theme: itself).
+
+### `derive`
+
+```python
+def derive(base: Palette, name: str, label: str = '', description: str = '', *, ansi: Mapping[str, str] | None = None, ui: Mapping[str, str] | None = None, syntax: Mapping[str, str] | None = None) -> Palette
+```
+
+A theme made from `base` with some colours changed: `ansi` slots, `ui` roles, `syntax` roles (each a slot name or a `#RRGGBB`). The chrome (menus, dialogs, buttons) and the window palettes stay `base`'s. ValueError: an unknown role or slot, or not a colour.
+
 ### `get`
 
 ```python
 def get(name: str | None) -> Palette
 ```
+
+### `is_colour`
+
+```python
+def is_colour(value: object) -> bool
+```
+
+A slot name (`"blue"`) or a `#RRGGBB`.
+
+### `legibility_problems`
+
+```python
+def legibility_problems(palette: Palette, *, no_colour: bool = True) -> list[str]
+```
+
+Where `palette` cannot be read in a colour mode TurboFrame supports, as `mode: fg on bg`; empty when it can. With 16 colours a text and its background must not become the same ANSI colour (`slot16_of`); without colour (`NO_COLOR`, where Textual draws in greys) their greys must keep `MIN_CONTRAST`; and a selection must not take its window's own background. `no_colour=False` leaves out the greys, for a theme that is not meant for `NO_COLOR` (the desktop starts in `NO_COLOR_THEME` there). The theme editor shows these; a test asserts that an application's themes have none. The mode's name is translated.
+
+### `load_user_themes`
+
+```python
+def load_user_themes(items, app=None) -> list[str]
+```
+
+Register the themes `items` holds (`theme_data`'s, from settings); returns why any was refused.
 
 ### `recolour`
 
@@ -151,6 +203,14 @@ def recolour(theme: Theme, table: Mapping[str, str], name: str) -> Theme
 
 `theme` (in CGA colours) with each CGA colour replaced by its slot in `table`.
 
+### `register`
+
+```python
+def register(palette: Palette, app=None, *, base: str | None = None) -> None
+```
+
+`palette` among the themes (Options > Colors lists it), and in `app`'s Textual themes when given; `base`: the built-in theme it was made from (`base_of`). ValueError: it would take a built-in theme's name.
+
 ### `set_ansi16`
 
 ```python
@@ -158,6 +218,22 @@ def set_ansi16(only16: bool) -> None
 ```
 
 With 16 colours, each colour goes to the slot it stands for in its palette (Campbell's light green stays light green, modern-dark's surfaces black), not to the ANSI colour nearest in RGB, which loses what it meant.
+
+### `theme_data`
+
+```python
+def theme_data(palette: Palette, base: str | None = None) -> dict
+```
+
+A user's theme as settings keep it: its base (`base_of` by default) and only the colours that differ from it.
+
+### `theme_from_data`
+
+```python
+def theme_from_data(data: Mapping) -> Palette
+```
+
+The theme `theme_data` gave (ValueError: not one, or its base is unknown).
 
 ### `token`
 
@@ -174,6 +250,14 @@ def treesitter_tokens(prefix: str = '') -> None
 ```
 
 Register the capture names of Textual's tree-sitter highlight queries (Python, XML, HTML, JavaScript, CSS, JSON, YAML, TOML, Markdown, SQL, Bash...) as token kinds, each with its syntax role, `prefix` before each name (an application whose own highlighter renames them: `"ts."`). `turboframe.ui.editor` registers them without a prefix.
+
+### `unregister`
+
+```python
+def unregister(name: str, app=None) -> None
+```
+
+Take a user's theme away (a built-in one stays).
 
 ### `use`
 

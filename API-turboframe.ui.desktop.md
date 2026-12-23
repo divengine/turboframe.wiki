@@ -1,6 +1,6 @@
 # `turboframe.ui.desktop`
 
-Source: [turboframe/ui/desktop.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/ui/desktop.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/desktop.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/desktop.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 The desktop and its bars: F10 opens the first menu; the status line shows a hint, or a spinner while something runs in the background (Find in files over a large tree); Window > Tile arranges the windows beside the ones docked at a side (the explorer), and so does Cascade; `dock()` keeps a window against the left, right or bottom edge whatever the desktop's size; when the desktop gets smaller, every window is kept inside it. The window brought up (raised, clicked, the one left when another closes) gets back the widget that had the focus in it. With the application's commands (`turboframe.ui.commands`) a menu greys what cannot run when it opens, the status line shows the hint of the item under the bar, and the status line's keys run only what can run.
 
@@ -53,7 +53,7 @@ F10 opens the first menu right away.
 textual-vision only highlights the bar, leaving keyboard focus in the editor, which then eats Enter and the arrows. With the drop-down open, focus is in the menu and Left/Right still walk the bar.
 
 - **`activate() -> None`**
-- **`deactivate() -> None`**
+- **`deactivate() -> None`**: The menu closes. The window on top gets the focus where it had it, unless the focus is in it already or a dialog is over it: a restore skipped while the menu was open is not lost (#135). A command the menu ran decides after that (its focus moves and dialogs come later).
 - **`open_first() -> None`**
 - **`tv_handle_key(event: events.Key) -> bool`**
 
@@ -106,4 +106,4 @@ Note `widget` as the one with the focus in its window (`DesktopApp` calls it on 
 def restore_focus(window: Window) -> None
 ```
 
-Give `window` the focus back: on the widget that last had it in it, else its first that takes it. Not when the focus is in it already, when it is not the top window, or when a dialog is over it.
+Give `window` the focus back: on the widget that last had it in it, else its first that takes it. Not when the focus is in it already, when it is not the top window, when a dialog is over it, or while a menu is open (the keys belong to the menu; `DropMenuBar.deactivate` gives the focus back when it closes).

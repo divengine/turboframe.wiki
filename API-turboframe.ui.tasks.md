@@ -1,6 +1,6 @@
 # `turboframe.ui.tasks`
 
-Source: [turboframe/ui/tasks.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/tasks.py). Generated from the code of TurboFrame 0.7.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/tasks.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/tasks.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 Background tasks: started, followed, sent to the background, stopped, and their errors reported (#20).
 

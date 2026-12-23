@@ -124,7 +124,7 @@ class MyApp(DesktopApp):
 
 ## Themes of your users
 
-On `main`, after v0.6.0. A user's theme is made from one of TurboFrame's, with some colours changed: the 16 slots (`ansi`), the `$tf-*` roles (`ui`) and the syntax roles. The menus' and dialogs' own colours and the window palettes stay the base theme's.
+Since v0.7.0. A user's theme is made from one of TurboFrame's, with some colours changed: the 16 slots (`ansi`), the `$tf-*` roles (`ui`) and the syntax roles. The menus' and dialogs' own colours and the window palettes stay the base theme's.
 
 ```python
 from turboframe.ui import themes

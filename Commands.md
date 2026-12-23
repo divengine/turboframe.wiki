@@ -93,7 +93,7 @@ It goes through Textual's keymap. It refuses, and says why, an unknown name, a c
 
 ### The user changes them: Options > Keys
 
-On `main`, after v0.6.0: `turboframe.ui.keymap`. The dialog lists every command of `COMMAND_DEFS` with its key in force (a `*` where it is not the command's own); typing filters. Enter (or Change) asks for the new key, which is pressed, not typed (Esc gives up); a key the menu bar keeps or another command has is refused, and the dialog says whose. Remove takes a key away, Default gives the command's own back. OK puts the keys in force.
+Since v0.7.0: `turboframe.ui.keymap`. The dialog lists every command of `COMMAND_DEFS` with its key in force (a `*` where it is not the command's own); typing filters. Enter (or Change) asks for the new key, which is pressed, not typed (Esc gives up); a key the menu bar keeps or another command has is refused, and the dialog says whose. Remove takes a key away, Default gives the command's own back. OK puts the keys in force.
 
 ```python
 from turboframe.ui.keymap import edit_keys

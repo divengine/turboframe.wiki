@@ -29,7 +29,7 @@ def test_only_ascii_and_cp437():
 
 It reports `path:line 'c' U+XXXX` for each one it finds.
 
-## Widths in cells (on `main`, after v0.6.1)
+## Widths in cells (v0.7.0 or later)
 
 Data the user owns keeps its Unicode, so it is measured and cut in cells, by grapheme, as Textual draws it:
 

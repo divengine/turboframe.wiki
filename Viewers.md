@@ -6,7 +6,7 @@ A text file of any size read a screen at a time, a file's bytes in hexadecimal, 
 |---|---|
 | Use it for | logs and dumps too large for an editor; binary files to inspect or patch; copying from the application to other programs |
 | Import | `from turboframe.ui.textview import TextFileWindow`, `from turboframe.ui.hexview import HexWindow`, `from turboframe.ui.clipboard import ClipboardMixin` |
-| Needs | nothing beyond TurboFrame (on `main`, after v0.6.1) |
+| Needs | nothing beyond TurboFrame (v0.7.0 or later) |
 | Example | [examples/viewers/viewers_desk.py](https://github.com/divengine/turboframe/blob/main/examples/viewers/viewers_desk.py) (a log of 200,000 lines, bytes, code, Markdown); the catalog has "Bytes in hexadecimal" |
 
 ![A binary file with two bytes changed in Editing mode, beside a log of 200,000 lines with "café" found](images/viewers.png)

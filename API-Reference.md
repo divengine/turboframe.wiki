@@ -1,6 +1,6 @@
 # API reference
 
-Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag. `turboframe.settings`, `turboframe.ui.data`, `turboframe.ui.fields`, `turboframe.ui.forms`, `turboframe.ui.keymap`, `turboframe.ui.themeeditor`, `turboframe.ui.hexview`, `turboframe.ui.textview`, `turboframe.ui.clipboard`, `turboframe.ui.colorpicker`, `turboframe.ui.charts`, `turboframe.ui.images`, `turboframe.ui.tasks`, `turboframe.ui.notices`, `turboframe.ui.inline` and `turboframe.ui.contract` are newer than 0.6.1: their pages are generated from `main` and link it.
+Every public module of TurboFrame 0.7.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
 
 | Module | What it is |
 |---|---|
@@ -14,7 +14,7 @@ Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_ap
 | [`turboframe.search`](API-turboframe.search) | find and replace in plain text |
 | [`turboframe.lsp`](API-turboframe.lsp) | Language Server Protocol positions, snippets and hovers |
 | [`turboframe.lsp.session`](API-turboframe.lsp.session) | a language server's session: start it, speak to it, end it |
-| [`turboframe.text`](API-turboframe.text) | the glyph policy: ASCII and CP437 |
+| [`turboframe.text`](API-turboframe.text) | the glyph policy (ASCII and CP437) and widths in cells, by grapheme |
 | [`turboframe.i18n`](API-turboframe.i18n) | the framework's language, an application's domain, the language chosen |
 | [`turboframe.i18n_tools`](API-turboframe.i18n_tools) | extract, update, compile and check an application's catalogues |
 | [`turboframe.ui.app`](API-turboframe.ui.app) | DesktopApp, the base of an application |
@@ -40,9 +40,11 @@ Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_ap
 | [`turboframe.ui.windowlist`](API-turboframe.ui.windowlist) | Window > List (Alt+0): every window, the one on top first |
 | [`turboframe.ui.panes`](API-turboframe.ui.panes) | split panes: two widgets and a divider the mouse drags |
 | [`turboframe.ui.tabs`](API-turboframe.ui.tabs) | tabbed documents in a window |
+| [`turboframe.ui.fields`](API-turboframe.ui.fields) | typed input lines (numbers, dates, times) and the calendar |
+| [`turboframe.ui.forms`](API-turboframe.ui.forms) | typed forms over dataclasses, the form dialog (prompt) and wizards |
+| [`turboframe.ui.data`](API-turboframe.ui.data) | records from a data source a page at a time: a DataTable and a Tree fed by a source |
 | [`turboframe.ui.keymap`](API-turboframe.ui.keymap) | Options > Keys: the commands' keys changed by the user |
 | [`turboframe.ui.themeeditor`](API-turboframe.ui.themeeditor) | Options > Edit theme: a theme of the user's, made from one of TurboFrame's |
-| [`turboframe.ui.data`](API-turboframe.ui.data) | records from a data source a page at a time: a DataTable and a Tree fed by a source |
 | [`turboframe.ui.hexview`](API-turboframe.ui.hexview) | a file's bytes in hexadecimal and as text, changed in place only when asked |
 | [`turboframe.ui.textview`](API-turboframe.ui.textview) | a text file of any size, read only, a screen at a time, with Find and Go to line |
 | [`turboframe.ui.clipboard`](API-turboframe.ui.clipboard) | the system's clipboard besides the terminal's: copies reach other programs |
@@ -53,8 +55,6 @@ Every public module of TurboFrame 0.6.0, generated from its code (`tools/wiki_ap
 | [`turboframe.ui.notices`](API-turboframe.ui.notices) | the notifications already gone: their history and a window that lists it |
 | [`turboframe.ui.inline`](API-turboframe.ui.inline) | small applications inline, under the prompt: a task under a bar, then the shell |
 | [`turboframe.ui.contract`](API-turboframe.ui.contract) | the interaction contract as checks: keyboard, hotkeys, mouse, focus, resize, theme |
-| [`turboframe.ui.fields`](API-turboframe.ui.fields) | typed input lines (numbers, dates, times) and the calendar |
-| [`turboframe.ui.forms`](API-turboframe.ui.forms) | typed forms over dataclasses, the form dialog (prompt) and wizards |
 | [`turboframe.ui.explorer`](API-turboframe.ui.explorer) | the file explorer: the folder's tree, its file operations, files that unfold |
 | [`turboframe.ui.git`](API-turboframe.ui.git) | the Git windows: changes, history, branches, blame, commit, pull and push |
 | [`turboframe.ui.debugwindows`](API-turboframe.ui.debugwindows) | a debugger's list windows and call stack |

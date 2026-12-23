@@ -1,10 +1,10 @@
 # `turboframe.ui.images`
 
-Source: [turboframe/ui/images.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/images.py). Generated from the code of TurboFrame 0.7.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/images.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/images.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 An image's preview: real pixels where the terminal can show them, cells otherwise, words when nothing else works (#19).
 
-The drawing is textual-image's (the extra `images`: `pip install "turboframe[images]"`): the Kitty graphics protocol or Sixel where the terminal answers that it has them, else half cells (two pixels in each cell, by colour). TurboFrame adds when each one is used, and what to show without it:
+The drawing is textual-image's (the extra `images`: `pip install "turboframe[images]"`; it needs Python 3.12, so on 3.11 the extra installs nothing and the preview is always the words below): the Kitty graphics protocol or Sixel where the terminal answers that it has them, else half cells (two pixels in each cell, by colour). TurboFrame adds when each one is used, and what to show without it:
 
 - `prepare()`: call it before `App.run()`. textual-image asks the terminal what it can draw by writing a
   query and reading the answer from the keyboard's input, which only works before Textual reads it; so the

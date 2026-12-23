@@ -6,7 +6,7 @@ Tables and trees fed by a data source a page at a time, for records that are too
 |---|---|
 | Use it for | records from a database, a file or a server; lists too long to load at once; trees whose branches are costly to read |
 | Import | `from turboframe.ui.data import Column, DataSource, ListSource, Query, RecordTable, RecordTree, TreeSource` |
-| Needs | nothing beyond TurboFrame (on `main`, after v0.6.0) |
+| Needs | nothing beyond TurboFrame (v0.7.0 or later) |
 | Example | [examples/data/data_desk.py](https://github.com/divengine/turboframe/blob/main/examples/data/data_desk.py) (a million orders and a tree of regions); the catalog has "A table fed a page at a time" |
 
 ![A million orders sorted by Qty, two marked, 200 loaded; the regions' tree with South and Cove opened](images/data.png)

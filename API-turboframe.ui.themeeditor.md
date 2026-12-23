@@ -1,10 +1,10 @@
 # `turboframe.ui.themeeditor`
 
-Source: [turboframe/ui/themeeditor.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/themeeditor.py). Generated from the code of TurboFrame 0.7.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/themeeditor.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/themeeditor.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 Options > Edit theme: a theme of the user's, made from one of TurboFrame's (#17).
 
-The list holds every colour a theme gives: the 16 `ansi` slots, the `ui` roles (`$tf-*`) and the `syntax` roles; typing filters it. Enter on a role puts its colour in the Colour line; a slot name (`blue`, `yellow`...) or a `#RRGGBB` there, and Enter (or Apply), changes it, and the whole desktop is painted in the theme at once; Pick... chooses it in the colour dialog (`ui.colorpicker`). OK keeps the theme under its Name (letters, digits and dashes; never a built-in theme's); Cancel goes back to the theme there was. The menus' and dialogs' own colours (the chrome) and the window palettes stay the base theme's.
+The list holds every colour a theme gives: the 16 `ansi` slots, the `ui` roles (`$tf-*`) and the `syntax` roles; typing filters it. Enter on a role puts its colour in the Colour line; a slot name (`blue`, `yellow`...) or a `#RRGGBB` there, and Enter (or Apply), changes it, and the whole desktop is painted in the theme at once; Pick... chooses it in the colour dialog (`ui.colorpicker`). OK keeps the theme under its Name (letters, digits and dashes; never a built-in theme's); Cancel goes back to the theme there was. The menus' and dialogs' own colours (the chrome) and the window palettes stay the base theme's. A change that makes a text unreadable with 16 colours or without colour (`themes.legibility_problems`, #22) is made, and the line under the list says so.
 
 From a worker:
 

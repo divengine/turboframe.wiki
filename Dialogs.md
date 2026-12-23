@@ -51,7 +51,7 @@ if await app.run_dialog(box) == Command.YES:
 
 ![The Open dialog: Text files chosen in File type, notes.md marked, the folder as breadcrumbs at the bottom](images/files.png)
 
-The options of the file dialog (on `main`, after v0.6.0; [examples/files](https://github.com/divengine/turboframe/blob/main/examples/files/files_desk.py) tries each one):
+The options of the file dialog (v0.7.0 or later; [examples/files](https://github.com/divengine/turboframe/blob/main/examples/files/files_desk.py) tries each one):
 
 ```python
 paths = await open_files(app, "Open", folder, filters=[("Python files", "*.py;*.pyi"), ("All files", "*")])

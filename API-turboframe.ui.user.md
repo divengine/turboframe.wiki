@@ -1,6 +1,6 @@
 # `turboframe.ui.user`
 
-Source: [turboframe/ui/user.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/ui/user.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/user.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/user.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 The User menu of a hosted session (docs/multiuser-web.md, 8.2), and what a hosted session answers the server.
 

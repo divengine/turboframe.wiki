@@ -6,7 +6,7 @@ Typed input lines (numbers, dates, times), a calendar, forms made from a datacla
 |---|---|
 | Use it for | records to create and edit; settings with limits; anything asked of the user in a dialog with more than one line; a task done step by step |
 | Import | `from turboframe.ui.fields import NumberField, DateField, TimeField, pick_date`, `from turboframe.ui.forms import form_field, prompt, Form, FormDialog, Wizard, FormStep, run_wizard` |
-| Needs | nothing beyond TurboFrame (on `main`, after v0.6.0) |
+| Needs | nothing beyond TurboFrame (v0.7.0 or later) |
 | Example | [examples/forms/forms_desk.py](https://github.com/divengine/turboframe/blob/main/examples/forms/forms_desk.py); the catalog has "Numbers, dates and times", "A calendar", "A form dialog" and "A wizard"; the CRUD starter's dialog is a form |
 
 ![A booking's form dialog after OK: the price has three decimals, and the summary under the fields says so](images/forms.png)

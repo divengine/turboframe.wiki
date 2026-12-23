@@ -79,7 +79,7 @@ class MyApp(LanguageMixin, DesktopApp):
 
 ## Typed settings in layers
 
-On `main`, after v0.6.0: `turboframe.settings`. The application gives its settings as a dataclass and the places they come from, lowest first; there is no global object: it makes one `Settings` and passes it where it is needed.
+Since v0.7.0: `turboframe.settings`. The application gives its settings as a dataclass and the places they come from, lowest first; there is no global object: it makes one `Settings` and passes it where it is needed.
 
 ```python
 from dataclasses import dataclass, field

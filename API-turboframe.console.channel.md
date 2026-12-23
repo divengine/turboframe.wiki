@@ -1,6 +1,6 @@
 # `turboframe.console.channel`
 
-Source: [turboframe/console/channel.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/console/channel.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
+Source: [turboframe/console/channel.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/console/channel.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 A console's channel: what carries the bytes between a program and the console (docs/console.md, 4.1).
 

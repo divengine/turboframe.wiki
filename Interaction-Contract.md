@@ -17,7 +17,7 @@ The promises:
 |---|---|
 | Use it for | an application's tests (`assert contract.contract_problems(app) == []`), and a theme of your own |
 | Import | `from turboframe.ui import contract`, `from turboframe.ui.themes import legibility_problems`, `from turboframe.text import cell_width, fit_cells` |
-| Needs | nothing beyond TurboFrame (on `main`, after v0.6.1) |
+| Needs | nothing beyond TurboFrame (v0.7.0 or later) |
 | Example | [examples/quality/quality_desk.py](https://github.com/divengine/turboframe/blob/main/examples/quality/quality_desk.py); the catalog has "Text in cells" |
 | Reference | [docs/interaction-contract.md](https://github.com/divengine/turboframe/blob/main/docs/interaction-contract.md): every rule, who gives it, the known gaps |
 

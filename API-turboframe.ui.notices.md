@@ -1,6 +1,6 @@
 # `turboframe.ui.notices`
 
-Source: [turboframe/ui/notices.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/notices.py). Generated from the code of TurboFrame 0.7.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/notices.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/notices.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 The notifications already gone: a history of `App.notify` and a window that lists it (#20).
 

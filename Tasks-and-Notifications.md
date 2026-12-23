@@ -6,7 +6,7 @@ Jobs that run in the background, a dialog to wait for one, the list of all of th
 |---|---|
 | Use it for | indexing, downloads, builds, imports: anything that takes a while and that the user may wait for, or leave running |
 | Import | `from turboframe.ui.tasks import run_task, start_task, TaskListWindow, report_error`, `from turboframe.ui.notices import NoticesMixin, NoticesWindow`, `from turboframe.ui.inline import run_task_inline` |
-| Needs | nothing beyond TurboFrame (on `main`, after v0.6.1) |
+| Needs | nothing beyond TurboFrame (v0.7.0 or later) |
 | Example | [examples/tasks/tasks_desk.py](https://github.com/divengine/turboframe/blob/main/examples/tasks/tasks_desk.py) and [examples/tasks/inline_tasks.py](https://github.com/divengine/turboframe/blob/main/examples/tasks/inline_tasks.py); the catalog has "A task to wait for" |
 
 ![Three tasks, a child process and a failure in the task list, and the task dialog of another](images/tasks.png)

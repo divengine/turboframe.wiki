@@ -1,6 +1,6 @@
 # `turboframe.ui.icons`
 
-Source: [turboframe/ui/icons.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/ui/icons.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/icons.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/icons.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 File marks for a file tree: one ASCII character, coloured by type.
 

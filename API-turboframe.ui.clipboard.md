@@ -1,6 +1,6 @@
 # `turboframe.ui.clipboard`
 
-Source: [turboframe/ui/clipboard.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/clipboard.py). Generated from the code of TurboFrame 0.7.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/clipboard.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/clipboard.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 The system's clipboard, besides the terminal's (#18).
 
@@ -12,9 +12,15 @@ Textual copies with `App.copy_to_clipboard`: it keeps the text for its own paste
 
 `system_copy(text)` and `system_paste()` use it directly (False and None when there is none). `ClipboardMixin`, before `DesktopApp` in an application's bases, makes every copy (a `TextArea`'s Ctrl+C, the hex viewer's, `copy_to_clipboard`) also reach the system's clipboard, and every paste in a `TextArea` read it, so text goes to and comes from other programs. In the web mode and the hosted web mode it does nothing more than Textual: the clipboard of the computer serving the application is not the user's.
 
+`ClipboardMixin.clipboard_route()` says which way a copy goes, for a status line or a message (#22): `system` (the computer's clipboard), `terminal` (OSC 52 only: a terminal may ignore it, and a paste gives back what was copied in the application) or `browser` (the web modes, through the browser's clipboard).
+
 ## Contents
 
-[`ClipboardMixin`](#class-clipboardmixin), [`system_copy`](#system_copy), [`system_paste`](#system_paste), [`system_tools`](#system_tools)
+[`ROUTES`](#routes), [`ClipboardMixin`](#class-clipboardmixin), [`system_copy`](#system_copy), [`system_paste`](#system_paste), [`system_tools`](#system_tools)
+
+### `ROUTES`
+
+`('system', 'terminal', 'browser')`
 
 ### class `ClipboardMixin`
 
@@ -25,6 +31,7 @@ class ClipboardMixin
 Copies also go to the system's clipboard, and a `TextArea`'s paste reads it (not in the web modes).
 
 - **`uses_system_clipboard() -> bool`**: Whether the computer's clipboard is the user's: not in the web mode nor the hosted one.
+- **`clipboard_route() -> str`**: Where a copy goes (one of `ROUTES`): `browser` in the web modes; `system` where the computer's clipboard can be used (Windows, or a copy and a paste program found); else `terminal`, OSC 52 alone.
 - **`copy_to_clipboard(text: str) -> None`**
 - **`clipboard`** (property): What a paste inserts: the system's clipboard when it can be read, else what was last copied here.
 

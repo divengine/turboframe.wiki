@@ -1,6 +1,6 @@
 # `turboframe.ui.app`
 
-Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/v0.6.0/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.6.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
 
 The base of a TurboFrame application: what every desktop does before its own features.
 
@@ -52,7 +52,7 @@ A Turbo Vision desktop: themes, shadows, the bars, numbered windows, commands, b
 - **`hosted() -> bool`**: A hosted session (docs/multiuser-web.md, 8): the User menu is there.
 - **`on_command_message(message) -> None`**: The User menu's commands (an application's own handler runs first, and does not know them).
 - **`on_hosted_meta(message) -> None`**: The server's packets (`turboframe.web.driver.HostedMeta`): a notice, the question about unsaved documents, the answer to this tab's logout check.
-- **`async on_unmount() -> None`**: Nothing new starts while the app closes, what is being started finishes starting (the loop cannot close while asyncio starts a process: CPython gh-103847), and nothing it started outlives it.
+- **`async on_unmount() -> None`**: Nothing new starts while the app closes, what is being started finishes starting (the loop cannot close while asyncio starts a process: CPython gh-103847), and nothing it started outlives it. Its background tasks (`ui.tasks`) are cancelled first, and waited for.
 - **`hint(text: str) -> None`**: `text` in the status line (once it is there).
 - **`busy(label: str)`**: A spinner and `label` in the status line while the block runs.
 - **`async run_dialog(dialog) -> Command`**: Run `dialog` modally and return the command it ended with. Call from a worker.
