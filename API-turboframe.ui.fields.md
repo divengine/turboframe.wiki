@@ -1,6 +1,6 @@
 # `turboframe.ui.fields`
 
-Source: [turboframe/ui/fields.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/fields.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/fields.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/fields.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 Typed input lines and a calendar, with the Turbo Vision look (#14).
 

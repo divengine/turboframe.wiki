@@ -1,6 +1,6 @@
 # `turboframe.ui.colors`
 
-Source: [turboframe/ui/colors.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/colors.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/colors.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/colors.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 Options > Colors: the colour theme, seen as it is chosen, and the colour depth.
 

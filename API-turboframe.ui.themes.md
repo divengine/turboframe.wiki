@@ -1,6 +1,6 @@
 # `turboframe.ui.themes`
 
-Source: [turboframe/ui/themes.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/themes.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/themes.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/themes.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 Colour themes: every colour a Turbo Vision desktop draws, in one place.
 

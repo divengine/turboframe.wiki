@@ -1,6 +1,6 @@
 # `turboframe.web.hosted`
 
-Source: [turboframe/web/hosted.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/web/hosted.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/web/hosted.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/web/hosted.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 The hosted web mode's server: accounts, sign-in, sessions per tab (docs/multiuser-web.md, 6, 7.1, 7.3, 8.3).
 

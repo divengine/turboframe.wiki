@@ -1,6 +1,6 @@
 # `turboframe.ui.desktop`
 
-Source: [turboframe/ui/desktop.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/desktop.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/desktop.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/desktop.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 The desktop and its bars: F10 opens the first menu; the status line shows a hint, or a spinner while something runs in the background (Find in files over a large tree); Window > Tile arranges the windows beside the ones docked at a side (the explorer), and so does Cascade; `dock()` keeps a window against the left, right or bottom edge whatever the desktop's size; when the desktop gets smaller, every window is kept inside it. The window brought up (raised, clicked, the one left when another closes) gets back the widget that had the focus in it. With the application's commands (`turboframe.ui.commands`) a menu greys what cannot run when it opens, the status line shows the hint of the item under the bar, and the status line's keys run only what can run.
 

@@ -1,6 +1,6 @@
 # `turboframe.ui.language`
 
-Source: [turboframe/ui/language.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/language.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/language.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/language.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 Options > Language: the language of the interface, from the next start.
 

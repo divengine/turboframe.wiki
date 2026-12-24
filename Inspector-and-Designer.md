@@ -9,7 +9,7 @@ written yourself.
 |---|---|
 | Use it for | finding out why a widget is hidden, has no focus or is the wrong size; starting a form without typing its dataclass |
 | Import | `from turboframe.ui.inspector import open_inspector, inspect_text`, `from turboframe.ui.designer import FieldDraft, Kind, FormDesigner, dataclass_source` |
-| Needs | nothing beyond TurboFrame (on `main`, after v0.7.0) |
+| Needs | nothing beyond TurboFrame (v0.8.0 or later) |
 | Example | [examples/designer/designer_desk.py](https://github.com/divengine/turboframe/blob/main/examples/designer/designer_desk.py); the catalog has "A form written out" |
 | Reference | [docs/designer.md](https://github.com/divengine/turboframe/blob/main/docs/designer.md): what was built, where its edges are, and why there is no layout designer |
 

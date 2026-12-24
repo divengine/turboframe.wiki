@@ -1,6 +1,6 @@
 # API reference
 
-Every public module of TurboFrame 0.8.0.dev0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
+Every public module of TurboFrame 0.8.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
 
 | Module | What it is |
 |---|---|

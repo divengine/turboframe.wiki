@@ -1,6 +1,6 @@
 # `turboframe.console.vt`
 
-Source: [turboframe/console/vt.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/console/vt.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/console/vt.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/console/vt.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 The VT adapter: what programs ask, and how keys, mouse and paste reach them (docs/console.md, 4.3).
 

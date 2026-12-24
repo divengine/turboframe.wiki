@@ -1,6 +1,6 @@
 # `turboframe.ui.data`
 
-Source: [turboframe/ui/data.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/data.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/data.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/data.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 Records from a data source in Textual's `DataTable` and `Tree`, a page at a time (#16).
 

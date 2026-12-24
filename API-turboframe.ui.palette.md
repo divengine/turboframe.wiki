@@ -1,6 +1,6 @@
 # `turboframe.ui.palette`
 
-Source: [turboframe/ui/palette.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/palette.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/palette.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/palette.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 Go to file and the command palette, as VS Code's Ctrl+P and Ctrl+Shift+P.
 

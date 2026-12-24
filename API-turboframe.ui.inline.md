@@ -1,6 +1,6 @@
 # `turboframe.ui.inline`
 
-Source: [turboframe/ui/inline.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/inline.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/inline.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/inline.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 Small applications inline: under the shell's prompt, not over the whole screen, and back to it (#20).
 

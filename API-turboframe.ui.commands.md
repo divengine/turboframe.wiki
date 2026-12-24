@@ -1,6 +1,6 @@
 # `turboframe.ui.commands`
 
-Source: [turboframe/ui/commands.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/commands.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/commands.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/commands.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 An application's commands, each defined once: its menu entry, its key, its status line item, its line in the command palette and in a local menu all come from one `CommandDef`, and so do whether it can run now and whether it is checked.
 

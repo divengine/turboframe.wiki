@@ -1,6 +1,6 @@
 # `turboframe.ui.themeeditor`
 
-Source: [turboframe/ui/themeeditor.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/themeeditor.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/themeeditor.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/themeeditor.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 Options > Edit theme: a theme of the user's, made from one of TurboFrame's (#17).
 

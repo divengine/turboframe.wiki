@@ -1,6 +1,6 @@
 # `turboframe.hosting`
 
-Source: [turboframe/hosting.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/hosting.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/hosting.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/hosting.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 The hosted session's context and its execution policy (docs/multiuser-web.md, 8.1, 8.3 and 9).
 

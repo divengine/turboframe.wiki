@@ -1,6 +1,6 @@
 # `turboframe.ui.designer`
 
-Source: [turboframe/ui/designer.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/designer.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/designer.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/designer.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 The form designer: a form put together field by field, tried at once, and written out as Python (#21).
 

@@ -1,6 +1,6 @@
 # `turboframe.web`
 
-Source: [turboframe/web/__init__.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/web/__init__.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/web/__init__.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/web/__init__.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 The same application in a web browser: `app --web [HOST:PORT] [--res COLSxROWS|auto]`, or to several people with accounts: `app --web-config FILE` (the hosted mode, docs/multiuser-web.md).
 

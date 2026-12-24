@@ -1,6 +1,6 @@
 # `turboframe.ui.console`
 
-Source: [turboframe/ui/console.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/console.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/console.py](https://github.com/divengine/turboframe/blob/v0.8.0/src/turboframe/ui/console.py). Generated from the code of TurboFrame 0.8.0 by `tools/wiki_api.py`.
 
 The console's view and window, and the mixin that opens local consoles (docs/console.md, 4.5 and 5).
 
