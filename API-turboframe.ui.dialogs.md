@@ -1,6 +1,6 @@
 # `turboframe.ui.dialogs`
 
-Source: [turboframe/ui/dialogs.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/dialogs.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/dialogs.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/dialogs.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 Turbo Vision dialogs over the desktop: message boxes, the file and folder dialog, Find and Replace, Go to line, a one-line input with Browse.
 

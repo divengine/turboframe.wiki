@@ -1,6 +1,6 @@
 # `turboframe.ui.app`
 
-Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/app.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/app.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 The base of a TurboFrame application: what every desktop does before its own features.
 
@@ -61,5 +61,6 @@ A Turbo Vision desktop: themes, shadows, the bars, numbered windows, commands, b
 - **`active_window() -> Window | None`**
 - **`free_number() -> int`**: The lowest window number (1 to 9) no window has; 0 when all are taken.
 - **`raise_window(window: Window) -> None`**: Bring `window` to the top; an application extends it (its status line, its frames).
+- **`action_inspector() -> None`**: The UI inspector (`ui.inspector`): the widgets of the screen in front.
 - **`action_window(number: int) -> None`**: Alt+number: the window with that number comes up.
 - **`cycle_windows(*, forward: bool) -> None`**: F6 brings the bottom window up; Shift+F6 sends the top one down.

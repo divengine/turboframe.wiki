@@ -1,6 +1,6 @@
 # API reference
 
-Every public module of TurboFrame 0.7.0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
+Every public module of TurboFrame 0.8.0.dev0, generated from its code (`tools/wiki_api.py`): what it exports, with signatures and docstrings. The guides explain how the pieces fit; this is the contract. Each page links to the module's source at the release's tag.
 
 | Module | What it is |
 |---|---|
@@ -55,6 +55,8 @@ Every public module of TurboFrame 0.7.0, generated from its code (`tools/wiki_ap
 | [`turboframe.ui.notices`](API-turboframe.ui.notices) | the notifications already gone: their history and a window that lists it |
 | [`turboframe.ui.inline`](API-turboframe.ui.inline) | small applications inline, under the prompt: a task under a bar, then the shell |
 | [`turboframe.ui.contract`](API-turboframe.ui.contract) | the interaction contract as checks: keyboard, hotkeys, mouse, focus, resize, theme |
+| [`turboframe.ui.inspector`](API-turboframe.ui.inspector) | the UI inspector: the running application's widgets as a tree, and what each one is |
+| [`turboframe.ui.designer`](API-turboframe.ui.designer) | the form designer: a form field by field, tried at once, written out as Python |
 | [`turboframe.ui.explorer`](API-turboframe.ui.explorer) | the file explorer: the folder's tree, its file operations, files that unfold |
 | [`turboframe.ui.git`](API-turboframe.ui.git) | the Git windows: changes, history, branches, blame, commit, pull and push |
 | [`turboframe.ui.debugwindows`](API-turboframe.ui.debugwindows) | a debugger's list windows and call stack |

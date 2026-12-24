@@ -1,6 +1,6 @@
 # `turboframe.web.sessions`
 
-Source: [turboframe/web/sessions.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/web/sessions.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/web/sessions.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/web/sessions.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 Sign-ins, sessions, their limits and their ends, for the hosted web mode (docs/multiuser-web.md, 6.3, 6.4, 7.1).
 

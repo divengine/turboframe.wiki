@@ -1,6 +1,6 @@
 # `turboframe.i18n`
 
-Source: [turboframe/i18n.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/i18n.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/i18n.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/i18n.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 The languages of TurboFrame's own texts: gettext catalogues of the `turboframe` domain.
 

@@ -1,6 +1,6 @@
 # `turboframe.ui.progress`
 
-Source: [turboframe/ui/progress.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/progress.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/progress.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/progress.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 The box Turbo Pascal showed while compiling, for anything that takes a while.
 

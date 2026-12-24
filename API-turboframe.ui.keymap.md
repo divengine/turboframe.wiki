@@ -1,6 +1,6 @@
 # `turboframe.ui.keymap`
 
-Source: [turboframe/ui/keymap.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/keymap.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/keymap.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/keymap.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 Options > Keys: the commands of `COMMAND_DEFS` and their keys, changed by the user (#17).
 

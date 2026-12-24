@@ -39,6 +39,7 @@
 * [[Charts, Colors and Images|Charts-Colors-and-Images]]
 * [[Tasks and Notifications]]
 * [[Interaction Contract]]
+* [[Inspector and Designer]]
 * [[Command Palette]]
 
 **Editing**

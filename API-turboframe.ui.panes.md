@@ -1,6 +1,6 @@
 # `turboframe.ui.panes`
 
-Source: [turboframe/ui/panes.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/panes.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/panes.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/panes.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 Split panes: two widgets side by side (or one above the other) in a window, a divider between them that the mouse drags. `Split` is a Textual container: it goes in a window's `compose_content`, and a `Split` may hold another one.
 

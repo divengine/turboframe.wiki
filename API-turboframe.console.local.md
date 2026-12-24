@@ -1,6 +1,6 @@
 # `turboframe.console.local`
 
-Source: [turboframe/console/local.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/console/local.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/console/local.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/console/local.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 A local program on a pseudo-terminal, as a console's channel (docs/console.md, 4.1 and 4.1.1).
 

@@ -1,6 +1,6 @@
 # `turboframe.web.admin`
 
-Source: [turboframe/web/admin.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/web/admin.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/web/admin.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/web/admin.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 `turboframe web`: the administrator's tool for the hosted mode's file (docs/multiuser-web.md, 3 and 4.3-4.4).
 

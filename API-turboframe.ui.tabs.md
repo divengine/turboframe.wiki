@@ -1,6 +1,6 @@
 # `turboframe.ui.tabs`
 
-Source: [turboframe/ui/tabs.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/tabs.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/tabs.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/tabs.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 Tabbed documents: several documents in one window, a strip of tabs above them, one shown at a time. The documents are held by Textual's `ContentSwitcher`; the strip is drawn in the window's own colours (the active tab in reverse), and scrolls to keep the active tab in sight when they do not fit.
 

@@ -1,6 +1,6 @@
 # `turboframe.ui.charts`
 
-Source: [turboframe/ui/charts.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/charts.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/charts.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/charts.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 Charts with a legend, in the theme's colours or none (#19).
 

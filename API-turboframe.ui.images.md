@@ -1,6 +1,6 @@
 # `turboframe.ui.images`
 
-Source: [turboframe/ui/images.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/images.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/images.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/images.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 An image's preview: real pixels where the terminal can show them, cells otherwise, words when nothing else works (#19).
 

@@ -1,6 +1,6 @@
 # `turboframe.console.avt`
 
-Source: [turboframe/console/avt.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/console/avt.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/console/avt.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/console/avt.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 The emulator, on pyavt (asciinema's avt engine), in the `console` extra (docs/console.md, 4.2 and 8).
 

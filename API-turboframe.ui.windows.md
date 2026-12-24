@@ -1,6 +1,6 @@
 # `turboframe.ui.windows`
 
-Source: [turboframe/ui/windows.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/windows.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/windows.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/windows.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 Turbo Vision windows: the frame with the window number and the `* 12:5` indicator, the scroll bars drawn on the border of the active window, inner rules, and a list of places in files (Find in files).
 

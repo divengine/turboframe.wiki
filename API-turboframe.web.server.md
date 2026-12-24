@@ -1,6 +1,6 @@
 # `turboframe.web.server`
 
-Source: [turboframe/web/server.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/web/server.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/web/server.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/web/server.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 The web server of `--web`: the application's sessions behind a page and a WebSocket (the `web` extra).
 

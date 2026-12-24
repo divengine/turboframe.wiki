@@ -1,6 +1,6 @@
 # `turboframe.ui.colorpicker`
 
-Source: [turboframe/ui/colorpicker.py](https://github.com/divengine/turboframe/blob/v0.7.0/src/turboframe/ui/colorpicker.py). Generated from the code of TurboFrame 0.7.0 by `tools/wiki_api.py`.
+Source: [turboframe/ui/colorpicker.py](https://github.com/divengine/turboframe/blob/main/src/turboframe/ui/colorpicker.py). Generated from the code of TurboFrame 0.8.0.dev0 by `tools/wiki_api.py`.
 
 Choosing a colour, or a colour with a background and attributes, as Turbo Vision's colour dialog did (#19).
 
